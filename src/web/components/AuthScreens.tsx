@@ -1,9 +1,10 @@
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { errorMessage } from '../lib/api';
-import { useAuthMutations } from '../lib/queries';
+import { useAuthMutations, useDemoInfo } from '../lib/queries';
 import { Lockup } from './brand';
 import { Icon } from './icons';
-import { inputCls, Field as KitField } from './settings/kit';
+import { inputCls, Field as KitField, RoleBadge } from './settings/kit';
+import { Avatar } from './ui';
 
 /** The soft shapes from the Wren banner, as quiet background geometry. */
 function BannerShapes() {
@@ -87,13 +88,91 @@ function ErrorText({ error }: { error: unknown }) {
 
 export function LoginScreen() {
   const { login } = useAuthMutations();
+  const demo = useDemoInfo().data;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [picked, setPicked] = useState<string | null>(null);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    setPicked(null);
     login.mutate({ email, password });
   };
+
+  if (demo?.enabled) {
+    const pick = (address: string) => {
+      setEmail(address);
+      setPassword(demo.password);
+      setPicked(address);
+      login.mutate({ email: address, password: demo.password });
+    };
+    return (
+      <Card title="Try Wren" subtitle="Pick a demo account. No sign-up needed.">
+        <ul className="-mx-2 space-y-1">
+          {demo.accounts.map((a) => (
+            <li key={a.email}>
+              <button
+                type="button"
+                disabled={login.isPending}
+                onClick={() => pick(a.email)}
+                className="state-layer flex w-full items-center gap-4 rounded-2xl px-2 py-3 text-left disabled:opacity-60"
+              >
+                <Avatar name={a.name} size={40} />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-2">
+                    <span className="truncate text-title-sm font-medium text-on-surface">
+                      {a.name}
+                    </span>
+                    <RoleBadge role={a.role} />
+                  </span>
+                  <span className="mt-0.5 block text-body-sm text-on-surface-variant">
+                    {a.blurb}
+                  </span>
+                </span>
+                <span className="shrink-0 text-on-surface-variant">
+                  {login.isPending && picked === a.email ? (
+                    <span className="text-label">Signing in…</span>
+                  ) : (
+                    <Icon name="chevron" size={24} />
+                  )}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {picked && <ErrorText error={login.error} />}
+        <p className="mt-4 text-body-sm text-on-surface-variant">
+          Every demo account uses the password{' '}
+          <code className="font-mono text-on-surface">{demo.password}</code>. Mail you send stays
+          inside the demo, and everything resets daily.
+        </p>
+
+        <div className="my-6 flex items-center gap-3 text-label text-on-surface-variant">
+          <span className="h-px flex-1 bg-outline-variant" />
+          or sign in with your account
+          <span className="h-px flex-1 bg-outline-variant" />
+        </div>
+        <form onSubmit={submit} className="space-y-6">
+          <Field
+            label="Email"
+            type="email"
+            autoComplete="username"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <Field
+            label="Password"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          {!picked && <ErrorText error={login.error} />}
+          <Submit pending={login.isPending && !picked}>Sign in</Submit>
+        </form>
+      </Card>
+    );
+  }
 
   return (
     <Card title="Sign in" subtitle="Use your Wren account.">
