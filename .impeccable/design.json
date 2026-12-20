@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T14:36:37.033Z",
+  "generatedAt": "2026-12-20T14:43:31.791Z",
   "title": "Design System: Wren",
   "extensions": {
     "colorMeta": {
@@ -1168,7 +1168,7 @@
       "Don't use the scallop on buttons, cards or chips, and don't invent other badge shapes.",
       "Don't set text larger than 24px inside the app.",
       "Don't mark unread mail with colour or dots; use weight.",
-      "Don't edit `src/web/theme.css` or `brand-geometry.ts` by hand; both are generated."
+      "Don't edit `src/web/theme.css` or `src/web/components/brand-geometry.ts` by hand; both are generated."
     ]
   }
 }
