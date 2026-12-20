@@ -6,7 +6,7 @@
   "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "https://github.com/braidenhxyz/wren-mail.git"
+    "url": "https://github.com/trywrenmail/platform.git"
   },
   "type": "module",
   "engines": {

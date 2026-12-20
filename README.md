@@ -12,11 +12,11 @@
 Small, fast, self-hosted team webmail for any SMTP server or [Resend](https://resend.com).<br>
 One codebase that runs on **Cloudflare Workers** or **Docker Compose**.
 
-[![CI](https://github.com/braidenhxyz/wren-mail/actions/workflows/ci.yml/badge.svg)](https://github.com/braidenhxyz/wren-mail/actions/workflows/ci.yml)
-[![Docker image](https://github.com/braidenhxyz/wren-mail/actions/workflows/docker.yml/badge.svg)](https://github.com/braidenhxyz/wren-mail/pkgs/container/wren-mail)
+[![CI](https://github.com/trywrenmail/platform/actions/workflows/ci.yml/badge.svg)](https://github.com/trywrenmail/platform/actions/workflows/ci.yml)
+[![Docker image](https://github.com/trywrenmail/platform/actions/workflows/docker.yml/badge.svg)](https://github.com/trywrenmail/platform/pkgs/container/platform)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-2E6B42)](LICENSE)
 
-**[Live demo](https://trywren.iambrdn.dev)** · **[Self-host with Docker](#docker-compose-any-vps)** · **[Deploy to Cloudflare](#cloudflare-workers)** · **[Report a bug](https://github.com/braidenhxyz/wren-mail/issues)**
+**[Live demo](https://trywren.iambrdn.dev)** · **[Self-host with Docker](#docker-compose-any-vps)** · **[Deploy to Cloudflare](#cloudflare-workers)** · **[Report a bug](https://github.com/trywrenmail/platform/issues)**
 
 <br>
 
@@ -77,8 +77,8 @@ You need a Linux server with [Docker](https://docs.docker.com/engine/install/) i
 
 ```bash
 mkdir wren && cd wren
-curl -fsSLO https://raw.githubusercontent.com/braidenhxyz/wren-mail/main/docker-compose.yml
-curl -fsSL https://raw.githubusercontent.com/braidenhxyz/wren-mail/main/.env.example -o .env
+curl -fsSLO https://raw.githubusercontent.com/trywrenmail/platform/main/docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/trywrenmail/platform/main/.env.example -o .env
 ```
 
 **2. Start it.**
@@ -87,7 +87,7 @@ curl -fsSL https://raw.githubusercontent.com/braidenhxyz/wren-mail/main/.env.exa
 docker compose up -d
 ```
 
-The image (`ghcr.io/braidenhxyz/wren-mail`, amd64 and arm64) is pulled, database migrations run
+The image (`ghcr.io/trywrenmail/platform`, amd64 and arm64) is pulled, database migrations run
 automatically, and Wren listens on port `8787`.
 
 **3. Find your setup token.** On first start, Wren prints a one-time token that protects the
@@ -140,7 +140,7 @@ docker compose pull && docker compose up -d
 ```
 
 Migrations run on startup. If you'd rather update deliberately, pin a version instead of
-`latest` with `image: ghcr.io/braidenhxyz/wren-mail:0.1`.
+`latest` with `image: ghcr.io/trywrenmail/platform:0.1`.
 
 ## Cloudflare Workers
 
@@ -153,7 +153,7 @@ served as static assets, mail lives in **D1** (database) and attachments in **R2
 
 ### One-click deploy
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/braidenhxyz/wren-mail)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/trywrenmail/platform)
 
 1. Click the button above.
 2. Sign in to Cloudflare and connect GitHub when asked. Cloudflare copies Wren into a
@@ -181,8 +181,8 @@ corepack enable
 **2. Get the code and dependencies.**
 
 ```bash
-git clone https://github.com/braidenhxyz/wren-mail.git
-cd wren-mail
+git clone https://github.com/trywrenmail/platform.git
+cd platform
 pnpm install
 ```
 
@@ -359,7 +359,7 @@ Every check happens on the server. The interface only hides what you can't do.
 
 > [!CAUTION]
 > **Found a vulnerability?** Please report it privately through
-> [GitHub security advisories](https://github.com/braidenhxyz/wren-mail/security/advisories/new),
+> [GitHub security advisories](https://github.com/trywrenmail/platform/security/advisories/new),
 > not in a public issue.
 
 ## Development

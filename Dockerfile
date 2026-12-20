@@ -46,4 +46,4 @@ CMD ["dist/server/server.js"]
 LABEL org.opencontainers.image.title="Wren" \
       org.opencontainers.image.description="Small, fast, self-hosted team webmail" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
-      org.opencontainers.image.source="https://github.com/braidenhxyz/wren-mail"
+      org.opencontainers.image.source="https://github.com/trywrenmail/platform"
