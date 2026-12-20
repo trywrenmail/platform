@@ -1,4 +1,3 @@
-import { Check, Minus } from 'lucide-react';
 import {
   type ButtonHTMLAttributes,
   forwardRef,
@@ -8,8 +7,9 @@ import {
   useState,
 } from 'react';
 import { cn } from '../lib/format';
+import { Icon, type IconName } from './icons';
 
-const AVATAR_COLORS = ['#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#06b6d4', '#ef4444'];
+const AVATAR_TONES = 6; // --md-avatar-0..5 in theme.css
 
 function hash(s: string): number {
   let h = 0;
@@ -17,48 +17,71 @@ function hash(s: string): number {
   return Math.abs(h);
 }
 
+const initialsOf = (name: string) =>
+  name
+    .split(/[\s@._-]+/)
+    .filter(Boolean)
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+
+/**
+ * Scalloped avatar (the Wren badge shape) in one of six tonal colours picked from the name.
+ * `selected` turns it into the scalloped check used for selection in lists.
+ */
 export function Avatar({
   name,
   src,
-  size = 32,
+  size = 40,
+  selected = false,
+  icon,
   className,
 }: {
   name: string;
   src?: string | null;
   size?: number;
+  selected?: boolean;
+  /** show an icon instead of initials (e.g. shared mailboxes) */
+  icon?: IconName;
   className?: string;
 }) {
-  const initials = name
-    .split(/\s+/)
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
-  const style = { width: size, height: size, fontSize: Math.round(size * 0.38) };
-  if (src) {
-    return (
-      <img
-        src={src}
-        alt=""
-        style={style}
-        className={cn('shrink-0 rounded-full object-cover', className)}
-      />
-    );
-  }
+  const tone = hash(name.toLowerCase()) % AVATAR_TONES;
   return (
     <span
       aria-hidden
-      style={{ ...style, backgroundColor: AVATAR_COLORS[hash(name) % AVATAR_COLORS.length] }}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white',
+        'scallop relative inline-flex shrink-0 items-center justify-center font-medium',
+        'transition-[transform,background-color,color] duration-300 ease-[var(--ease-emphasized)]',
+        selected && 'rotate-[20deg] bg-primary text-on-primary',
         className,
       )}
+      style={{
+        width: size,
+        height: size,
+        fontSize: Math.round(size * 0.4),
+        ...(selected
+          ? {}
+          : {
+              backgroundColor: `var(--md-avatar-${tone})`,
+              color: `var(--md-on-avatar-${tone})`,
+            }),
+      }}
     >
-      {initials}
+      {selected ? (
+        <Icon name="check" size={Math.round(size * 0.55)} className="-rotate-[20deg]" />
+      ) : src ? (
+        <img src={src} alt="" className="size-full object-cover" />
+      ) : icon ? (
+        <Icon name={icon} size={Math.round(size * 0.5)} filled />
+      ) : (
+        initialsOf(name)
+      )}
     </span>
   );
 }
 
+/** Material 3 checkbox (native input, so it works with keyboard and screen readers). */
 export function Checkbox({
   checked,
   indeterminate,
@@ -74,7 +97,12 @@ export function Checkbox({
 }) {
   const on = checked || indeterminate;
   return (
-    <span className={cn('relative inline-flex size-[18px] shrink-0', className)}>
+    <span
+      className={cn(
+        'state-layer relative inline-flex size-10 shrink-0 items-center justify-center rounded-full text-on-surface',
+        className,
+      )}
+    >
       <input
         type="checkbox"
         aria-label={label}
@@ -85,27 +113,26 @@ export function Checkbox({
         onClick={(e) => e.stopPropagation()}
         onChange={(e) => onChange(e.target.checked)}
         className={cn(
-          'size-full cursor-pointer appearance-none rounded-[5px] border transition-colors',
-          on
-            ? 'border-accent bg-accent'
-            : 'border-line-strong bg-transparent hover:border-fg-subtle',
+          'size-[18px] cursor-pointer appearance-none rounded-[3px] border-2 transition-colors',
+          on ? 'border-primary bg-primary' : 'border-on-surface-variant bg-transparent',
         )}
       />
-      <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-black">
+      <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-on-primary">
         {indeterminate ? (
-          <Minus className="size-3" strokeWidth={3} />
+          <Icon name="remove" size={16} />
         ) : checked ? (
-          <Check className="size-3" strokeWidth={3} />
+          <Icon name="check" size={16} />
         ) : null}
       </span>
     </span>
   );
 }
 
+/** Standard Material 3 icon button: 40px target, circular state layer. */
 export const IconButton = forwardRef<
   HTMLButtonElement,
-  ButtonHTMLAttributes<HTMLButtonElement> & { label: string }
->(function IconButton({ label, className, children, ...rest }, ref) {
+  ButtonHTMLAttributes<HTMLButtonElement> & { label: string; selected?: boolean }
+>(function IconButton({ label, className, children, selected, ...rest }, ref) {
   return (
     <button
       ref={ref}
@@ -113,7 +140,8 @@ export const IconButton = forwardRef<
       aria-label={label}
       title={label}
       className={cn(
-        'inline-flex size-8 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-raised hover:text-fg disabled:opacity-40',
+        'state-layer inline-flex size-10 shrink-0 items-center justify-center rounded-full text-on-surface-variant disabled:opacity-38',
+        selected && 'text-primary',
         className,
       )}
       {...rest}
@@ -123,16 +151,12 @@ export const IconButton = forwardRef<
   );
 });
 
+/** Unread or item count, right-aligned in a navigation item. */
 export function CountBadge({ count, className }: { count: number; className?: string }) {
   if (!count) return null;
   return (
-    <span
-      className={cn(
-        'ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-raised px-1.5 text-[11px] font-medium text-fg-muted tabular-nums',
-        className,
-      )}
-    >
-      {count}
+    <span className={cn('ml-auto text-label font-semibold tabular-nums', className)}>
+      {count > 999 ? '999+' : count}
     </span>
   );
 }
@@ -140,10 +164,11 @@ export function CountBadge({ count, className }: { count: number; className?: st
 export interface MenuItem {
   label: string;
   onSelect: () => void;
+  icon?: IconName;
   danger?: boolean;
 }
 
-/** Minimal dropdown menu: closes on outside click and Escape. */
+/** Material 3 menu: closes on outside click and Escape. */
 export function Menu({
   trigger,
   items,
@@ -174,7 +199,7 @@ export function Menu({
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-30 mt-1 min-w-48 rounded-lg border border-line bg-panel p-1 shadow-xl shadow-black/50"
+          className="absolute right-0 z-30 mt-1 min-w-52 overflow-hidden rounded-xl bg-surface-container py-2 shadow-e2"
         >
           {items.map((item) => (
             <button
@@ -186,36 +211,16 @@ export function Menu({
                 item.onSelect();
               }}
               className={cn(
-                'block w-full rounded-md px-3 py-1.5 text-left text-[13px] hover:bg-raised',
-                item.danger ? 'text-red-400' : 'text-fg',
+                'state-layer flex h-12 w-full items-center gap-3 px-4 text-left text-body-lg',
+                item.danger ? 'text-error' : 'text-on-surface',
               )}
             >
+              {item.icon && <Icon name={item.icon} size={22} className="text-on-surface-variant" />}
               {item.label}
             </button>
           ))}
         </div>
       )}
-    </div>
-  );
-}
-
-export function Logo() {
-  return (
-    <div className="flex items-center gap-2.5">
-      <svg viewBox="0 0 32 32" className="size-7" aria-hidden>
-        <rect width="32" height="32" rx="8" fill="var(--color-raised)" />
-        <path
-          d="M7 10l4.5 13L16 13l4.5 10L25 10"
-          fill="none"
-          stroke="var(--color-accent)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span className="text-[20px] font-semibold tracking-tight">
-        Wren <span className="font-normal text-fg-subtle">Mail</span>
-      </span>
     </div>
   );
 }

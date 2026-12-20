@@ -1,23 +1,19 @@
 import type { SystemFolderKey } from '@shared/types';
-import { Inbox, type LucideIcon, Pencil, Send, ShieldAlert, Star, Trash2 } from 'lucide-react';
+import type { IconName } from '../components/icons';
 
 export interface SystemFolderDef {
   key: SystemFolderKey;
   label: string;
-  icon: LucideIcon;
-  /** icon tint, matches the reference design */
-  tint: string;
-  /** which count badge to show in the sidebar */
-  badge?: boolean;
+  icon: IconName;
 }
 
 export const SYSTEM_FOLDERS: SystemFolderDef[] = [
-  { key: 'inbox', label: 'Inbox', icon: Inbox, tint: 'text-emerald-400' },
-  { key: 'starred', label: 'Starred', icon: Star, tint: 'text-amber-400' },
-  { key: 'sent', label: 'Sent', icon: Send, tint: 'text-sky-400' },
-  { key: 'drafts', label: 'Drafts', icon: Pencil, tint: 'text-lime-400', badge: true },
-  { key: 'spam', label: 'Spam', icon: ShieldAlert, tint: 'text-red-400' },
-  { key: 'trash', label: 'Trash', icon: Trash2, tint: 'text-neutral-400' },
+  { key: 'inbox', label: 'Inbox', icon: 'inbox' },
+  { key: 'starred', label: 'Starred', icon: 'star' },
+  { key: 'sent', label: 'Sent', icon: 'send' },
+  { key: 'drafts', label: 'Drafts', icon: 'drafts' },
+  { key: 'spam', label: 'Spam', icon: 'spam' },
+  { key: 'trash', label: 'Trash', icon: 'trash' },
 ];
 
 export const isSystemFolder = (key: string): key is SystemFolderKey =>

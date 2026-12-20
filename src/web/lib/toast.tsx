@@ -1,4 +1,3 @@
-import { CheckCircle2 } from 'lucide-react';
 import { createContext, type ReactNode, useCallback, useContext, useState } from 'react';
 
 interface Toast {
@@ -8,7 +7,7 @@ interface Toast {
 
 const Ctx = createContext<(text: string) => void>(() => {});
 
-/** Tiny status toasts ("Message sent"). Errors stay inline next to what failed. */
+/** Material 3 snackbars for confirmations ("Message sent"). Errors stay inline where they happen. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const show = useCallback((text: string) => {
@@ -21,14 +20,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-2"
+        className="pointer-events-none fixed bottom-4 left-4 z-50 flex flex-col items-start gap-2 max-sm:right-4"
       >
         {toasts.map((t) => (
           <div
             key={t.id}
-            className="flex items-center gap-2 rounded-lg border border-line-strong bg-raised px-4 py-2.5 text-[13px] shadow-xl shadow-black/50"
+            className="flex min-h-12 min-w-72 items-center rounded-lg bg-inverse-surface px-4 py-3 text-body text-inverse-on-surface shadow-e3 max-sm:w-full"
           >
-            <CheckCircle2 className="size-4 text-accent" />
             {t.text}
           </div>
         ))}
