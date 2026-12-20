@@ -4,6 +4,7 @@ import { errorMessage } from '../lib/api';
 import { cn } from '../lib/format';
 import { useSend, useSignedIn } from '../lib/queries';
 import { type ComposeDraft, useCompose } from '../lib/store';
+import { useToast } from '../lib/toast';
 import { IconButton } from './ui';
 
 const field =
@@ -19,6 +20,7 @@ export function Compose() {
   const { compose, closeCompose } = useCompose();
   const { mailboxes } = useSignedIn();
   const send = useSend();
+  const toast = useToast();
   const [draft, setDraft] = useState<ComposeDraft | null>(compose);
   const [minimized, setMinimized] = useState(false);
   const ids = { from: useId(), to: useId(), cc: useId(), subject: useId(), body: useId() };
@@ -82,7 +84,12 @@ export function Compose() {
                 text: draft.body,
                 inReplyTo: draft.inReplyTo,
               },
-              { onSuccess: closeCompose },
+              {
+                onSuccess: () => {
+                  closeCompose();
+                  toast('Message sent');
+                },
+              },
             );
           }}
         >
