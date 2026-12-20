@@ -3,6 +3,7 @@ import {
   forwardRef,
   type ReactNode,
   useEffect,
+  useId,
   useRef,
   useState,
 } from 'react';
@@ -11,10 +12,17 @@ import { Icon, type IconName } from './icons';
 
 const AVATAR_TONES = 6; // --md-avatar-0..5 in theme.css
 
+/** FNV-1a with a final mix: a plain *31 hash put most short names on the same tone. */
 function hash(s: string): number {
-  let h = 0;
-  for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0;
-  return Math.abs(h);
+  let h = 0x811c9dc5;
+  for (const ch of s) {
+    h ^= ch.charCodeAt(0);
+    h = Math.imul(h, 16777619);
+  }
+  h ^= h >>> 15;
+  h = Math.imul(h, 0x2c1b3c6d);
+  h ^= h >>> 12;
+  return h >>> 0;
 }
 
 const initialsOf = (name: string) =>
@@ -222,5 +230,54 @@ export function Menu({
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Material 3 basic dialog on the native <dialog>, which brings the focus trap, Escape to
+ * close and inert page behind it. The backdrop does not close it: dialogs here confirm
+ * decisions, so leaving is always an explicit button or Escape.
+ */
+export function Dialog({
+  open,
+  onClose,
+  icon,
+  title,
+  children,
+  actions,
+}: {
+  open: boolean;
+  onClose: () => void;
+  icon?: IconName;
+  title: string;
+  children: ReactNode;
+  actions: ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      aria-labelledby={titleId}
+      className="m-auto w-[min(560px,calc(100vw-48px))] rounded-[28px] bg-surface-container-high p-6 text-on-surface shadow-e3 backdrop:bg-scrim/32"
+    >
+      {icon && (
+        <div className="mb-4 flex justify-center text-secondary">
+          <Icon name={icon} size={24} />
+        </div>
+      )}
+      <h2 id={titleId} className={cn('text-headline-sm', icon && 'text-center')}>
+        {title}
+      </h2>
+      <div className="mt-4 space-y-3 text-body text-on-surface-variant">{children}</div>
+      <div className="mt-6 flex flex-wrap justify-end gap-2">{actions}</div>
+    </dialog>
   );
 }

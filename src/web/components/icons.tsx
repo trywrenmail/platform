@@ -9,6 +9,7 @@ import attachSvg from '@material-symbols/svg-400/rounded/attach_file.svg?raw';
 import checkSvg from '@material-symbols/svg-400/rounded/check.svg?raw';
 import checkCircleSvg from '@material-symbols/svg-400/rounded/check_circle.svg?raw';
 import checkCircleSvgFill from '@material-symbols/svg-400/rounded/check_circle-fill.svg?raw';
+import chevronSvg from '@material-symbols/svg-400/rounded/chevron_right.svg?raw';
 import closeSvg from '@material-symbols/svg-400/rounded/close.svg?raw';
 import copySvg from '@material-symbols/svg-400/rounded/content_copy.svg?raw';
 import contrastSvg from '@material-symbols/svg-400/rounded/contrast.svg?raw';
@@ -39,6 +40,7 @@ import labelSvg from '@material-symbols/svg-400/rounded/label.svg?raw';
 import labelSvgFill from '@material-symbols/svg-400/rounded/label-fill.svg?raw';
 import domainSvg from '@material-symbols/svg-400/rounded/language.svg?raw';
 import lightModeSvg from '@material-symbols/svg-400/rounded/light_mode.svg?raw';
+import lockSvg from '@material-symbols/svg-400/rounded/lock.svg?raw';
 import logoutSvg from '@material-symbols/svg-400/rounded/logout.svg?raw';
 import usersSvg from '@material-symbols/svg-400/rounded/manage_accounts.svg?raw';
 import usersSvgFill from '@material-symbols/svg-400/rounded/manage_accounts-fill.svg?raw';
@@ -55,6 +57,9 @@ import replySvg from '@material-symbols/svg-400/rounded/reply.svg?raw';
 import replyAllSvg from '@material-symbols/svg-400/rounded/reply_all.svg?raw';
 import spamSvg from '@material-symbols/svg-400/rounded/report.svg?raw';
 import spamSvgFill from '@material-symbols/svg-400/rounded/report-fill.svg?raw';
+import restartSvg from '@material-symbols/svg-400/rounded/restart_alt.svg?raw';
+import demoSvg from '@material-symbols/svg-400/rounded/rocket_launch.svg?raw';
+import demoSvgFill from '@material-symbols/svg-400/rounded/rocket_launch-fill.svg?raw';
 import scheduleSvg from '@material-symbols/svg-400/rounded/schedule.svg?raw';
 import searchSvg from '@material-symbols/svg-400/rounded/search.svg?raw';
 import sendSvg from '@material-symbols/svg-400/rounded/send.svg?raw';
@@ -113,6 +118,10 @@ const SOURCES = {
   sharedMailbox: [sharedMailboxSvg, sharedMailboxSvgFill],
   signature: [signatureSvg],
   edit: [editSvg, editSvgFill],
+  demo: [demoSvg, demoSvgFill],
+  restart: [restartSvg],
+  lock: [lockSvg],
+  chevron: [chevronSvg],
 } satisfies Record<string, string[]>;
 
 export type IconName = keyof typeof SOURCES;
