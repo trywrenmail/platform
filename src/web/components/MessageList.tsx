@@ -31,7 +31,9 @@ function MessageRow({
   selected,
   onSelect,
   onToggleStar,
+  showSender,
 }: {
+  showSender: boolean;
   message: MessageSummary;
   href: string;
   selected: boolean;
@@ -68,6 +70,11 @@ function MessageRow({
             {outgoing && message.status !== 'draft' ? `To: ${who}` : who}
           </span>
           {message.status === 'draft' && <span className="text-red-400/90">Draft</span>}
+          {showSender && message.sentBy && (
+            <span className="shrink-0 rounded bg-raised px-1.5 py-px text-[11px] text-fg-subtle">
+              by {message.sentBy.name.split(' ')[0]}
+            </span>
+          )}
           <span className="ml-auto flex shrink-0 items-center gap-2 pl-3 text-[12px] text-fg-subtle tabular-nums">
             {message.hasAttachments && (
               <Paperclip className="size-3.5" aria-label="Has attachments" />
@@ -111,7 +118,10 @@ export function MessageList({
   folderKey,
   folderName,
   canMove,
+  shared,
 }: {
+  /** shared mailboxes show which teammate sent each outgoing message */
+  shared: boolean;
   mailboxId: string;
   folderKey: string;
   folderName: string;
@@ -246,6 +256,7 @@ export function MessageList({
               selected={selected.has(m.id)}
               onSelect={(on) => toggle(m.id, on)}
               onToggleStar={() => update.mutate({ ids: [m.id], isStarred: !m.isStarred })}
+              showSender={shared}
             />
           ))}
         </ul>

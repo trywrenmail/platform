@@ -5,6 +5,7 @@ import { LoginScreen, SetupScreen } from './components/AuthScreens';
 import { Compose } from './components/Compose';
 import { InboundPanel } from './components/InboundPanel';
 import { MailboxHeader } from './components/MailboxHeader';
+import { MailboxSettingsPanel } from './components/MailboxSettingsPanel';
 import { MessageList } from './components/MessageList';
 import { MessageView } from './components/MessageView';
 import { ProvidersPanel } from './components/ProvidersPanel';
@@ -95,6 +96,7 @@ function MailPage() {
               folderKey={folder}
               folderName={folderName}
               canMove={mailbox.permissions.send || mailbox.permissions.manage}
+              shared={mailbox.kind === 'shared'}
             />
           )}
         </>
@@ -116,16 +118,12 @@ function SettingsPage() {
             <h1 className="text-[16px] font-semibold">Settings</h1>
           </header>
           <div className="space-y-10 p-4 md:p-8">
-            {user.role === 'admin' ? (
+            <MailboxSettingsPanel />
+            {user.role === 'admin' && (
               <>
                 <ProvidersPanel />
                 <InboundPanel />
               </>
-            ) : (
-              <p className="text-[13px] text-fg-muted">
-                Account and mailbox settings arrive with the manager panels. Ask an admin to change
-                mail providers.
-              </p>
             )}
           </div>
         </div>
