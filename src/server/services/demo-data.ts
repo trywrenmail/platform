@@ -49,13 +49,24 @@ interface Seed {
 
 export async function seedDemoData(
   db: Db,
-  opts: { domain: string; passwordHash: string },
+  opts: { domain: string; passwordHash: string; takenHandles?: Iterable<string> },
 ): Promise<SeededDemo> {
   const at = (local: string) => `${local}@${opts.domain}`;
+  // handles are unique across the instance, and a real team may already have an "alex"
+  const taken = new Set(opts.takenHandles ?? []);
+  const freeHandle = (base: string) => {
+    for (let i = 1; ; i++) {
+      const h = i === 1 ? base : i === 2 ? `${base}-demo` : `${base}-demo${i - 1}`;
+      if (!taken.has(h)) {
+        taken.add(h);
+        return h;
+      }
+    }
+  };
   const mkUser = (name: string, handle: string, role: Role) =>
     createUserQueries(db, {
       name,
-      handle,
+      handle: freeHandle(handle),
       email: at(handle),
       role,
       passwordHash: opts.passwordHash,

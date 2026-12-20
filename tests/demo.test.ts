@@ -74,6 +74,21 @@ describe('turning demo mode on', () => {
     expect(audit).toBeDefined();
   });
 
+  it('works when the team already uses the sample handles', async () => {
+    const { owner } = await setup();
+    const res = await owner.post('/api/admin/users', {
+      name: 'Alex Real',
+      email: 'alex@acme.test',
+      handle: 'alex',
+      password: 'real-alex-pass',
+    });
+    expect(res.status).toBe(201);
+    await enable(owner);
+    const handles = (await ctx.platform.db.select({ h: users.handle }).from(users)).map((r) => r.h);
+    expect(handles).toEqual(expect.arrayContaining(['alex', 'alex-demo', 'taylor', 'sam']));
+    await visitor('alex@wren.example');
+  });
+
   it('has no route that turns it off', async () => {
     const { owner } = await setup();
     await enable(owner);

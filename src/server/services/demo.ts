@@ -59,9 +59,11 @@ export const nextResetAt = (state: DemoState) =>
   new Date(new Date(state.lastResetAt).getTime() + DEMO_RESET_MS).toISOString();
 
 async function seed(platform: Platform) {
+  const handles = await platform.db.select({ handle: users.handle }).from(users);
   return seedDemoData(platform.db, {
     domain: DEMO_DOMAIN,
     passwordHash: await hashPassword(DEMO_PASSWORD),
+    takenHandles: handles.map((h) => h.handle),
   });
 }
 
