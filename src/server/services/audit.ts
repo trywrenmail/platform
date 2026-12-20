@@ -22,6 +22,15 @@ export type AuditAction =
   | 'settings.update'
   | 'inbound.create'
   | 'mailbox.update'
+  | 'mailbox.create'
+  | 'mailbox.delete'
+  | 'domain.create'
+  | 'domain.update'
+  | 'domain.delete'
+  | 'user.enable'
+  | 'user.password_reset'
+  | 'account.update'
+  | 'account.password_change'
   | 'inbound.delete'
   | 'message.move';
 

@@ -107,3 +107,57 @@ export interface AdminMailbox {
   address: string;
   displayName: string;
 }
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  handle: string;
+  role: 'admin' | 'manager' | 'user';
+  disabled: boolean;
+  lastLoginAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminSharedMailbox {
+  id: string;
+  address: string;
+  displayName: string;
+  providerId: string | null;
+  memberCount: number;
+  createdAt: string;
+}
+
+export interface DomainSummary {
+  id: string;
+  name: string;
+  providerId: string | null;
+  mailboxCount: number;
+}
+
+export interface DirectoryUser {
+  id: string;
+  name: string;
+  email: string;
+  handle: string;
+  role: 'admin' | 'manager' | 'user';
+}
+
+export interface MemberSummary extends DirectoryUser {
+  permissions: MailboxPermissions;
+  /** whether the current viewer may change this membership */
+  editable: boolean;
+  addedAt: string;
+}
+
+export interface AuditEntryDto {
+  id: string;
+  action: string;
+  actor: { id: string; name: string } | null;
+  mailbox: { id: string; address: string } | null;
+  targetType: string | null;
+  targetId: string | null;
+  metadata: Record<string, unknown> | null;
+  ip: string | null;
+  createdAt: string;
+}
