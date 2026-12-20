@@ -16,6 +16,9 @@ export interface MailboxSummary {
   avatarUrl?: string | null;
   permissions: MailboxPermissions;
   counts: Partial<Record<SystemFolderKey, number>>;
+  signature: string | null;
+  /** how the From name is shown on mail sent from a shared mailbox */
+  fromNameMode: 'mailbox' | 'user_and_mailbox';
 }
 
 export interface FolderSummary {
@@ -46,6 +49,8 @@ export interface MessageSummary {
   isStarred: boolean;
   status: 'draft' | 'queued' | 'sent' | 'failed' | 'received';
   hasAttachments: boolean;
+  /** the Wren user who sent it (outgoing mail only) */
+  sentBy: { id: string; name: string } | null;
 }
 
 export interface AttachmentDto {

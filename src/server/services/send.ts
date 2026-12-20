@@ -1,7 +1,7 @@
 import { and, eq, sql } from 'drizzle-orm';
 import type { MessageSummary } from '../../shared/types';
 import { newId } from '../crypto/tokens';
-import { type Address, folders, messages, threads } from '../db/schema';
+import { type Address, type FromNameMode, folders, messages, threads } from '../db/schema';
 import { HttpError } from '../http';
 import {
   assertHeaderSafe,
@@ -19,6 +19,20 @@ import { type Actor, requireAccess } from './permissions';
 import { loadProviderTransport, resolveProviderId } from './providers';
 
 export const MAX_RECIPIENTS = 100;
+
+/**
+ * The display name on outgoing mail. Shared mailboxes can show who on the team wrote the
+ * message ("Taylor Brooks (Support)"); the address is always the mailbox's own.
+ */
+export function fromDisplayName(
+  mailbox: { kind: 'personal' | 'shared'; displayName: string; fromNameMode: FromNameMode },
+  userName: string,
+): string {
+  if (mailbox.kind === 'shared' && mailbox.fromNameMode === 'user_and_mailbox') {
+    return `${userName} (${mailbox.displayName})`;
+  }
+  return mailbox.displayName;
+}
 
 export interface SendInput {
   fromMailboxId: string;
@@ -42,7 +56,7 @@ const addr = (address: string): Address => ({ address: address.trim().toLowerCas
  */
 export async function sendMessage(
   platform: Platform,
-  actor: Actor,
+  actor: Actor & { name: string },
   input: SendInput,
   ip?: string,
 ): Promise<MessageSummary> {
@@ -55,9 +69,10 @@ export async function sendMessage(
   if (to.length + cc.length + bcc.length > MAX_RECIPIENTS) {
     throw new HttpError(400, 'too_many_recipients');
   }
+  const fromName = fromDisplayName(mailbox, actor.name);
   try {
     assertHeaderSafe(input.subject, 'subject');
-    assertHeaderSafe(mailbox.displayName, 'mailbox name');
+    assertHeaderSafe(fromName, 'sender name');
   } catch (err) {
     if (err instanceof HeaderError) throw new HttpError(400, 'invalid_header', err.message);
     throw err;
@@ -88,7 +103,7 @@ export async function sendMessage(
   const snippet = snippetOf(input.text);
   const sameThread = parent !== undefined && parent.mailboxId === mailbox.id;
   const threadId = sameThread && parent ? parent.threadId : newId('thr');
-  const from: Address = { name: mailbox.displayName, address: mailbox.address };
+  const from: Address = { name: fromName, address: mailbox.address };
 
   await db.batch([
     sameThread
@@ -194,5 +209,5 @@ export async function sendMessage(
 
   const [row] = await db.select().from(messages).where(eq(messages.id, id));
   if (!row) throw new Error('sent message vanished');
-  return toMessageSummary(row, sent);
+  return toMessageSummary(row, sent, { id: actor.id, name: actor.name });
 }

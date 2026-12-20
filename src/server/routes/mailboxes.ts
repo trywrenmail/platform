@@ -3,7 +3,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import type { AppEnv } from '../app';
 import { newId } from '../crypto/tokens';
-import { attachments, folders, messages } from '../db/schema';
+import { attachments, folders, fromNameModes, mailboxes, messages, users } from '../db/schema';
 import { badRequest, HttpError, notFound, parseJson } from '../http';
 import { currentUser, requireUser } from '../middleware/auth';
 import type { Platform } from '../platform';
@@ -20,6 +20,20 @@ const listQuery = z.object({
   before: z.iso.datetime().optional(),
   limit: z.coerce.number().int().min(1).max(100).default(50),
 });
+
+const settingsInput = z
+  .object({
+    signature: z
+      .string()
+      .max(2000)
+      .refine((v) => !v.includes('\0'), 'invalid character')
+      .nullable()
+      .optional(),
+    fromNameMode: z.enum(fromNameModes).optional(),
+  })
+  .refine((v) => v.signature !== undefined || v.fromNameMode !== undefined, {
+    message: 'nothing to change',
+  });
 
 const folderInput = z.object({
   name: z.string().trim().min(1).max(40),
@@ -75,6 +89,34 @@ export const mailboxRoutes = new Hono<AppEnv>()
   .use('*', requireUser)
   .get('/', async (c) => {
     return c.json(await loadMailboxSummaries(c.get('platform').db, currentUser(c)));
+  })
+
+  /** Mailbox-level settings managers may change: signature and sender-name style. */
+  .patch('/:id/settings', async (c) => {
+    const platform = c.get('platform');
+    const user = currentUser(c);
+    const { mailbox } = await requireAccess(platform.db, user, c.req.param('id'), 'manage');
+    const input = await parseJson(c, settingsInput);
+    if (input.fromNameMode === 'user_and_mailbox' && mailbox.kind === 'personal') {
+      throw badRequest('invalid_input', 'personal mailboxes always send under their own name');
+    }
+    const changes = {
+      ...(input.signature !== undefined && { signature: input.signature?.trim() || null }),
+      ...(input.fromNameMode !== undefined && { fromNameMode: input.fromNameMode }),
+    };
+    await platform.db.batch([
+      platform.db.update(mailboxes).set(changes).where(eq(mailboxes.id, mailbox.id)),
+      auditQuery(platform.db, {
+        actorUserId: user.id,
+        action: 'mailbox.update',
+        mailboxId: mailbox.id,
+        targetType: 'mailbox',
+        targetId: mailbox.id,
+        metadata: { fields: Object.keys(changes) },
+        ip: platform.clientIp(c),
+      }),
+    ]);
+    return c.json({ ok: true });
   })
 
   .get('/:id/folders', async (c) => {
@@ -159,16 +201,19 @@ export const mailboxRoutes = new Hono<AppEnv>()
     if (before) where.push(lt(messages.date, new Date(before)));
 
     const rows = await db
-      .select()
+      .select({ m: messages, senderName: users.name })
       .from(messages)
+      .leftJoin(users, eq(users.id, messages.sentByUserId))
       .where(and(...where))
       .orderBy(desc(messages.date))
       .limit(limit);
 
     return c.json(
-      rows.flatMap((m) => {
+      rows.flatMap(({ m, senderName }) => {
         const f = byId.get(m.folderId);
-        return f ? [toMessageSummary(m, f)] : [];
+        const sentBy =
+          m.sentByUserId && senderName ? { id: m.sentByUserId, name: senderName } : null;
+        return f ? [toMessageSummary(m, f, sentBy)] : [];
       }),
     );
   })
@@ -188,7 +233,19 @@ export const mailboxRoutes = new Hono<AppEnv>()
       .from(attachments)
       .where(eq(attachments.messageId, row.message.id))
       .orderBy(asc(attachments.filename));
-    return c.json(toMessageDetail(row.message, row.folder, { html, attachments: files }));
+    const [sender] = row.message.sentByUserId
+      ? await db
+          .select({ id: users.id, name: users.name })
+          .from(users)
+          .where(eq(users.id, row.message.sentByUserId))
+      : [];
+    return c.json(
+      toMessageDetail(row.message, row.folder, {
+        html,
+        attachments: files,
+        sentBy: sender ?? null,
+      }),
+    );
   })
 
   /**

@@ -21,6 +21,7 @@ export type AuditAction =
   | 'provider.delete'
   | 'settings.update'
   | 'inbound.create'
+  | 'mailbox.update'
   | 'inbound.delete'
   | 'message.move';
 

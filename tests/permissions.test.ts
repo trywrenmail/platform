@@ -136,7 +136,8 @@ describe('permission rules', () => {
     domainId: null,
     providerId: null,
     ownerUserId: null,
-    signatureHtml: null,
+    signature: null,
+    fromNameMode: 'mailbox' as const,
     createdAt: new Date(),
   };
   const member = {

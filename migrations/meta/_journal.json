@@ -8,6 +8,20 @@
       "when": 1797730060191,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797732110738,
+      "tag": "0001_mailbox_signature_and_from_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797732112531,
+      "tag": "0002_drop_signature_html",
+      "breakpoints": true
     }
   ]
 }

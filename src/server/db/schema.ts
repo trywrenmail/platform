@@ -91,6 +91,8 @@ export const domains = sqliteTable('domains', {
 });
 
 export const mailboxKinds = ['personal', 'shared'] as const;
+export const fromNameModes = ['mailbox', 'user_and_mailbox'] as const;
+export type FromNameMode = (typeof fromNameModes)[number];
 
 export const mailboxes = sqliteTable(
   'mailboxes',
@@ -103,7 +105,10 @@ export const mailboxes = sqliteTable(
     // overrides the domain's provider when set
     providerId: text('provider_id').references(() => providers.id, { onDelete: 'set null' }),
     ownerUserId: text('owner_user_id').references(() => users.id, { onDelete: 'cascade' }),
-    signatureHtml: text('signature_html'),
+    /** plain-text signature, inserted into compose when sending from this mailbox */
+    signature: text('signature'),
+    /** `mailbox`: "Support" · `user_and_mailbox`: "Taylor Brooks (Support)" (shared mailboxes) */
+    fromNameMode: text('from_name_mode', { enum: fromNameModes }).notNull().default('mailbox'),
     createdAt: createdAt(),
   },
   (t) => [index('mailboxes_owner_idx').on(t.ownerUserId)],

@@ -34,6 +34,8 @@ export function toMailboxSummary(
     displayName: m.displayName,
     permissions: access,
     counts,
+    signature: m.signature,
+    fromNameMode: m.fromNameMode,
   };
 }
 
@@ -44,7 +46,13 @@ export function toFolderSummary(f: Folder, count: number): FolderSummary {
 /** Folder key as the UI addresses it: system kind, or `f:<id>` for custom folders. */
 export const folderKey = (f: Pick<Folder, 'id' | 'systemKind'>) => f.systemKind ?? `f:${f.id}`;
 
-export function toMessageSummary(m: Message, folder: Folder): MessageSummary {
+export type SentBy = { id: string; name: string } | null;
+
+export function toMessageSummary(
+  m: Message,
+  folder: Folder,
+  sentBy: SentBy = null,
+): MessageSummary {
   return {
     id: m.id,
     mailboxId: m.mailboxId,
@@ -59,16 +67,21 @@ export function toMessageSummary(m: Message, folder: Folder): MessageSummary {
     isStarred: m.isStarred,
     status: m.status,
     hasAttachments: m.hasAttachments,
+    sentBy,
   };
 }
 
 export function toMessageDetail(
   m: Message,
   folder: Folder,
-  extra: { html: string | null; attachments: (typeof attachments.$inferSelect)[] },
+  extra: {
+    html: string | null;
+    attachments: (typeof attachments.$inferSelect)[];
+    sentBy: SentBy;
+  },
 ): MessageDetail {
   return {
-    ...toMessageSummary(m, folder),
+    ...toMessageSummary(m, folder, extra.sentBy),
     cc: m.cc,
     replyTo: m.replyTo,
     textBody: m.textBody,
