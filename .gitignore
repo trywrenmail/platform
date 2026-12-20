@@ -19,3 +19,8 @@ docs/ref-ui.png
 
 # Cloudflare dry-run output
 dist/worker/
+
+# impeccable working files (screenshots, comps)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/

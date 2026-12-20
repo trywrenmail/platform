@@ -1,0 +1,1174 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T14:36:37.033Z",
+  "title": "Design System: Wren",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Wren Green",
+        "dark": "#99d4a2",
+        "cssVar": "--md-primary",
+        "tonalRamp": [
+          "#00210b",
+          "#003918",
+          "#18512b",
+          "#326941",
+          "#659d70",
+          "#99d4a2",
+          "#b4f1bd",
+          "#c4ffcc"
+        ]
+      },
+      "on-primary": {
+        "role": "primary",
+        "displayName": "On Wren Green",
+        "dark": "#003918",
+        "cssVar": "--md-on-primary",
+        "tonalRamp": [
+          "#00210b",
+          "#003918",
+          "#18512b",
+          "#326941",
+          "#659d70",
+          "#99d4a2",
+          "#b4f1bd",
+          "#c4ffcc"
+        ]
+      },
+      "primary-container": {
+        "role": "primary",
+        "displayName": "Badge Mint",
+        "dark": "#1F6A3B",
+        "cssVar": "--md-primary-container",
+        "note": "Exact logo badge colour, overrides the generated tone.",
+        "tonalRamp": [
+          "#00210b",
+          "#003918",
+          "#18512b",
+          "#326941",
+          "#659d70",
+          "#99d4a2",
+          "#b4f1bd",
+          "#c4ffcc"
+        ]
+      },
+      "on-primary-container": {
+        "role": "primary",
+        "displayName": "Deep W",
+        "dark": "#BDEFC9",
+        "cssVar": "--md-on-primary-container",
+        "note": "Exact logo W stroke colour.",
+        "tonalRamp": [
+          "#00210b",
+          "#003918",
+          "#18512b",
+          "#326941",
+          "#659d70",
+          "#99d4a2",
+          "#b4f1bd",
+          "#c4ffcc"
+        ]
+      },
+      "secondary-container": {
+        "role": "primary",
+        "displayName": "Sage Indicator",
+        "dark": "#394b3b",
+        "cssVar": "--md-secondary-container",
+        "tonalRamp": [
+          "#0e1f12",
+          "#233426",
+          "#394b3b",
+          "#506352",
+          "#829683",
+          "#b7ccb7",
+          "#d3e8d2",
+          "#e1f7e0"
+        ]
+      },
+      "on-secondary-container": {
+        "role": "primary",
+        "displayName": "On Sage Indicator",
+        "dark": "#d3e8d2",
+        "cssVar": "--md-on-secondary-container",
+        "tonalRamp": [
+          "#0e1f12",
+          "#233426",
+          "#394b3b",
+          "#506352",
+          "#829683",
+          "#b7ccb7",
+          "#d3e8d2",
+          "#e1f7e0"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "dark": "#101510",
+        "cssVar": "--md-surface",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "surface-container-lowest": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "dark": "#0b0f0b",
+        "cssVar": "--md-surface-container-lowest",
+        "note": "Light-mode sheet. Dark sheet is surface-container.",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "surface-container-low": {
+        "role": "neutral",
+        "displayName": "Tinted Ground",
+        "dark": "#181d18",
+        "cssVar": "--md-surface-container-low",
+        "note": "Light-mode app ground. Dark ground is surface.",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "surface-container": {
+        "role": "neutral",
+        "displayName": "Menu Container",
+        "dark": "#1c211c",
+        "cssVar": "--md-surface-container",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "surface-container-high": {
+        "role": "neutral",
+        "displayName": "Raised Container",
+        "dark": "#262b26",
+        "cssVar": "--md-surface-container-high",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "surface-container-highest": {
+        "role": "neutral",
+        "displayName": "Highest Container",
+        "dark": "#313631",
+        "cssVar": "--md-surface-container-highest",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "dark": "#dfe4dc",
+        "cssVar": "--md-on-surface",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "dark": "#c1c9be",
+        "cssVar": "--md-on-surface-variant",
+        "tonalRamp": [
+          "#161d17",
+          "#2b322b",
+          "#414941",
+          "#596058",
+          "#8b938a",
+          "#c1c9be",
+          "#dde5da",
+          "#ebf3e8"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Outline",
+        "dark": "#8b938a",
+        "cssVar": "--md-outline",
+        "tonalRamp": [
+          "#161d17",
+          "#2b322b",
+          "#414941",
+          "#596058",
+          "#8b938a",
+          "#c1c9be",
+          "#dde5da",
+          "#ebf3e8"
+        ]
+      },
+      "outline-variant": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "dark": "#414941",
+        "cssVar": "--md-outline-variant",
+        "tonalRamp": [
+          "#161d17",
+          "#2b322b",
+          "#414941",
+          "#596058",
+          "#8b938a",
+          "#c1c9be",
+          "#dde5da",
+          "#ebf3e8"
+        ]
+      },
+      "inverse-surface": {
+        "role": "neutral",
+        "displayName": "Snackbar",
+        "dark": "#dfe4dc",
+        "cssVar": "--md-inverse-surface",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "inverse-on-surface": {
+        "role": "neutral",
+        "displayName": "On Snackbar",
+        "dark": "#2d322c",
+        "cssVar": "--md-inverse-on-surface",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error",
+        "dark": "#ffb4ab",
+        "cssVar": "--md-error",
+        "tonalRamp": [
+          "#410002",
+          "#690005",
+          "#93000a",
+          "#ba1a1a",
+          "#ff5449",
+          "#ffb4ab",
+          "#ffdad6",
+          "#ffedea"
+        ]
+      },
+      "on-error": {
+        "role": "error",
+        "displayName": "On Error",
+        "dark": "#690005",
+        "cssVar": "--md-on-error",
+        "tonalRamp": [
+          "#410002",
+          "#690005",
+          "#93000a",
+          "#ba1a1a",
+          "#ff5449",
+          "#ffb4ab",
+          "#ffdad6",
+          "#ffedea"
+        ]
+      },
+      "error-container": {
+        "role": "error",
+        "displayName": "Error Container",
+        "dark": "#93000a",
+        "cssVar": "--md-error-container",
+        "tonalRamp": [
+          "#410002",
+          "#690005",
+          "#93000a",
+          "#ba1a1a",
+          "#ff5449",
+          "#ffb4ab",
+          "#ffdad6",
+          "#ffedea"
+        ]
+      },
+      "on-error-container": {
+        "role": "error",
+        "displayName": "On Error Container",
+        "dark": "#ffdad6",
+        "cssVar": "--md-on-error-container",
+        "tonalRamp": [
+          "#410002",
+          "#690005",
+          "#93000a",
+          "#ba1a1a",
+          "#ff5449",
+          "#ffb4ab",
+          "#ffdad6",
+          "#ffedea"
+        ]
+      },
+      "warning": {
+        "role": "warning",
+        "displayName": "Amber Warning",
+        "dark": "#ffb94e",
+        "cssVar": "--md-warning",
+        "tonalRamp": [
+          "#291800",
+          "#452b00",
+          "#624000",
+          "#825500",
+          "#c48300",
+          "#ffb94e",
+          "#ffddb2",
+          "#ffeedc"
+        ]
+      },
+      "warning-container": {
+        "role": "warning",
+        "displayName": "Amber Warning Container",
+        "dark": "#624000",
+        "cssVar": "--md-warning-container",
+        "tonalRamp": [
+          "#291800",
+          "#452b00",
+          "#624000",
+          "#825500",
+          "#c48300",
+          "#ffb94e",
+          "#ffddb2",
+          "#ffeedc"
+        ]
+      },
+      "on-warning-container": {
+        "role": "warning",
+        "displayName": "On Amber Warning Container",
+        "dark": "#ffddb2",
+        "cssVar": "--md-on-warning-container",
+        "tonalRamp": [
+          "#291800",
+          "#452b00",
+          "#624000",
+          "#825500",
+          "#c48300",
+          "#ffb94e",
+          "#ffddb2",
+          "#ffeedc"
+        ]
+      },
+      "star": {
+        "role": "warning",
+        "displayName": "Star Amber",
+        "dark": "#ffb94e",
+        "cssVar": "--md-star",
+        "tonalRamp": [
+          "#291800",
+          "#452b00",
+          "#624000",
+          "#825500",
+          "#c48300",
+          "#ffb94e",
+          "#ffddb2",
+          "#ffeedc"
+        ]
+      },
+      "avatar-pink": {
+        "role": "identity",
+        "displayName": "Avatar Pink",
+        "dark": "#72304e",
+        "cssVar": "--md-avatar-0",
+        "note": "Hue 355, chroma 40, tone 88 light / 30 dark.",
+        "tonalRamp": [
+          "#3c0322",
+          "#561938",
+          "#72304e",
+          "#8e4767",
+          "#c9789a",
+          "#ffb0cf",
+          "#ffd9e5",
+          "#ffecf1"
+        ]
+      },
+      "on-avatar-pink": {
+        "role": "identity",
+        "displayName": "On Avatar Pink",
+        "dark": "#ffd9e5",
+        "cssVar": "--md-on-avatar-0",
+        "tonalRamp": [
+          "#3c0322",
+          "#561938",
+          "#72304e",
+          "#8e4767",
+          "#c9789a",
+          "#ffb0cf",
+          "#ffd9e5",
+          "#ffecf1"
+        ]
+      },
+      "avatar-butter": {
+        "role": "identity",
+        "displayName": "Avatar Butter",
+        "dark": "#594400",
+        "cssVar": "--md-avatar-1",
+        "note": "Hue 90, chroma 40, tone 88 light / 30 dark.",
+        "tonalRamp": [
+          "#241a00",
+          "#3e2e00",
+          "#594400",
+          "#755b00",
+          "#ad8d31",
+          "#e7c261",
+          "#ffdf92",
+          "#ffefcf"
+        ]
+      },
+      "on-avatar-butter": {
+        "role": "identity",
+        "displayName": "On Avatar Butter",
+        "dark": "#ffdf92",
+        "cssVar": "--md-on-avatar-1",
+        "tonalRamp": [
+          "#241a00",
+          "#3e2e00",
+          "#594400",
+          "#755b00",
+          "#ad8d31",
+          "#e7c261",
+          "#ffdf92",
+          "#ffefcf"
+        ]
+      },
+      "avatar-lavender": {
+        "role": "identity",
+        "displayName": "Avatar Lavender",
+        "dark": "#443e7f",
+        "cssVar": "--md-avatar-2",
+        "note": "Hue 290, chroma 40, tone 88 light / 30 dark.",
+        "tonalRamp": [
+          "#180f51",
+          "#2d2767",
+          "#443e7f",
+          "#5c5698",
+          "#8f89cf",
+          "#c6c0ff",
+          "#e4dfff",
+          "#f3eeff"
+        ]
+      },
+      "on-avatar-lavender": {
+        "role": "identity",
+        "displayName": "On Avatar Lavender",
+        "dark": "#e4dfff",
+        "cssVar": "--md-on-avatar-2",
+        "tonalRamp": [
+          "#180f51",
+          "#2d2767",
+          "#443e7f",
+          "#5c5698",
+          "#8f89cf",
+          "#c6c0ff",
+          "#e4dfff",
+          "#f3eeff"
+        ]
+      },
+      "avatar-peach": {
+        "role": "identity",
+        "displayName": "Avatar Peach",
+        "dark": "#753417",
+        "cssVar": "--md-avatar-3",
+        "note": "Hue 40, chroma 40, tone 88 light / 30 dark.",
+        "tonalRamp": [
+          "#370e00",
+          "#581e03",
+          "#753417",
+          "#924a2c",
+          "#cf7b59",
+          "#ffb599",
+          "#ffdbce",
+          "#ffede7"
+        ]
+      },
+      "on-avatar-peach": {
+        "role": "identity",
+        "displayName": "On Avatar Peach",
+        "dark": "#ffdbce",
+        "cssVar": "--md-on-avatar-3",
+        "tonalRamp": [
+          "#370e00",
+          "#581e03",
+          "#753417",
+          "#924a2c",
+          "#cf7b59",
+          "#ffb599",
+          "#ffdbce",
+          "#ffede7"
+        ]
+      },
+      "avatar-orchid": {
+        "role": "identity",
+        "displayName": "Avatar Orchid",
+        "dark": "#5f3670",
+        "cssVar": "--md-avatar-4",
+        "note": "Hue 320, chroma 40, tone 88 light / 30 dark.",
+        "tonalRamp": [
+          "#2f0641",
+          "#471f58",
+          "#5f3670",
+          "#794e8a",
+          "#ae7fc0",
+          "#e7b4f9",
+          "#f8d8ff",
+          "#feebff"
+        ]
+      },
+      "on-avatar-orchid": {
+        "role": "identity",
+        "displayName": "On Avatar Orchid",
+        "dark": "#f8d8ff",
+        "cssVar": "--md-on-avatar-4",
+        "tonalRamp": [
+          "#2f0641",
+          "#471f58",
+          "#5f3670",
+          "#794e8a",
+          "#ae7fc0",
+          "#e7b4f9",
+          "#f8d8ff",
+          "#feebff"
+        ]
+      },
+      "avatar-periwinkle": {
+        "role": "identity",
+        "displayName": "Avatar Periwinkle",
+        "dark": "#23467f",
+        "cssVar": "--md-avatar-5",
+        "note": "Hue 265, chroma 40, tone 88 light / 30 dark.",
+        "tonalRamp": [
+          "#001a40",
+          "#012f67",
+          "#23467f",
+          "#3d5e98",
+          "#7191ce",
+          "#acc7ff",
+          "#d7e2ff",
+          "#edf0ff"
+        ]
+      },
+      "on-avatar-periwinkle": {
+        "role": "identity",
+        "displayName": "On Avatar Periwinkle",
+        "dark": "#d7e2ff",
+        "cssVar": "--md-on-avatar-5",
+        "tonalRamp": [
+          "#001a40",
+          "#012f67",
+          "#23467f",
+          "#3d5e98",
+          "#7191ce",
+          "#acc7ff",
+          "#d7e2ff",
+          "#edf0ff"
+        ]
+      },
+      "banner-pink": {
+        "role": "decorative",
+        "displayName": "Banner Pink",
+        "dark": "#553b44",
+        "cssVar": "--md-banner-pink",
+        "note": "Sampled from public/brand/banner.png. Sign-in and setup background shapes only.",
+        "tonalRamp": [
+          "#2b151d",
+          "#422932",
+          "#5a3f49",
+          "#745660",
+          "#a98893",
+          "#e2bdc8",
+          "#ffd9e4",
+          "#ffecf0"
+        ]
+      },
+      "banner-butter": {
+        "role": "decorative",
+        "displayName": "Banner Butter",
+        "dark": "#524000",
+        "cssVar": "--md-banner-butter",
+        "note": "Sampled from public/brand/banner.png. Sign-in and setup background shapes only.",
+        "tonalRamp": [
+          "#241a00",
+          "#3d2f00",
+          "#574400",
+          "#725c12",
+          "#a88e41",
+          "#e1c471",
+          "#ffe08a",
+          "#ffefcc"
+        ]
+      },
+      "banner-lavender": {
+        "role": "decorative",
+        "displayName": "Banner Lavender",
+        "dark": "#3c4159",
+        "cssVar": "--md-banner-lavender",
+        "note": "Sampled from public/brand/banner.png. Sign-in and setup background shapes only.",
+        "tonalRamp": [
+          "#151a30",
+          "#2a2f46",
+          "#41465d",
+          "#585d76",
+          "#8b8faa",
+          "#c1c5e2",
+          "#dde1ff",
+          "#efefff"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Wren Green (dark theme)",
+        "cssVar": "--md-primary",
+        "note": "Dark-theme value of --md-primary.",
+        "tonalRamp": [
+          "#00210b",
+          "#003918",
+          "#18512b",
+          "#326941",
+          "#659d70",
+          "#99d4a2",
+          "#b4f1bd",
+          "#c4ffcc"
+        ]
+      },
+      "on-primary-dark": {
+        "role": "primary",
+        "displayName": "On Wren Green (dark theme)",
+        "cssVar": "--md-on-primary",
+        "note": "Dark-theme value of --md-on-primary.",
+        "tonalRamp": [
+          "#00210b",
+          "#003918",
+          "#18512b",
+          "#326941",
+          "#659d70",
+          "#99d4a2",
+          "#b4f1bd",
+          "#c4ffcc"
+        ]
+      },
+      "primary-container-dark": {
+        "role": "primary",
+        "displayName": "Badge Mint (dark theme)",
+        "cssVar": "--md-primary-container",
+        "note": "Dark-theme value of --md-primary-container.",
+        "tonalRamp": [
+          "#00210b",
+          "#003918",
+          "#18512b",
+          "#326941",
+          "#659d70",
+          "#99d4a2",
+          "#b4f1bd",
+          "#c4ffcc"
+        ]
+      },
+      "on-primary-container-dark": {
+        "role": "primary",
+        "displayName": "Deep W (dark theme)",
+        "cssVar": "--md-on-primary-container",
+        "note": "Dark-theme value of --md-on-primary-container.",
+        "tonalRamp": [
+          "#00210b",
+          "#003918",
+          "#18512b",
+          "#326941",
+          "#659d70",
+          "#99d4a2",
+          "#b4f1bd",
+          "#c4ffcc"
+        ]
+      },
+      "secondary-container-dark": {
+        "role": "primary",
+        "displayName": "Sage Indicator (dark theme)",
+        "cssVar": "--md-secondary-container",
+        "note": "Dark-theme value of --md-secondary-container.",
+        "tonalRamp": [
+          "#0e1f12",
+          "#233426",
+          "#394b3b",
+          "#506352",
+          "#829683",
+          "#b7ccb7",
+          "#d3e8d2",
+          "#e1f7e0"
+        ]
+      },
+      "on-secondary-container-dark": {
+        "role": "primary",
+        "displayName": "On Sage Indicator (dark theme)",
+        "cssVar": "--md-on-secondary-container",
+        "note": "Dark-theme value of --md-on-secondary-container.",
+        "tonalRamp": [
+          "#0e1f12",
+          "#233426",
+          "#394b3b",
+          "#506352",
+          "#829683",
+          "#b7ccb7",
+          "#d3e8d2",
+          "#e1f7e0"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark theme)",
+        "cssVar": "--md-surface",
+        "note": "Dark-theme value of --md-surface.",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "surface-container-dark": {
+        "role": "neutral",
+        "displayName": "Menu Container (dark theme)",
+        "cssVar": "--md-surface-container",
+        "note": "Dark-theme value of --md-surface-container.",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "surface-container-high-dark": {
+        "role": "neutral",
+        "displayName": "Raised Container (dark theme)",
+        "cssVar": "--md-surface-container-high",
+        "note": "Dark-theme value of --md-surface-container-high.",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "on-surface-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark theme)",
+        "cssVar": "--md-on-surface",
+        "note": "Dark-theme value of --md-on-surface.",
+        "tonalRamp": [
+          "#181d18",
+          "#2d322c",
+          "#434842",
+          "#5b605a",
+          "#8d928b",
+          "#c3c8c0",
+          "#dfe4dc",
+          "#eef2ea"
+        ]
+      },
+      "on-surface-variant-dark": {
+        "role": "neutral",
+        "displayName": "Muted Ink (dark theme)",
+        "cssVar": "--md-on-surface-variant",
+        "note": "Dark-theme value of --md-on-surface-variant.",
+        "tonalRamp": [
+          "#161d17",
+          "#2b322b",
+          "#414941",
+          "#596058",
+          "#8b938a",
+          "#c1c9be",
+          "#dde5da",
+          "#ebf3e8"
+        ]
+      },
+      "outline-dark": {
+        "role": "neutral",
+        "displayName": "Outline (dark theme)",
+        "cssVar": "--md-outline",
+        "note": "Dark-theme value of --md-outline.",
+        "tonalRamp": [
+          "#161d17",
+          "#2b322b",
+          "#414941",
+          "#596058",
+          "#8b938a",
+          "#c1c9be",
+          "#dde5da",
+          "#ebf3e8"
+        ]
+      },
+      "outline-variant-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark theme)",
+        "cssVar": "--md-outline-variant",
+        "note": "Dark-theme value of --md-outline-variant.",
+        "tonalRamp": [
+          "#161d17",
+          "#2b322b",
+          "#414941",
+          "#596058",
+          "#8b938a",
+          "#c1c9be",
+          "#dde5da",
+          "#ebf3e8"
+        ]
+      },
+      "star-dark": {
+        "role": "warning",
+        "displayName": "Star Amber (dark theme)",
+        "cssVar": "--md-star",
+        "note": "Dark-theme value of --md-star.",
+        "tonalRamp": [
+          "#291800",
+          "#452b00",
+          "#624000",
+          "#825500",
+          "#c48300",
+          "#ffb94e",
+          "#ffddb2",
+          "#ffeedc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline-sm": {
+        "displayName": "Headline small",
+        "purpose": "Open message subject, settings section titles, auth card title. The largest text in the app."
+      },
+      "title-lg": {
+        "displayName": "Title large",
+        "purpose": "Page titles and empty-state headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Mailbox name, Compose title, card titles."
+      },
+      "title-sm": {
+        "displayName": "Title small",
+        "purpose": "Nav items, button labels, sender names. 600 when active, 700 when unread."
+      },
+      "body-lg": {
+        "displayName": "Body large",
+        "purpose": "Inputs, plain-text bodies (70ch), menu items, descriptions (65ch)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Subject and snippet lines; page default."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Addresses, secondary lines, inline errors."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Counts, times, notched field labels, badges, hints. Tabular figures for numbers."
+      },
+      "label-sm": {
+        "displayName": "Label small",
+        "purpose": "Smallest annotations."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Lowercase \"wren\" beside the badge, at 0.82 times the badge size."
+      }
+    },
+    "shadows": [
+      {
+        "name": "e1",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15)",
+        "purpose": "Compose FAB at rest, sign-in card, filled button hover."
+      },
+      {
+        "name": "e2",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15)",
+        "purpose": "Menus, mobile drawer, Compose FAB hover."
+      },
+      {
+        "name": "e3",
+        "value": "0 4px 8px 3px rgb(0 0 0 / 0.15), 0 1px 3px 0 rgb(0 0 0 / 0.3)",
+        "purpose": "Compose window and snackbars."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-emphasized",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Avatar select flip (300ms), mobile drawer slide (300ms), FAB scallop turn (500ms)."
+      },
+      {
+        "name": "ease-emphasized-decelerate",
+        "value": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+        "purpose": "Defined for entering elements."
+      },
+      {
+        "name": "state-layer",
+        "value": "opacity 150ms linear",
+        "purpose": "Hover 8% / pressed 10% overlay of the content colour."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: 0.01ms; animation-duration: 0.01ms",
+        "purpose": "Applied globally under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Compose docks as a 560px window; snackbar stops being full width."
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "Standard drawer and rounded sheet; below it the drawer is modal and Compose is a floating FAB."
+      }
+    ],
+    "theming": {
+      "generator": "scripts/gen-theme.mjs (SchemeTonalSpot, seed #0B5127)",
+      "output": "src/web/theme.css",
+      "modes": "Follows prefers-color-scheme; data-theme=\"light\" or \"dark\" on <html> overrides it. The choice is stored per device under localStorage key wren-theme and applied before first paint by public/theme-init.js.",
+      "shellAliases": {
+        "light": {
+          "ground": "surface-container-low",
+          "sheet": "surface-container-lowest",
+          "card": "surface-container-low"
+        },
+        "dark": {
+          "ground": "surface",
+          "sheet": "surface-container",
+          "card": "surface-container-high"
+        }
+      }
+    },
+    "icons": {
+      "family": "Material Symbols Rounded, weight 400",
+      "delivery": "Inlined SVG paths at build time (components/icons.tsx)",
+      "activeState": "Filled variant for the active or on state."
+    }
+  },
+  "components": [
+    {
+      "name": "Filled Button",
+      "kind": "button",
+      "refersTo": "button-filled",
+      "description": "The one primary action in a form or composer (Send, Save, Sign in).",
+      "html": "<button class=\"ds-btn-filled\"><svg viewBox=\"0 -960 960 960\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M162-178q-15 6-28.5-2.5T120-205v-200l302-75-302-77v-198q0-16 13.5-24.5T162-782l652 274q18 8 18 28t-18 28L162-178Z\"/></svg>Send</button>",
+      "css": ".ds-btn-filled { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 9999px; font-family: \"Google Sans Flex Variable\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; cursor: pointer; white-space: nowrap; padding: 0 24px 0 16px; border: none; background: var(--md-primary); color: var(--md-on-primary); transition: box-shadow 150ms; } .ds-btn-filled:hover { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15); } .ds-btn-filled { position: relative; isolation: isolate; } .ds-btn-filled::before { content: \"\"; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity 150ms linear; z-index: -1; pointer-events: none; } .ds-btn-filled:hover::before { opacity: 0.08; } .ds-btn-filled:active::before { opacity: 0.1; } .ds-btn-filled:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "Secondary actions; message actions use it with a leading icon.",
+      "html": "<button class=\"ds-btn-outlined\"><svg viewBox=\"0 -960 960 960\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m236-494 142 142q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L141-503q-9-9-9-21t9-21l194-194q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L236-554h406q85 0 141.5 56.5T840-356v126q0 13-8.5 21.5T810-200q-13 0-21.5-8.5T780-230v-126q0-60-39-99t-99-39H236Z\"/></svg>Reply</button>",
+      "css": ".ds-btn-outlined { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 9999px; font-family: \"Google Sans Flex Variable\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; cursor: pointer; white-space: nowrap; padding: 0 24px 0 16px; border: 1px solid var(--md-outline); background: transparent; color: var(--md-primary); } .ds-btn-outlined { position: relative; isolation: isolate; } .ds-btn-outlined::before { content: \"\"; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity 150ms linear; z-index: -1; pointer-events: none; } .ds-btn-outlined:hover::before { opacity: 0.08; } .ds-btn-outlined:active::before { opacity: 0.1; } .ds-btn-outlined:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Low-emphasis actions such as Try again.",
+      "html": "<button class=\"ds-btn-text\">Try again</button>",
+      "css": ".ds-btn-text { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 9999px; font-family: \"Google Sans Flex Variable\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; cursor: pointer; white-space: nowrap; padding: 0 12px; border: none; background: transparent; color: var(--md-primary); } .ds-btn-text { position: relative; isolation: isolate; } .ds-btn-text::before { content: \"\"; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity 150ms linear; z-index: -1; pointer-events: none; } .ds-btn-text:hover::before { opacity: 0.08; } .ds-btn-text:active::before { opacity: 0.1; } .ds-btn-text:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }"
+    },
+    {
+      "name": "Compose FAB",
+      "kind": "custom",
+      "refersTo": "fab-compose",
+      "description": "Extended FAB with the pencil on the Wren scallop; the scallop turns 40 degrees on hover.",
+      "html": "<button class=\"ds-fab\"><span class=\"ds-fab-icon\"><svg class=\"ds-fab-scallop\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M97.88 50C97.66 50.56 97.42 51.11 97.19 51.65C96.97 52.19 96.73 52.72 96.52 53.25C96.3 53.78 96.09 54.3 95.91 54.83C95.73 55.35 95.56 55.86 95.42 56.38C95.27 56.9 95.16 57.42 95.06 57.95C94.97 58.47 94.9 59 94.86 59.54C94.81 60.07 94.8 60.61 94.79 61.17C94.79 61.72 94.81 62.28 94.83 62.85C94.85 63.42 94.88 64.01 94.91 64.59C94.94 65.18 94.98 65.78 94.99 66.38C95.01 66.97 95.02 67.58 95 68.18C94.98 68.78 94.95 69.39 94.88 69.98C94.81 70.57 94.71 71.17 94.58 71.74C94.44 72.31 94.27 72.88 94.06 73.42C93.84 73.97 93.59 74.5 93.3 75C93.01 75.5 92.68 75.99 92.31 76.44C91.95 76.9 91.54 77.33 91.12 77.73C90.69 78.14 90.22 78.52 89.74 78.88C89.27 79.23 88.76 79.56 88.25 79.88C87.73 80.2 87.2 80.49 86.68 80.78C86.15 81.06 85.62 81.33 85.09 81.6C84.57 81.87 84.05 82.13 83.54 82.39C83.04 82.66 82.54 82.93 82.07 83.21C81.59 83.49 81.13 83.77 80.69 84.08C80.25 84.39 79.82 84.71 79.41 85.05C79 85.4 78.62 85.76 78.24 86.14C77.86 86.52 77.49 86.93 77.13 87.35C76.77 87.77 76.43 88.21 76.08 88.66C75.72 89.11 75.38 89.58 75.02 90.05C74.67 90.52 74.31 91 73.94 91.46C73.57 91.93 73.19 92.41 72.79 92.85C72.38 93.3 71.97 93.74 71.54 94.15C71.1 94.56 70.65 94.96 70.17 95.31C69.7 95.66 69.2 95.98 68.69 96.26C68.18 96.54 67.65 96.79 67.1 96.98C66.56 97.18 65.99 97.34 65.42 97.45C64.85 97.57 64.26 97.64 63.67 97.67C63.08 97.71 62.48 97.7 61.88 97.67C61.29 97.63 60.69 97.56 60.09 97.47C59.5 97.39 58.9 97.27 58.31 97.15C57.73 97.03 57.15 96.89 56.57 96.76C56 96.63 55.43 96.5 54.87 96.38C54.32 96.26 53.77 96.14 53.22 96.05C52.67 95.96 52.14 95.88 51.6 95.83C51.06 95.79 50.53 95.76 50 95.76C49.47 95.76 48.94 95.79 48.4 95.83C47.86 95.88 47.33 95.96 46.78 96.05C46.23 96.14 45.68 96.26 45.13 96.38C44.57 96.5 44 96.63 43.43 96.76C42.85 96.89 42.27 97.03 41.69 97.15C41.1 97.27 40.5 97.39 39.91 97.47C39.31 97.56 38.71 97.63 38.12 97.67C37.52 97.7 36.92 97.71 36.33 97.67C35.74 97.64 35.15 97.57 34.58 97.45C34.01 97.34 33.44 97.18 32.9 96.98C32.35 96.79 31.82 96.54 31.31 96.26C30.8 95.98 30.3 95.66 29.83 95.31C29.35 94.96 28.9 94.56 28.46 94.15C28.03 93.74 27.62 93.3 27.21 92.85C26.81 92.41 26.43 91.93 26.06 91.46C25.69 91 25.33 90.52 24.98 90.05C24.62 89.58 24.28 89.11 23.92 88.66C23.57 88.21 23.23 87.77 22.87 87.35C22.51 86.93 22.14 86.52 21.76 86.14C21.38 85.76 21 85.4 20.59 85.05C20.18 84.71 19.75 84.39 19.31 84.08C18.87 83.77 18.41 83.49 17.93 83.21C17.46 82.93 16.96 82.66 16.46 82.39C15.95 82.13 15.43 81.87 14.91 81.6C14.38 81.33 13.85 81.06 13.32 80.78C12.8 80.49 12.27 80.2 11.75 79.88C11.24 79.56 10.73 79.23 10.26 78.88C9.78 78.52 9.31 78.14 8.88 77.73C8.46 77.33 8.05 76.9 7.69 76.44C7.32 75.99 6.99 75.5 6.7 75C6.41 74.5 6.16 73.97 5.94 73.42C5.73 72.88 5.56 72.31 5.42 71.74C5.29 71.17 5.19 70.57 5.12 69.98C5.05 69.39 5.02 68.78 5 68.18C4.98 67.58 4.99 66.97 5.01 66.38C5.02 65.78 5.06 65.18 5.09 64.59C5.12 64.01 5.15 63.42 5.17 62.85C5.19 62.28 5.21 61.72 5.21 61.17C5.2 60.61 5.19 60.07 5.14 59.54C5.1 59 5.03 58.47 4.94 57.95C4.84 57.42 4.73 56.9 4.58 56.38C4.44 55.86 4.27 55.35 4.09 54.83C3.91 54.3 3.7 53.78 3.48 53.25C3.27 52.72 3.03 52.19 2.81 51.65C2.58 51.11 2.34 50.56 2.12 50C1.9 49.44 1.68 48.88 1.5 48.31C1.31 47.74 1.13 47.15 0.99 46.57C0.86 45.99 0.74 45.4 0.68 44.82C0.61 44.23 0.58 43.64 0.59 43.06C0.6 42.47 0.66 41.89 0.76 41.32C0.86 40.75 1.01 40.18 1.19 39.63C1.38 39.07 1.61 38.53 1.88 38C2.14 37.47 2.45 36.96 2.78 36.46C3.1 35.96 3.47 35.47 3.84 35C4.21 34.53 4.61 34.07 5.01 33.62C5.4 33.18 5.82 32.74 6.22 32.31C6.61 31.88 7.02 31.46 7.4 31.03C7.78 30.61 8.16 30.19 8.51 29.76C8.86 29.34 9.2 28.91 9.51 28.47C9.82 28.03 10.11 27.58 10.37 27.12C10.64 26.66 10.88 26.19 11.11 25.7C11.33 25.21 11.53 24.7 11.73 24.19C11.92 23.67 12.1 23.13 12.27 22.59C12.45 22.05 12.61 21.49 12.79 20.93C12.96 20.37 13.13 19.79 13.32 19.22C13.51 18.66 13.71 18.08 13.93 17.52C14.16 16.97 14.39 16.41 14.66 15.87C14.93 15.34 15.22 14.82 15.55 14.32C15.87 13.83 16.23 13.36 16.61 12.92C17 12.48 17.42 12.07 17.86 11.7C18.31 11.32 18.78 10.98 19.28 10.68C19.78 10.38 20.31 10.11 20.85 9.88C21.39 9.64 21.96 9.45 22.53 9.27C23.1 9.1 23.69 8.96 24.28 8.84C24.87 8.72 25.47 8.63 26.06 8.54C26.65 8.45 27.25 8.38 27.83 8.3C28.41 8.23 28.99 8.17 29.56 8.09C30.12 8.01 30.68 7.93 31.22 7.83C31.77 7.73 32.3 7.62 32.82 7.48C33.34 7.34 33.85 7.18 34.35 7C34.85 6.82 35.34 6.61 35.83 6.38C36.32 6.15 36.79 5.9 37.28 5.63C37.76 5.35 38.23 5.06 38.72 4.75C39.2 4.45 39.69 4.13 40.18 3.81C40.68 3.49 41.18 3.16 41.69 2.85C42.2 2.54 42.72 2.22 43.25 1.94C43.78 1.65 44.32 1.38 44.86 1.14C45.41 0.91 45.97 0.69 46.54 0.53C47.11 0.36 47.68 0.22 48.26 0.13C48.84 0.05 49.42 0 50 0C50.58 0 51.16 0.05 51.74 0.13C52.32 0.22 52.89 0.36 53.46 0.53C54.03 0.69 54.59 0.91 55.14 1.14C55.68 1.38 56.22 1.65 56.75 1.94C57.28 2.22 57.8 2.54 58.31 2.85C58.82 3.16 59.32 3.49 59.82 3.81C60.31 4.13 60.8 4.45 61.28 4.75C61.77 5.06 62.24 5.35 62.72 5.63C63.21 5.9 63.68 6.15 64.17 6.38C64.66 6.61 65.15 6.82 65.65 7C66.15 7.18 66.66 7.34 67.18 7.48C67.7 7.62 68.23 7.73 68.78 7.83C69.32 7.93 69.88 8.01 70.44 8.09C71.01 8.17 71.59 8.23 72.17 8.3C72.75 8.38 73.35 8.45 73.94 8.54C74.53 8.63 75.13 8.72 75.72 8.84C76.31 8.96 76.9 9.1 77.47 9.27C78.04 9.45 78.61 9.64 79.15 9.88C79.69 10.11 80.22 10.38 80.72 10.68C81.22 10.98 81.69 11.32 82.14 11.7C82.58 12.07 83 12.48 83.39 12.92C83.77 13.36 84.13 13.83 84.45 14.32C84.78 14.82 85.07 15.34 85.34 15.87C85.61 16.41 85.84 16.97 86.07 17.52C86.29 18.08 86.49 18.66 86.68 19.22C86.87 19.79 87.04 20.37 87.21 20.93C87.39 21.49 87.55 22.05 87.73 22.59C87.9 23.13 88.08 23.67 88.27 24.19C88.47 24.7 88.67 25.21 88.89 25.7C89.12 26.19 89.36 26.66 89.63 27.12C89.89 27.58 90.18 28.03 90.49 28.47C90.8 28.91 91.14 29.34 91.49 29.76C91.84 30.19 92.22 30.61 92.6 31.03C92.98 31.46 93.39 31.88 93.78 32.31C94.18 32.74 94.6 33.18 94.99 33.62C95.39 34.07 95.79 34.53 96.16 35C96.53 35.47 96.9 35.96 97.22 36.46C97.55 36.96 97.86 37.47 98.12 38C98.39 38.53 98.62 39.07 98.81 39.63C98.99 40.18 99.14 40.75 99.24 41.32C99.34 41.89 99.4 42.47 99.41 43.06C99.42 43.64 99.39 44.23 99.32 44.82C99.26 45.4 99.14 45.99 99.01 46.57C98.87 47.15 98.69 47.74 98.5 48.31C98.32 48.88 98.1 49.44 97.88 50Z\" fill=\"var(--md-on-primary-container)\"/></svg><span class=\"ds-fab-glyph\"><svg viewBox=\"0 -960 960 960\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M150-120q-13 0-21.5-8.5T120-150v-73q0-12 5-23.5t13-19.5l557-556q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L266-138q-8 8-19.5 13t-23.5 5h-73Zm589-577 40-40-41-41-40 40 41 41Z\"/></svg></span></span>Compose</button>",
+      "css": ".ds-fab { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px 0 12px; border: none; border-radius: 16px; background: var(--md-primary-container); color: var(--md-on-primary-container); font-family: \"Google Sans Flex Variable\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; cursor: pointer; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15); transition: box-shadow 150ms; } .ds-fab:hover { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15); } .ds-fab-icon { position: relative; display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; } .ds-fab-scallop { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 500ms cubic-bezier(0.2, 0, 0, 1); } .ds-fab:hover .ds-fab-scallop { transform: rotate(40deg); } .ds-fab-glyph { position: relative; display: inline-flex; color: var(--md-primary-container); } .ds-fab { position: relative; isolation: isolate; } .ds-fab::before { content: \"\"; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity 150ms linear; z-index: -1; pointer-events: none; } .ds-fab:hover::before { opacity: 0.08; } .ds-fab:active::before { opacity: 0.1; } .ds-fab:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outlined Field",
+      "kind": "input",
+      "refersTo": "field-outlined",
+      "description": "M3 outlined field with the label in a notch filled by the surface colour.",
+      "html": "<div class=\"ds-field\"><input id=\"ds-field-email\" class=\"ds-field-input\" type=\"email\" placeholder=\" \" /><label for=\"ds-field-email\" class=\"ds-field-label\">Email</label></div>",
+      "css": ".ds-field { position: relative; padding-top: 8px; max-width: 360px; --field-ground: var(--md-surface-container-lowest); } .ds-field-input { box-sizing: border-box; width: 100%; height: 56px; padding: 0 16px; border: 1px solid var(--md-outline); border-radius: 12px; background: transparent; color: var(--md-on-surface); font-family: \"Google Sans Flex Variable\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.5rem; outline: none; caret-color: var(--md-primary); transition: border-color 150ms; } .ds-field-input:hover { border-color: var(--md-on-surface); } .ds-field-input:focus { border: 2px solid var(--md-primary); padding: 0 15px; } .ds-field-label { position: absolute; top: -2px; left: 12px; padding: 0 4px; background: var(--field-ground); color: var(--md-on-surface-variant); font-family: \"Google Sans Flex Variable\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; line-height: 1rem; font-weight: 500; pointer-events: none; } .ds-field:focus-within .ds-field-label { color: var(--md-primary); }"
+    },
+    {
+      "name": "Search Bar",
+      "kind": "input",
+      "refersTo": "search-bar",
+      "description": "Filled pill search above the message list.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 -960 960 960\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z\"/></svg><input type=\"search\" placeholder=\"Search inbox\" aria-label=\"Search inbox\" /></label>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 12px; height: 48px; max-width: 480px; padding: 0 16px; border-radius: 9999px; background: var(--md-surface-container-high); color: var(--md-on-surface-variant); transition: background 150ms; } .ds-search:focus-within { background: var(--md-surface-container-highest); } .ds-search input { flex: 1; min-width: 0; height: 100%; border: none; background: transparent; color: var(--md-on-surface); font-family: \"Google Sans Flex Variable\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; outline: none; } .ds-search input::placeholder { color: var(--md-on-surface-variant); }"
+    },
+    {
+      "name": "Navigation Drawer Items",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Pill items on the tinted ground; the active folder gets a sage pill and a filled icon.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-item ds-nav-active\" aria-current=\"page\"><svg viewBox=\"0 -960 960 960\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm300-173q35 0 64-18t47-48q6-11 18-14t24-3h147v-404H180v404h147q12 0 24 3t18 14q18 30 47 48t64 18Z\"/></svg><span>Inbox</span><span class=\"ds-nav-count\">2</span></a><a href=\"#\" class=\"ds-nav-item\"><svg viewBox=\"0 -960 960 960\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m323-245 157-94 157 95-42-178 138-120-182-16-71-168-71 167-182 16 138 120-42 178Zm157-24L294-157q-8 5-17 4.5t-16-5.5q-7-5-10.5-13t-1.5-18l49-212-164-143q-8-7-9.5-15.5t.5-16.5q2-8 9-13.5t17-6.5l217-19 84-200q4-9 12-13.5t16-4.5q8 0 16 4.5t12 13.5l84 200 217 19q10 1 17 6.5t9 13.5q2 8 .5 16.5T826-544L662-401l49 212q2 10-1.5 18T699-158q-7 5-16 5.5t-17-4.5L480-269Zm0-206Z\"/></svg><span>Starred</span></a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 2px; width: 256px; padding: 12px; background: var(--md-surface-container-low); } .ds-nav-item { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 16px; border-radius: 9999px; color: var(--md-on-surface-variant); text-decoration: none; font-family: \"Google Sans Flex Variable\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; } .ds-nav-item span:first-of-type { color: var(--md-on-surface); } .ds-nav-active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-weight: 600; } .ds-nav-active span:first-of-type { color: var(--md-on-surface); } .ds-nav-count { margin-left: auto; font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-nav-item { position: relative; isolation: isolate; } .ds-nav-item::before { content: \"\"; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity 150ms linear; z-index: -1; pointer-events: none; } .ds-nav-item:hover::before { opacity: 0.08; } .ds-nav-item:active::before { opacity: 0.1; } .ds-nav-item:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }"
+    },
+    {
+      "name": "Message Row with Scalloped Avatar",
+      "kind": "custom",
+      "refersTo": "list-row-selected",
+      "description": "Three-line row; selecting turns the scalloped avatar into a rotated primary check and fills the row with the sage indicator.",
+      "html": "<ul class=\"ds-rows\"><li class=\"ds-row\"><span class=\"ds-avatar\" style=\"background: var(--md-avatar-0); color: var(--md-on-avatar-0)\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M97.88 50C97.66 50.56 97.42 51.11 97.19 51.65C96.97 52.19 96.73 52.72 96.52 53.25C96.3 53.78 96.09 54.3 95.91 54.83C95.73 55.35 95.56 55.86 95.42 56.38C95.27 56.9 95.16 57.42 95.06 57.95C94.97 58.47 94.9 59 94.86 59.54C94.81 60.07 94.8 60.61 94.79 61.17C94.79 61.72 94.81 62.28 94.83 62.85C94.85 63.42 94.88 64.01 94.91 64.59C94.94 65.18 94.98 65.78 94.99 66.38C95.01 66.97 95.02 67.58 95 68.18C94.98 68.78 94.95 69.39 94.88 69.98C94.81 70.57 94.71 71.17 94.58 71.74C94.44 72.31 94.27 72.88 94.06 73.42C93.84 73.97 93.59 74.5 93.3 75C93.01 75.5 92.68 75.99 92.31 76.44C91.95 76.9 91.54 77.33 91.12 77.73C90.69 78.14 90.22 78.52 89.74 78.88C89.27 79.23 88.76 79.56 88.25 79.88C87.73 80.2 87.2 80.49 86.68 80.78C86.15 81.06 85.62 81.33 85.09 81.6C84.57 81.87 84.05 82.13 83.54 82.39C83.04 82.66 82.54 82.93 82.07 83.21C81.59 83.49 81.13 83.77 80.69 84.08C80.25 84.39 79.82 84.71 79.41 85.05C79 85.4 78.62 85.76 78.24 86.14C77.86 86.52 77.49 86.93 77.13 87.35C76.77 87.77 76.43 88.21 76.08 88.66C75.72 89.11 75.38 89.58 75.02 90.05C74.67 90.52 74.31 91 73.94 91.46C73.57 91.93 73.19 92.41 72.79 92.85C72.38 93.3 71.97 93.74 71.54 94.15C71.1 94.56 70.65 94.96 70.17 95.31C69.7 95.66 69.2 95.98 68.69 96.26C68.18 96.54 67.65 96.79 67.1 96.98C66.56 97.18 65.99 97.34 65.42 97.45C64.85 97.57 64.26 97.64 63.67 97.67C63.08 97.71 62.48 97.7 61.88 97.67C61.29 97.63 60.69 97.56 60.09 97.47C59.5 97.39 58.9 97.27 58.31 97.15C57.73 97.03 57.15 96.89 56.57 96.76C56 96.63 55.43 96.5 54.87 96.38C54.32 96.26 53.77 96.14 53.22 96.05C52.67 95.96 52.14 95.88 51.6 95.83C51.06 95.79 50.53 95.76 50 95.76C49.47 95.76 48.94 95.79 48.4 95.83C47.86 95.88 47.33 95.96 46.78 96.05C46.23 96.14 45.68 96.26 45.13 96.38C44.57 96.5 44 96.63 43.43 96.76C42.85 96.89 42.27 97.03 41.69 97.15C41.1 97.27 40.5 97.39 39.91 97.47C39.31 97.56 38.71 97.63 38.12 97.67C37.52 97.7 36.92 97.71 36.33 97.67C35.74 97.64 35.15 97.57 34.58 97.45C34.01 97.34 33.44 97.18 32.9 96.98C32.35 96.79 31.82 96.54 31.31 96.26C30.8 95.98 30.3 95.66 29.83 95.31C29.35 94.96 28.9 94.56 28.46 94.15C28.03 93.74 27.62 93.3 27.21 92.85C26.81 92.41 26.43 91.93 26.06 91.46C25.69 91 25.33 90.52 24.98 90.05C24.62 89.58 24.28 89.11 23.92 88.66C23.57 88.21 23.23 87.77 22.87 87.35C22.51 86.93 22.14 86.52 21.76 86.14C21.38 85.76 21 85.4 20.59 85.05C20.18 84.71 19.75 84.39 19.31 84.08C18.87 83.77 18.41 83.49 17.93 83.21C17.46 82.93 16.96 82.66 16.46 82.39C15.95 82.13 15.43 81.87 14.91 81.6C14.38 81.33 13.85 81.06 13.32 80.78C12.8 80.49 12.27 80.2 11.75 79.88C11.24 79.56 10.73 79.23 10.26 78.88C9.78 78.52 9.31 78.14 8.88 77.73C8.46 77.33 8.05 76.9 7.69 76.44C7.32 75.99 6.99 75.5 6.7 75C6.41 74.5 6.16 73.97 5.94 73.42C5.73 72.88 5.56 72.31 5.42 71.74C5.29 71.17 5.19 70.57 5.12 69.98C5.05 69.39 5.02 68.78 5 68.18C4.98 67.58 4.99 66.97 5.01 66.38C5.02 65.78 5.06 65.18 5.09 64.59C5.12 64.01 5.15 63.42 5.17 62.85C5.19 62.28 5.21 61.72 5.21 61.17C5.2 60.61 5.19 60.07 5.14 59.54C5.1 59 5.03 58.47 4.94 57.95C4.84 57.42 4.73 56.9 4.58 56.38C4.44 55.86 4.27 55.35 4.09 54.83C3.91 54.3 3.7 53.78 3.48 53.25C3.27 52.72 3.03 52.19 2.81 51.65C2.58 51.11 2.34 50.56 2.12 50C1.9 49.44 1.68 48.88 1.5 48.31C1.31 47.74 1.13 47.15 0.99 46.57C0.86 45.99 0.74 45.4 0.68 44.82C0.61 44.23 0.58 43.64 0.59 43.06C0.6 42.47 0.66 41.89 0.76 41.32C0.86 40.75 1.01 40.18 1.19 39.63C1.38 39.07 1.61 38.53 1.88 38C2.14 37.47 2.45 36.96 2.78 36.46C3.1 35.96 3.47 35.47 3.84 35C4.21 34.53 4.61 34.07 5.01 33.62C5.4 33.18 5.82 32.74 6.22 32.31C6.61 31.88 7.02 31.46 7.4 31.03C7.78 30.61 8.16 30.19 8.51 29.76C8.86 29.34 9.2 28.91 9.51 28.47C9.82 28.03 10.11 27.58 10.37 27.12C10.64 26.66 10.88 26.19 11.11 25.7C11.33 25.21 11.53 24.7 11.73 24.19C11.92 23.67 12.1 23.13 12.27 22.59C12.45 22.05 12.61 21.49 12.79 20.93C12.96 20.37 13.13 19.79 13.32 19.22C13.51 18.66 13.71 18.08 13.93 17.52C14.16 16.97 14.39 16.41 14.66 15.87C14.93 15.34 15.22 14.82 15.55 14.32C15.87 13.83 16.23 13.36 16.61 12.92C17 12.48 17.42 12.07 17.86 11.7C18.31 11.32 18.78 10.98 19.28 10.68C19.78 10.38 20.31 10.11 20.85 9.88C21.39 9.64 21.96 9.45 22.53 9.27C23.1 9.1 23.69 8.96 24.28 8.84C24.87 8.72 25.47 8.63 26.06 8.54C26.65 8.45 27.25 8.38 27.83 8.3C28.41 8.23 28.99 8.17 29.56 8.09C30.12 8.01 30.68 7.93 31.22 7.83C31.77 7.73 32.3 7.62 32.82 7.48C33.34 7.34 33.85 7.18 34.35 7C34.85 6.82 35.34 6.61 35.83 6.38C36.32 6.15 36.79 5.9 37.28 5.63C37.76 5.35 38.23 5.06 38.72 4.75C39.2 4.45 39.69 4.13 40.18 3.81C40.68 3.49 41.18 3.16 41.69 2.85C42.2 2.54 42.72 2.22 43.25 1.94C43.78 1.65 44.32 1.38 44.86 1.14C45.41 0.91 45.97 0.69 46.54 0.53C47.11 0.36 47.68 0.22 48.26 0.13C48.84 0.05 49.42 0 50 0C50.58 0 51.16 0.05 51.74 0.13C52.32 0.22 52.89 0.36 53.46 0.53C54.03 0.69 54.59 0.91 55.14 1.14C55.68 1.38 56.22 1.65 56.75 1.94C57.28 2.22 57.8 2.54 58.31 2.85C58.82 3.16 59.32 3.49 59.82 3.81C60.31 4.13 60.8 4.45 61.28 4.75C61.77 5.06 62.24 5.35 62.72 5.63C63.21 5.9 63.68 6.15 64.17 6.38C64.66 6.61 65.15 6.82 65.65 7C66.15 7.18 66.66 7.34 67.18 7.48C67.7 7.62 68.23 7.73 68.78 7.83C69.32 7.93 69.88 8.01 70.44 8.09C71.01 8.17 71.59 8.23 72.17 8.3C72.75 8.38 73.35 8.45 73.94 8.54C74.53 8.63 75.13 8.72 75.72 8.84C76.31 8.96 76.9 9.1 77.47 9.27C78.04 9.45 78.61 9.64 79.15 9.88C79.69 10.11 80.22 10.38 80.72 10.68C81.22 10.98 81.69 11.32 82.14 11.7C82.58 12.07 83 12.48 83.39 12.92C83.77 13.36 84.13 13.83 84.45 14.32C84.78 14.82 85.07 15.34 85.34 15.87C85.61 16.41 85.84 16.97 86.07 17.52C86.29 18.08 86.49 18.66 86.68 19.22C86.87 19.79 87.04 20.37 87.21 20.93C87.39 21.49 87.55 22.05 87.73 22.59C87.9 23.13 88.08 23.67 88.27 24.19C88.47 24.7 88.67 25.21 88.89 25.7C89.12 26.19 89.36 26.66 89.63 27.12C89.89 27.58 90.18 28.03 90.49 28.47C90.8 28.91 91.14 29.34 91.49 29.76C91.84 30.19 92.22 30.61 92.6 31.03C92.98 31.46 93.39 31.88 93.78 32.31C94.18 32.74 94.6 33.18 94.99 33.62C95.39 34.07 95.79 34.53 96.16 35C96.53 35.47 96.9 35.96 97.22 36.46C97.55 36.96 97.86 37.47 98.12 38C98.39 38.53 98.62 39.07 98.81 39.63C98.99 40.18 99.14 40.75 99.24 41.32C99.34 41.89 99.4 42.47 99.41 43.06C99.42 43.64 99.39 44.23 99.32 44.82C99.26 45.4 99.14 45.99 99.01 46.57C98.87 47.15 98.69 47.74 98.5 48.31C98.32 48.88 98.1 49.44 97.88 50Z\" fill=\"currentColor\"/></svg><b>MD</b></span><div class=\"ds-row-text\"><div class=\"ds-row-top\"><span class=\"ds-row-from\">Morgan Diaz</span><span class=\"ds-row-time\">45 mins</span></div><div class=\"ds-row-subject\">December report</div><div class=\"ds-row-snippet\">Hi team, the numbers are in.</div></div></li><li class=\"ds-row ds-row-selected\"><span class=\"ds-avatar ds-avatar-selected\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M97.88 50C97.66 50.56 97.42 51.11 97.19 51.65C96.97 52.19 96.73 52.72 96.52 53.25C96.3 53.78 96.09 54.3 95.91 54.83C95.73 55.35 95.56 55.86 95.42 56.38C95.27 56.9 95.16 57.42 95.06 57.95C94.97 58.47 94.9 59 94.86 59.54C94.81 60.07 94.8 60.61 94.79 61.17C94.79 61.72 94.81 62.28 94.83 62.85C94.85 63.42 94.88 64.01 94.91 64.59C94.94 65.18 94.98 65.78 94.99 66.38C95.01 66.97 95.02 67.58 95 68.18C94.98 68.78 94.95 69.39 94.88 69.98C94.81 70.57 94.71 71.17 94.58 71.74C94.44 72.31 94.27 72.88 94.06 73.42C93.84 73.97 93.59 74.5 93.3 75C93.01 75.5 92.68 75.99 92.31 76.44C91.95 76.9 91.54 77.33 91.12 77.73C90.69 78.14 90.22 78.52 89.74 78.88C89.27 79.23 88.76 79.56 88.25 79.88C87.73 80.2 87.2 80.49 86.68 80.78C86.15 81.06 85.62 81.33 85.09 81.6C84.57 81.87 84.05 82.13 83.54 82.39C83.04 82.66 82.54 82.93 82.07 83.21C81.59 83.49 81.13 83.77 80.69 84.08C80.25 84.39 79.82 84.71 79.41 85.05C79 85.4 78.62 85.76 78.24 86.14C77.86 86.52 77.49 86.93 77.13 87.35C76.77 87.77 76.43 88.21 76.08 88.66C75.72 89.11 75.38 89.58 75.02 90.05C74.67 90.52 74.31 91 73.94 91.46C73.57 91.93 73.19 92.41 72.79 92.85C72.38 93.3 71.97 93.74 71.54 94.15C71.1 94.56 70.65 94.96 70.17 95.31C69.7 95.66 69.2 95.98 68.69 96.26C68.18 96.54 67.65 96.79 67.1 96.98C66.56 97.18 65.99 97.34 65.42 97.45C64.85 97.57 64.26 97.64 63.67 97.67C63.08 97.71 62.48 97.7 61.88 97.67C61.29 97.63 60.69 97.56 60.09 97.47C59.5 97.39 58.9 97.27 58.31 97.15C57.73 97.03 57.15 96.89 56.57 96.76C56 96.63 55.43 96.5 54.87 96.38C54.32 96.26 53.77 96.14 53.22 96.05C52.67 95.96 52.14 95.88 51.6 95.83C51.06 95.79 50.53 95.76 50 95.76C49.47 95.76 48.94 95.79 48.4 95.83C47.86 95.88 47.33 95.96 46.78 96.05C46.23 96.14 45.68 96.26 45.13 96.38C44.57 96.5 44 96.63 43.43 96.76C42.85 96.89 42.27 97.03 41.69 97.15C41.1 97.27 40.5 97.39 39.91 97.47C39.31 97.56 38.71 97.63 38.12 97.67C37.52 97.7 36.92 97.71 36.33 97.67C35.74 97.64 35.15 97.57 34.58 97.45C34.01 97.34 33.44 97.18 32.9 96.98C32.35 96.79 31.82 96.54 31.31 96.26C30.8 95.98 30.3 95.66 29.83 95.31C29.35 94.96 28.9 94.56 28.46 94.15C28.03 93.74 27.62 93.3 27.21 92.85C26.81 92.41 26.43 91.93 26.06 91.46C25.69 91 25.33 90.52 24.98 90.05C24.62 89.58 24.28 89.11 23.92 88.66C23.57 88.21 23.23 87.77 22.87 87.35C22.51 86.93 22.14 86.52 21.76 86.14C21.38 85.76 21 85.4 20.59 85.05C20.18 84.71 19.75 84.39 19.31 84.08C18.87 83.77 18.41 83.49 17.93 83.21C17.46 82.93 16.96 82.66 16.46 82.39C15.95 82.13 15.43 81.87 14.91 81.6C14.38 81.33 13.85 81.06 13.32 80.78C12.8 80.49 12.27 80.2 11.75 79.88C11.24 79.56 10.73 79.23 10.26 78.88C9.78 78.52 9.31 78.14 8.88 77.73C8.46 77.33 8.05 76.9 7.69 76.44C7.32 75.99 6.99 75.5 6.7 75C6.41 74.5 6.16 73.97 5.94 73.42C5.73 72.88 5.56 72.31 5.42 71.74C5.29 71.17 5.19 70.57 5.12 69.98C5.05 69.39 5.02 68.78 5 68.18C4.98 67.58 4.99 66.97 5.01 66.38C5.02 65.78 5.06 65.18 5.09 64.59C5.12 64.01 5.15 63.42 5.17 62.85C5.19 62.28 5.21 61.72 5.21 61.17C5.2 60.61 5.19 60.07 5.14 59.54C5.1 59 5.03 58.47 4.94 57.95C4.84 57.42 4.73 56.9 4.58 56.38C4.44 55.86 4.27 55.35 4.09 54.83C3.91 54.3 3.7 53.78 3.48 53.25C3.27 52.72 3.03 52.19 2.81 51.65C2.58 51.11 2.34 50.56 2.12 50C1.9 49.44 1.68 48.88 1.5 48.31C1.31 47.74 1.13 47.15 0.99 46.57C0.86 45.99 0.74 45.4 0.68 44.82C0.61 44.23 0.58 43.64 0.59 43.06C0.6 42.47 0.66 41.89 0.76 41.32C0.86 40.75 1.01 40.18 1.19 39.63C1.38 39.07 1.61 38.53 1.88 38C2.14 37.47 2.45 36.96 2.78 36.46C3.1 35.96 3.47 35.47 3.84 35C4.21 34.53 4.61 34.07 5.01 33.62C5.4 33.18 5.82 32.74 6.22 32.31C6.61 31.88 7.02 31.46 7.4 31.03C7.78 30.61 8.16 30.19 8.51 29.76C8.86 29.34 9.2 28.91 9.51 28.47C9.82 28.03 10.11 27.58 10.37 27.12C10.64 26.66 10.88 26.19 11.11 25.7C11.33 25.21 11.53 24.7 11.73 24.19C11.92 23.67 12.1 23.13 12.27 22.59C12.45 22.05 12.61 21.49 12.79 20.93C12.96 20.37 13.13 19.79 13.32 19.22C13.51 18.66 13.71 18.08 13.93 17.52C14.16 16.97 14.39 16.41 14.66 15.87C14.93 15.34 15.22 14.82 15.55 14.32C15.87 13.83 16.23 13.36 16.61 12.92C17 12.48 17.42 12.07 17.86 11.7C18.31 11.32 18.78 10.98 19.28 10.68C19.78 10.38 20.31 10.11 20.85 9.88C21.39 9.64 21.96 9.45 22.53 9.27C23.1 9.1 23.69 8.96 24.28 8.84C24.87 8.72 25.47 8.63 26.06 8.54C26.65 8.45 27.25 8.38 27.83 8.3C28.41 8.23 28.99 8.17 29.56 8.09C30.12 8.01 30.68 7.93 31.22 7.83C31.77 7.73 32.3 7.62 32.82 7.48C33.34 7.34 33.85 7.18 34.35 7C34.85 6.82 35.34 6.61 35.83 6.38C36.32 6.15 36.79 5.9 37.28 5.63C37.76 5.35 38.23 5.06 38.72 4.75C39.2 4.45 39.69 4.13 40.18 3.81C40.68 3.49 41.18 3.16 41.69 2.85C42.2 2.54 42.72 2.22 43.25 1.94C43.78 1.65 44.32 1.38 44.86 1.14C45.41 0.91 45.97 0.69 46.54 0.53C47.11 0.36 47.68 0.22 48.26 0.13C48.84 0.05 49.42 0 50 0C50.58 0 51.16 0.05 51.74 0.13C52.32 0.22 52.89 0.36 53.46 0.53C54.03 0.69 54.59 0.91 55.14 1.14C55.68 1.38 56.22 1.65 56.75 1.94C57.28 2.22 57.8 2.54 58.31 2.85C58.82 3.16 59.32 3.49 59.82 3.81C60.31 4.13 60.8 4.45 61.28 4.75C61.77 5.06 62.24 5.35 62.72 5.63C63.21 5.9 63.68 6.15 64.17 6.38C64.66 6.61 65.15 6.82 65.65 7C66.15 7.18 66.66 7.34 67.18 7.48C67.7 7.62 68.23 7.73 68.78 7.83C69.32 7.93 69.88 8.01 70.44 8.09C71.01 8.17 71.59 8.23 72.17 8.3C72.75 8.38 73.35 8.45 73.94 8.54C74.53 8.63 75.13 8.72 75.72 8.84C76.31 8.96 76.9 9.1 77.47 9.27C78.04 9.45 78.61 9.64 79.15 9.88C79.69 10.11 80.22 10.38 80.72 10.68C81.22 10.98 81.69 11.32 82.14 11.7C82.58 12.07 83 12.48 83.39 12.92C83.77 13.36 84.13 13.83 84.45 14.32C84.78 14.82 85.07 15.34 85.34 15.87C85.61 16.41 85.84 16.97 86.07 17.52C86.29 18.08 86.49 18.66 86.68 19.22C86.87 19.79 87.04 20.37 87.21 20.93C87.39 21.49 87.55 22.05 87.73 22.59C87.9 23.13 88.08 23.67 88.27 24.19C88.47 24.7 88.67 25.21 88.89 25.7C89.12 26.19 89.36 26.66 89.63 27.12C89.89 27.58 90.18 28.03 90.49 28.47C90.8 28.91 91.14 29.34 91.49 29.76C91.84 30.19 92.22 30.61 92.6 31.03C92.98 31.46 93.39 31.88 93.78 32.31C94.18 32.74 94.6 33.18 94.99 33.62C95.39 34.07 95.79 34.53 96.16 35C96.53 35.47 96.9 35.96 97.22 36.46C97.55 36.96 97.86 37.47 98.12 38C98.39 38.53 98.62 39.07 98.81 39.63C98.99 40.18 99.14 40.75 99.24 41.32C99.34 41.89 99.4 42.47 99.41 43.06C99.42 43.64 99.39 44.23 99.32 44.82C99.26 45.4 99.14 45.99 99.01 46.57C98.87 47.15 98.69 47.74 98.5 48.31C98.32 48.88 98.1 49.44 97.88 50Z\" fill=\"currentColor\"/></svg><b><svg viewBox=\"0 -960 960 960\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z\"/></svg></b></span><div class=\"ds-row-text\"><div class=\"ds-row-top\"><span class=\"ds-row-from\">Jordan Lee</span><span class=\"ds-row-time\">1 day</span></div><div class=\"ds-row-subject\">Re: Q1 planning</div><div class=\"ds-row-snippet\">Could you send over a few times?</div></div></li></ul>",
+      "css": ".ds-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-width: 560px; background: var(--md-surface-container-lowest); font-family: \"Google Sans Flex Variable\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif; } .ds-row { display: flex; gap: 16px; margin: 0 8px; padding: 12px; border-radius: 16px; color: var(--md-on-surface); } .ds-row-selected { background: var(--md-secondary-container); } .ds-avatar { position: relative; flex-shrink: 0; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background: transparent !important; transition: transform 300ms cubic-bezier(0.2, 0, 0, 1); } .ds-avatar svg { position: absolute; inset: 0; width: 100%; height: 100%; } .ds-avatar b { position: relative; font-size: 16px; font-weight: 500; display: inline-flex; } .ds-avatar-selected { transform: rotate(20deg); color: var(--md-primary); } .ds-avatar-selected b { color: var(--md-on-primary); transform: rotate(-20deg); } .ds-row-text { min-width: 0; flex: 1; } .ds-row-top { display: flex; align-items: baseline; gap: 8px; } .ds-row-from { font-size: 0.875rem; line-height: 1.25rem; font-weight: 700; } .ds-row-time { margin-left: auto; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-row-subject { margin-top: 2px; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; } .ds-row-snippet { font-size: 0.875rem; line-height: 1.25rem; color: var(--md-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-row:hover { background-image: linear-gradient(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.04)); }"
+    },
+    {
+      "name": "Empty State Scallop Badge",
+      "kind": "custom",
+      "refersTo": "primary-container",
+      "description": "Empty folder or search: 104px mint scallop with a 44px icon, a title and one line.",
+      "html": "<div class=\"ds-empty\"><span class=\"ds-empty-badge\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M97.88 50C97.66 50.56 97.42 51.11 97.19 51.65C96.97 52.19 96.73 52.72 96.52 53.25C96.3 53.78 96.09 54.3 95.91 54.83C95.73 55.35 95.56 55.86 95.42 56.38C95.27 56.9 95.16 57.42 95.06 57.95C94.97 58.47 94.9 59 94.86 59.54C94.81 60.07 94.8 60.61 94.79 61.17C94.79 61.72 94.81 62.28 94.83 62.85C94.85 63.42 94.88 64.01 94.91 64.59C94.94 65.18 94.98 65.78 94.99 66.38C95.01 66.97 95.02 67.58 95 68.18C94.98 68.78 94.95 69.39 94.88 69.98C94.81 70.57 94.71 71.17 94.58 71.74C94.44 72.31 94.27 72.88 94.06 73.42C93.84 73.97 93.59 74.5 93.3 75C93.01 75.5 92.68 75.99 92.31 76.44C91.95 76.9 91.54 77.33 91.12 77.73C90.69 78.14 90.22 78.52 89.74 78.88C89.27 79.23 88.76 79.56 88.25 79.88C87.73 80.2 87.2 80.49 86.68 80.78C86.15 81.06 85.62 81.33 85.09 81.6C84.57 81.87 84.05 82.13 83.54 82.39C83.04 82.66 82.54 82.93 82.07 83.21C81.59 83.49 81.13 83.77 80.69 84.08C80.25 84.39 79.82 84.71 79.41 85.05C79 85.4 78.62 85.76 78.24 86.14C77.86 86.52 77.49 86.93 77.13 87.35C76.77 87.77 76.43 88.21 76.08 88.66C75.72 89.11 75.38 89.58 75.02 90.05C74.67 90.52 74.31 91 73.94 91.46C73.57 91.93 73.19 92.41 72.79 92.85C72.38 93.3 71.97 93.74 71.54 94.15C71.1 94.56 70.65 94.96 70.17 95.31C69.7 95.66 69.2 95.98 68.69 96.26C68.18 96.54 67.65 96.79 67.1 96.98C66.56 97.18 65.99 97.34 65.42 97.45C64.85 97.57 64.26 97.64 63.67 97.67C63.08 97.71 62.48 97.7 61.88 97.67C61.29 97.63 60.69 97.56 60.09 97.47C59.5 97.39 58.9 97.27 58.31 97.15C57.73 97.03 57.15 96.89 56.57 96.76C56 96.63 55.43 96.5 54.87 96.38C54.32 96.26 53.77 96.14 53.22 96.05C52.67 95.96 52.14 95.88 51.6 95.83C51.06 95.79 50.53 95.76 50 95.76C49.47 95.76 48.94 95.79 48.4 95.83C47.86 95.88 47.33 95.96 46.78 96.05C46.23 96.14 45.68 96.26 45.13 96.38C44.57 96.5 44 96.63 43.43 96.76C42.85 96.89 42.27 97.03 41.69 97.15C41.1 97.27 40.5 97.39 39.91 97.47C39.31 97.56 38.71 97.63 38.12 97.67C37.52 97.7 36.92 97.71 36.33 97.67C35.74 97.64 35.15 97.57 34.58 97.45C34.01 97.34 33.44 97.18 32.9 96.98C32.35 96.79 31.82 96.54 31.31 96.26C30.8 95.98 30.3 95.66 29.83 95.31C29.35 94.96 28.9 94.56 28.46 94.15C28.03 93.74 27.62 93.3 27.21 92.85C26.81 92.41 26.43 91.93 26.06 91.46C25.69 91 25.33 90.52 24.98 90.05C24.62 89.58 24.28 89.11 23.92 88.66C23.57 88.21 23.23 87.77 22.87 87.35C22.51 86.93 22.14 86.52 21.76 86.14C21.38 85.76 21 85.4 20.59 85.05C20.18 84.71 19.75 84.39 19.31 84.08C18.87 83.77 18.41 83.49 17.93 83.21C17.46 82.93 16.96 82.66 16.46 82.39C15.95 82.13 15.43 81.87 14.91 81.6C14.38 81.33 13.85 81.06 13.32 80.78C12.8 80.49 12.27 80.2 11.75 79.88C11.24 79.56 10.73 79.23 10.26 78.88C9.78 78.52 9.31 78.14 8.88 77.73C8.46 77.33 8.05 76.9 7.69 76.44C7.32 75.99 6.99 75.5 6.7 75C6.41 74.5 6.16 73.97 5.94 73.42C5.73 72.88 5.56 72.31 5.42 71.74C5.29 71.17 5.19 70.57 5.12 69.98C5.05 69.39 5.02 68.78 5 68.18C4.98 67.58 4.99 66.97 5.01 66.38C5.02 65.78 5.06 65.18 5.09 64.59C5.12 64.01 5.15 63.42 5.17 62.85C5.19 62.28 5.21 61.72 5.21 61.17C5.2 60.61 5.19 60.07 5.14 59.54C5.1 59 5.03 58.47 4.94 57.95C4.84 57.42 4.73 56.9 4.58 56.38C4.44 55.86 4.27 55.35 4.09 54.83C3.91 54.3 3.7 53.78 3.48 53.25C3.27 52.72 3.03 52.19 2.81 51.65C2.58 51.11 2.34 50.56 2.12 50C1.9 49.44 1.68 48.88 1.5 48.31C1.31 47.74 1.13 47.15 0.99 46.57C0.86 45.99 0.74 45.4 0.68 44.82C0.61 44.23 0.58 43.64 0.59 43.06C0.6 42.47 0.66 41.89 0.76 41.32C0.86 40.75 1.01 40.18 1.19 39.63C1.38 39.07 1.61 38.53 1.88 38C2.14 37.47 2.45 36.96 2.78 36.46C3.1 35.96 3.47 35.47 3.84 35C4.21 34.53 4.61 34.07 5.01 33.62C5.4 33.18 5.82 32.74 6.22 32.31C6.61 31.88 7.02 31.46 7.4 31.03C7.78 30.61 8.16 30.19 8.51 29.76C8.86 29.34 9.2 28.91 9.51 28.47C9.82 28.03 10.11 27.58 10.37 27.12C10.64 26.66 10.88 26.19 11.11 25.7C11.33 25.21 11.53 24.7 11.73 24.19C11.92 23.67 12.1 23.13 12.27 22.59C12.45 22.05 12.61 21.49 12.79 20.93C12.96 20.37 13.13 19.79 13.32 19.22C13.51 18.66 13.71 18.08 13.93 17.52C14.16 16.97 14.39 16.41 14.66 15.87C14.93 15.34 15.22 14.82 15.55 14.32C15.87 13.83 16.23 13.36 16.61 12.92C17 12.48 17.42 12.07 17.86 11.7C18.31 11.32 18.78 10.98 19.28 10.68C19.78 10.38 20.31 10.11 20.85 9.88C21.39 9.64 21.96 9.45 22.53 9.27C23.1 9.1 23.69 8.96 24.28 8.84C24.87 8.72 25.47 8.63 26.06 8.54C26.65 8.45 27.25 8.38 27.83 8.3C28.41 8.23 28.99 8.17 29.56 8.09C30.12 8.01 30.68 7.93 31.22 7.83C31.77 7.73 32.3 7.62 32.82 7.48C33.34 7.34 33.85 7.18 34.35 7C34.85 6.82 35.34 6.61 35.83 6.38C36.32 6.15 36.79 5.9 37.28 5.63C37.76 5.35 38.23 5.06 38.72 4.75C39.2 4.45 39.69 4.13 40.18 3.81C40.68 3.49 41.18 3.16 41.69 2.85C42.2 2.54 42.72 2.22 43.25 1.94C43.78 1.65 44.32 1.38 44.86 1.14C45.41 0.91 45.97 0.69 46.54 0.53C47.11 0.36 47.68 0.22 48.26 0.13C48.84 0.05 49.42 0 50 0C50.58 0 51.16 0.05 51.74 0.13C52.32 0.22 52.89 0.36 53.46 0.53C54.03 0.69 54.59 0.91 55.14 1.14C55.68 1.38 56.22 1.65 56.75 1.94C57.28 2.22 57.8 2.54 58.31 2.85C58.82 3.16 59.32 3.49 59.82 3.81C60.31 4.13 60.8 4.45 61.28 4.75C61.77 5.06 62.24 5.35 62.72 5.63C63.21 5.9 63.68 6.15 64.17 6.38C64.66 6.61 65.15 6.82 65.65 7C66.15 7.18 66.66 7.34 67.18 7.48C67.7 7.62 68.23 7.73 68.78 7.83C69.32 7.93 69.88 8.01 70.44 8.09C71.01 8.17 71.59 8.23 72.17 8.3C72.75 8.38 73.35 8.45 73.94 8.54C74.53 8.63 75.13 8.72 75.72 8.84C76.31 8.96 76.9 9.1 77.47 9.27C78.04 9.45 78.61 9.64 79.15 9.88C79.69 10.11 80.22 10.38 80.72 10.68C81.22 10.98 81.69 11.32 82.14 11.7C82.58 12.07 83 12.48 83.39 12.92C83.77 13.36 84.13 13.83 84.45 14.32C84.78 14.82 85.07 15.34 85.34 15.87C85.61 16.41 85.84 16.97 86.07 17.52C86.29 18.08 86.49 18.66 86.68 19.22C86.87 19.79 87.04 20.37 87.21 20.93C87.39 21.49 87.55 22.05 87.73 22.59C87.9 23.13 88.08 23.67 88.27 24.19C88.47 24.7 88.67 25.21 88.89 25.7C89.12 26.19 89.36 26.66 89.63 27.12C89.89 27.58 90.18 28.03 90.49 28.47C90.8 28.91 91.14 29.34 91.49 29.76C91.84 30.19 92.22 30.61 92.6 31.03C92.98 31.46 93.39 31.88 93.78 32.31C94.18 32.74 94.6 33.18 94.99 33.62C95.39 34.07 95.79 34.53 96.16 35C96.53 35.47 96.9 35.96 97.22 36.46C97.55 36.96 97.86 37.47 98.12 38C98.39 38.53 98.62 39.07 98.81 39.63C98.99 40.18 99.14 40.75 99.24 41.32C99.34 41.89 99.4 42.47 99.41 43.06C99.42 43.64 99.39 44.23 99.32 44.82C99.26 45.4 99.14 45.99 99.01 46.57C98.87 47.15 98.69 47.74 98.5 48.31C98.32 48.88 98.1 49.44 97.88 50Z\" fill=\"var(--md-primary-container)\"/></svg><span><svg viewBox=\"0 -960 960 960\" width=\"44\" height=\"44\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-136H634q-26 40-67.5 61.5T480-233q-45 0-86.5-21.5T326-316H180v136Zm300.02-113q34.98 0 64.48-17.5Q574-328 591-359q7-10 18.5-13.5T633-376h147v-404H180v404h147q12 0 23.5 3.5T369-359q17 31 46.52 48.5 29.51 17.5 64.5 17.5ZM180-180h600-600Z\"/></svg></span></span><h2>Nothing in Inbox</h2><p>New mail for this mailbox shows up here.</p></div>",
+      "css": ".ds-empty { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px 24px; text-align: center; font-family: \"Google Sans Flex Variable\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif; } .ds-empty-badge { position: relative; width: 104px; height: 104px; display: inline-flex; align-items: center; justify-content: center; color: var(--md-on-primary-container); } .ds-empty-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; } .ds-empty-badge span { position: relative; display: inline-flex; } .ds-empty h2 { margin: 0; font-size: 1.375rem; line-height: 1.75rem; font-weight: 400; color: var(--md-on-surface); } .ds-empty p { margin: -12px 0 0; font-size: 0.875rem; line-height: 1.25rem; color: var(--md-on-surface-variant); }"
+    },
+    {
+      "name": "Logo Lockup",
+      "kind": "custom",
+      "refersTo": "primary-container",
+      "description": "Scalloped badge with the round-capped W, plus the lowercase wordmark.",
+      "html": "<span class=\"ds-lockup\"><svg viewBox=\"0 0 100 100\" width=\"32\" height=\"32\" aria-hidden=\"true\"><path d=\"M97.88 50C97.66 50.56 97.42 51.11 97.19 51.65C96.97 52.19 96.73 52.72 96.52 53.25C96.3 53.78 96.09 54.3 95.91 54.83C95.73 55.35 95.56 55.86 95.42 56.38C95.27 56.9 95.16 57.42 95.06 57.95C94.97 58.47 94.9 59 94.86 59.54C94.81 60.07 94.8 60.61 94.79 61.17C94.79 61.72 94.81 62.28 94.83 62.85C94.85 63.42 94.88 64.01 94.91 64.59C94.94 65.18 94.98 65.78 94.99 66.38C95.01 66.97 95.02 67.58 95 68.18C94.98 68.78 94.95 69.39 94.88 69.98C94.81 70.57 94.71 71.17 94.58 71.74C94.44 72.31 94.27 72.88 94.06 73.42C93.84 73.97 93.59 74.5 93.3 75C93.01 75.5 92.68 75.99 92.31 76.44C91.95 76.9 91.54 77.33 91.12 77.73C90.69 78.14 90.22 78.52 89.74 78.88C89.27 79.23 88.76 79.56 88.25 79.88C87.73 80.2 87.2 80.49 86.68 80.78C86.15 81.06 85.62 81.33 85.09 81.6C84.57 81.87 84.05 82.13 83.54 82.39C83.04 82.66 82.54 82.93 82.07 83.21C81.59 83.49 81.13 83.77 80.69 84.08C80.25 84.39 79.82 84.71 79.41 85.05C79 85.4 78.62 85.76 78.24 86.14C77.86 86.52 77.49 86.93 77.13 87.35C76.77 87.77 76.43 88.21 76.08 88.66C75.72 89.11 75.38 89.58 75.02 90.05C74.67 90.52 74.31 91 73.94 91.46C73.57 91.93 73.19 92.41 72.79 92.85C72.38 93.3 71.97 93.74 71.54 94.15C71.1 94.56 70.65 94.96 70.17 95.31C69.7 95.66 69.2 95.98 68.69 96.26C68.18 96.54 67.65 96.79 67.1 96.98C66.56 97.18 65.99 97.34 65.42 97.45C64.85 97.57 64.26 97.64 63.67 97.67C63.08 97.71 62.48 97.7 61.88 97.67C61.29 97.63 60.69 97.56 60.09 97.47C59.5 97.39 58.9 97.27 58.31 97.15C57.73 97.03 57.15 96.89 56.57 96.76C56 96.63 55.43 96.5 54.87 96.38C54.32 96.26 53.77 96.14 53.22 96.05C52.67 95.96 52.14 95.88 51.6 95.83C51.06 95.79 50.53 95.76 50 95.76C49.47 95.76 48.94 95.79 48.4 95.83C47.86 95.88 47.33 95.96 46.78 96.05C46.23 96.14 45.68 96.26 45.13 96.38C44.57 96.5 44 96.63 43.43 96.76C42.85 96.89 42.27 97.03 41.69 97.15C41.1 97.27 40.5 97.39 39.91 97.47C39.31 97.56 38.71 97.63 38.12 97.67C37.52 97.7 36.92 97.71 36.33 97.67C35.74 97.64 35.15 97.57 34.58 97.45C34.01 97.34 33.44 97.18 32.9 96.98C32.35 96.79 31.82 96.54 31.31 96.26C30.8 95.98 30.3 95.66 29.83 95.31C29.35 94.96 28.9 94.56 28.46 94.15C28.03 93.74 27.62 93.3 27.21 92.85C26.81 92.41 26.43 91.93 26.06 91.46C25.69 91 25.33 90.52 24.98 90.05C24.62 89.58 24.28 89.11 23.92 88.66C23.57 88.21 23.23 87.77 22.87 87.35C22.51 86.93 22.14 86.52 21.76 86.14C21.38 85.76 21 85.4 20.59 85.05C20.18 84.71 19.75 84.39 19.31 84.08C18.87 83.77 18.41 83.49 17.93 83.21C17.46 82.93 16.96 82.66 16.46 82.39C15.95 82.13 15.43 81.87 14.91 81.6C14.38 81.33 13.85 81.06 13.32 80.78C12.8 80.49 12.27 80.2 11.75 79.88C11.24 79.56 10.73 79.23 10.26 78.88C9.78 78.52 9.31 78.14 8.88 77.73C8.46 77.33 8.05 76.9 7.69 76.44C7.32 75.99 6.99 75.5 6.7 75C6.41 74.5 6.16 73.97 5.94 73.42C5.73 72.88 5.56 72.31 5.42 71.74C5.29 71.17 5.19 70.57 5.12 69.98C5.05 69.39 5.02 68.78 5 68.18C4.98 67.58 4.99 66.97 5.01 66.38C5.02 65.78 5.06 65.18 5.09 64.59C5.12 64.01 5.15 63.42 5.17 62.85C5.19 62.28 5.21 61.72 5.21 61.17C5.2 60.61 5.19 60.07 5.14 59.54C5.1 59 5.03 58.47 4.94 57.95C4.84 57.42 4.73 56.9 4.58 56.38C4.44 55.86 4.27 55.35 4.09 54.83C3.91 54.3 3.7 53.78 3.48 53.25C3.27 52.72 3.03 52.19 2.81 51.65C2.58 51.11 2.34 50.56 2.12 50C1.9 49.44 1.68 48.88 1.5 48.31C1.31 47.74 1.13 47.15 0.99 46.57C0.86 45.99 0.74 45.4 0.68 44.82C0.61 44.23 0.58 43.64 0.59 43.06C0.6 42.47 0.66 41.89 0.76 41.32C0.86 40.75 1.01 40.18 1.19 39.63C1.38 39.07 1.61 38.53 1.88 38C2.14 37.47 2.45 36.96 2.78 36.46C3.1 35.96 3.47 35.47 3.84 35C4.21 34.53 4.61 34.07 5.01 33.62C5.4 33.18 5.82 32.74 6.22 32.31C6.61 31.88 7.02 31.46 7.4 31.03C7.78 30.61 8.16 30.19 8.51 29.76C8.86 29.34 9.2 28.91 9.51 28.47C9.82 28.03 10.11 27.58 10.37 27.12C10.64 26.66 10.88 26.19 11.11 25.7C11.33 25.21 11.53 24.7 11.73 24.19C11.92 23.67 12.1 23.13 12.27 22.59C12.45 22.05 12.61 21.49 12.79 20.93C12.96 20.37 13.13 19.79 13.32 19.22C13.51 18.66 13.71 18.08 13.93 17.52C14.16 16.97 14.39 16.41 14.66 15.87C14.93 15.34 15.22 14.82 15.55 14.32C15.87 13.83 16.23 13.36 16.61 12.92C17 12.48 17.42 12.07 17.86 11.7C18.31 11.32 18.78 10.98 19.28 10.68C19.78 10.38 20.31 10.11 20.85 9.88C21.39 9.64 21.96 9.45 22.53 9.27C23.1 9.1 23.69 8.96 24.28 8.84C24.87 8.72 25.47 8.63 26.06 8.54C26.65 8.45 27.25 8.38 27.83 8.3C28.41 8.23 28.99 8.17 29.56 8.09C30.12 8.01 30.68 7.93 31.22 7.83C31.77 7.73 32.3 7.62 32.82 7.48C33.34 7.34 33.85 7.18 34.35 7C34.85 6.82 35.34 6.61 35.83 6.38C36.32 6.15 36.79 5.9 37.28 5.63C37.76 5.35 38.23 5.06 38.72 4.75C39.2 4.45 39.69 4.13 40.18 3.81C40.68 3.49 41.18 3.16 41.69 2.85C42.2 2.54 42.72 2.22 43.25 1.94C43.78 1.65 44.32 1.38 44.86 1.14C45.41 0.91 45.97 0.69 46.54 0.53C47.11 0.36 47.68 0.22 48.26 0.13C48.84 0.05 49.42 0 50 0C50.58 0 51.16 0.05 51.74 0.13C52.32 0.22 52.89 0.36 53.46 0.53C54.03 0.69 54.59 0.91 55.14 1.14C55.68 1.38 56.22 1.65 56.75 1.94C57.28 2.22 57.8 2.54 58.31 2.85C58.82 3.16 59.32 3.49 59.82 3.81C60.31 4.13 60.8 4.45 61.28 4.75C61.77 5.06 62.24 5.35 62.72 5.63C63.21 5.9 63.68 6.15 64.17 6.38C64.66 6.61 65.15 6.82 65.65 7C66.15 7.18 66.66 7.34 67.18 7.48C67.7 7.62 68.23 7.73 68.78 7.83C69.32 7.93 69.88 8.01 70.44 8.09C71.01 8.17 71.59 8.23 72.17 8.3C72.75 8.38 73.35 8.45 73.94 8.54C74.53 8.63 75.13 8.72 75.72 8.84C76.31 8.96 76.9 9.1 77.47 9.27C78.04 9.45 78.61 9.64 79.15 9.88C79.69 10.11 80.22 10.38 80.72 10.68C81.22 10.98 81.69 11.32 82.14 11.7C82.58 12.07 83 12.48 83.39 12.92C83.77 13.36 84.13 13.83 84.45 14.32C84.78 14.82 85.07 15.34 85.34 15.87C85.61 16.41 85.84 16.97 86.07 17.52C86.29 18.08 86.49 18.66 86.68 19.22C86.87 19.79 87.04 20.37 87.21 20.93C87.39 21.49 87.55 22.05 87.73 22.59C87.9 23.13 88.08 23.67 88.27 24.19C88.47 24.7 88.67 25.21 88.89 25.7C89.12 26.19 89.36 26.66 89.63 27.12C89.89 27.58 90.18 28.03 90.49 28.47C90.8 28.91 91.14 29.34 91.49 29.76C91.84 30.19 92.22 30.61 92.6 31.03C92.98 31.46 93.39 31.88 93.78 32.31C94.18 32.74 94.6 33.18 94.99 33.62C95.39 34.07 95.79 34.53 96.16 35C96.53 35.47 96.9 35.96 97.22 36.46C97.55 36.96 97.86 37.47 98.12 38C98.39 38.53 98.62 39.07 98.81 39.63C98.99 40.18 99.14 40.75 99.24 41.32C99.34 41.89 99.4 42.47 99.41 43.06C99.42 43.64 99.39 44.23 99.32 44.82C99.26 45.4 99.14 45.99 99.01 46.57C98.87 47.15 98.69 47.74 98.5 48.31C98.32 48.88 98.1 49.44 97.88 50Z\" fill=\"var(--md-primary-container)\"/><path d=\"M24.27 47.85L34.34 73.68L46.58 52.94L58.32 73.68L75.73 30.43\" fill=\"none\" stroke=\"var(--md-on-primary-container)\" stroke-width=\"7.44\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>wren</span></span>",
+      "css": ".ds-lockup { display: inline-flex; align-items: center; gap: 10px; } .ds-lockup span { font-family: \"Google Sans Flex Variable\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--md-on-surface); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pixel App for a Shared Inbox",
+    "overview": "Wren looks like an app that ships on a Pixel phone. The window is a calm, green-tinted ground. The mail sits on one large white sheet with 28px corners, set 12px in from the right, top and bottom edges. The navigation drawer has no background of its own: it sits directly on the tinted ground, so the sheet is the only raised plane. Every colour role comes from Material 3's tonal system, generated from the logo's W stroke (seed `#0B5127`). The logo's exact colours are kept for the brand container pair.\n\nThe screens are for work, so they are dense and familiar: 40px pill navigation items, three-line message rows, Material Symbols Rounded icons that switch to their filled form when active, and the standard M3 state layer (8% hover, 10% pressed) on everything you can press. Personality comes from one shape, not from decoration. The 9-lobe scallop from the logo badge is used for the logo, the Compose button icon, empty-state badges, loading placeholders and every avatar. When a message is selected its avatar rotates 20 degrees and becomes a green scalloped check.\n\nThe theme follows the system light/dark setting, with a System / Light / Dark override in Settings that is saved per device and applied before first paint. Both themes come from the same generator, so the dark theme is the same system and not a separate design. The logo green is the only accent. Avatars, folder colours and the sign-in shapes use soft non-green tones so that green always means brand or selection.",
+    "keyCharacteristics": [
+      "Tinted ground plus one white 28px sheet (dark: near-black ground plus a dark green-grey sheet).",
+      "Full Material 3 tonal roles from seed `#0B5127`, with the logo's exact mint/deep-green pair as primary container.",
+      "Google Sans Flex on an M3 type scale; nothing larger than 24px inside the app.",
+      "The 9-lobe scallop as the single brand shape.",
+      "Pills for navigation, buttons, search and segmented controls; 12px corners for fields and menus; 16px for cards, rows and the Compose window.",
+      "Shadows only on things that float: Compose FAB, menus, the Compose window, snackbars, the mobile drawer and the sign-in card."
+    ],
+    "rules": [
+      {
+        "name": "The One Green Rule",
+        "body": "The logo green is the only accent. Green means brand (logo, Compose, empty states) or selection (active nav, selected row, selected avatar, checked box, primary action). Nothing else may be green.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Green Avatar Rule",
+        "body": "Avatar tones skip the green hues entirely, so a person's avatar can never be confused with the selected state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Generated Palette Rule",
+        "body": "Every colour comes from `scripts/gen-theme.mjs`. Add new roles there, never as raw hex in a component. The one exception is user folder colour, which must go through `folderTint()`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Unread Is Weight Rule",
+        "body": "Unread mail is shown by weight (bold sender, semibold subject, bold time), not by a dot or a colour. Read rows drop the sender to medium weight in muted ink.",
+        "section": "typography"
+      },
+      {
+        "name": "The 24px Ceiling Rule",
+        "body": "Nothing inside the app is larger than headline small (24px). The `headline` step (32px) exists in the scale but is unused; keep it that way on working screens.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tone Before Shadow Rule",
+        "body": "Separate planes with surface tones first. A shadow means the element floats and can be dismissed or moved, so the sheet, cards, rows and fields never get one.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hover Lift Rule",
+        "body": "A filled button or the FAB may rise one level on hover (none to level 1, or level 1 to level 2). Nothing rises more than one level.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Shape Rule",
+        "body": "The scallop is the only brand shape. Use it for the logo, Compose, empty states and avatars, and nowhere else. Do not invent other badge shapes or apply the scallop to buttons, cards or chips.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do take every colour from the `--md-*` roles (Tailwind `bg-primary-container`, `text-on-surface-variant`, and so on), and add new roles in `scripts/gen-theme.mjs`.",
+      "Do keep green for brand and selection: logo, Compose, empty-state badges, the active nav pill, the selected row and avatar, checked boxes and the one filled action per form.",
+      "Do put mail and settings content on the 28px sheet over the tinted ground, and separate planes by surface tone.",
+      "Do use the scallop (`.scallop`, `Logomark`, `ScallopBadge`, `Avatar`) for the logo, Compose, empty states and avatars.",
+      "Do use Material Symbols Rounded, switching to the filled variant for the active or on state (current folder, starred, settings section).",
+      "Do add the `state-layer` class to anything pressable so it gets the 8% / 10% hover and pressed layer.",
+      "Do use the emphasized easing (`cubic-bezier(0.2, 0, 0, 1)`) for movement: 300ms for the avatar flip and drawer, 500ms for the FAB scallop turn. Use 150 to 200ms for colour and icon changes.",
+      "Do check both themes. Light, dark and system must all work, and both must keep WCAG 2.2 AA contrast.",
+      "Do let reduced-motion settings collapse all transitions and animations (already global in `styles.css`)."
+    ],
+    "donts": [
+      "Don't introduce a second accent hue, or use raw hex in components.",
+      "Don't use green for avatars, folder tints or decoration.",
+      "Don't show a user's folder colour raw; pass it through `folderTint()`.",
+      "Don't add shadows to the sheet, cards, rows or fields.",
+      "Don't use the scallop on buttons, cards or chips, and don't invent other badge shapes.",
+      "Don't set text larger than 24px inside the app.",
+      "Don't mark unread mail with colour or dots; use weight.",
+      "Don't edit `src/web/theme.css` or `brand-geometry.ts` by hand; both are generated."
+    ]
+  }
+}
