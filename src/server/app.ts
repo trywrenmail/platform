@@ -5,9 +5,13 @@ import { HttpError } from './http';
 import { sessionMiddleware } from './middleware/auth';
 import { csrfMiddleware } from './middleware/csrf';
 import type { Platform } from './platform';
+import { accountRoutes, userDirectoryRoutes } from './routes/account';
 import { adminRoutes } from './routes/admin';
+import { auditRoutes } from './routes/audit';
 import { authRoutes } from './routes/auth';
+import { directoryRoutes } from './routes/directory';
 import { mailboxRoutes } from './routes/mailboxes';
+import { memberRoutes } from './routes/members';
 import { sendRoutes } from './routes/send';
 import { setupRoutes } from './routes/setup';
 import { webhookRoutes } from './routes/webhooks';
@@ -57,8 +61,13 @@ export function createApp(platform: Platform) {
     .route('/auth', authRoutes)
     // these routers apply requireUser themselves
     .route('/mailboxes', mailboxRoutes)
+    .route('/mailboxes', memberRoutes)
     .route('/send', sendRoutes)
-    .route('/admin', adminRoutes);
+    .route('/account', accountRoutes)
+    .route('/users', userDirectoryRoutes)
+    .route('/audit', auditRoutes)
+    .route('/admin', adminRoutes)
+    .route('/admin', directoryRoutes);
 
   app.route('/api', api);
 
