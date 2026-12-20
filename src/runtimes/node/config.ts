@@ -23,7 +23,16 @@ const env = z.object({
 export type NodeConfig = Awaited<ReturnType<typeof loadNodeConfig>>;
 
 export async function loadNodeConfig(source: NodeJS.ProcessEnv = process.env) {
-  const e = env.parse(source);
+  // `KEY=` in an env file arrives as an empty string; treat it as unset.
+  const cleaned = Object.fromEntries(
+    Object.entries(source).filter(([, v]) => v !== undefined && v.trim() !== ''),
+  );
+  const parsed = env.safeParse(cleaned);
+  if (!parsed.success) {
+    const issues = parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n');
+    throw new Error(`Invalid configuration:\n${issues}`);
+  }
+  const e = parsed.data;
   const dataDir = resolve(e.DATA_DIR);
   await mkdir(dataDir, { recursive: true });
 

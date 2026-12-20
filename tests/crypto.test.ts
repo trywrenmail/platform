@@ -59,3 +59,41 @@ describe('mail headers', () => {
     expect(refs.at(-1)).toBe('<last@x>');
   });
 });
+
+describe('node config', () => {
+  it('treats empty env values as unset and explains bad ones', async () => {
+    const { loadNodeConfig } = await import('../src/runtimes/node/config');
+    const { mkdtempSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const dir = mkdtempSync(`${tmpdir()}/wren-cfg-`);
+    const cfg = await loadNodeConfig({
+      DATA_DIR: dir,
+      APP_URL: '',
+      WREN_SECRET_KEY: '',
+      TRUST_PROXY: '',
+    });
+    expect(cfg.appUrl).toBeUndefined();
+    expect(cfg.secretKey.length).toBeGreaterThanOrEqual(32);
+    await expect(loadNodeConfig({ DATA_DIR: dir, APP_URL: 'not a url' })).rejects.toThrow(
+      /APP_URL/,
+    );
+  });
+});
+
+describe('security headers', () => {
+  it('keeps public/_headers (Cloudflare) identical to the Node server headers', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { APP_SECURITY_HEADERS } = await import('../src/server/security');
+    const file = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+    const parsed = Object.fromEntries(
+      file
+        .split('\n')
+        .filter((l) => /^\s+\S+: /.test(l))
+        .map((l) => {
+          const [k, ...v] = l.trim().split(': ');
+          return [k, v.join(': ')];
+        }),
+    );
+    expect(parsed).toEqual(APP_SECURITY_HEADERS);
+  });
+});

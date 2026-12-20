@@ -4,6 +4,7 @@ import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { createApp } from '../../server/app';
 import { runScheduled } from '../../server/jobs';
+import { APP_SECURITY_HEADERS } from '../../server/security';
 import { ensureSetupToken } from '../../server/services/setup';
 import { loadNodeConfig } from './config';
 import { createNodePlatform } from './platform';
@@ -23,6 +24,14 @@ if (migrated.length) console.log(`[wren] applied migrations: ${migrated.join(', 
 await ensureSetupToken(platform);
 
 const app = createApp(platform);
+
+// Security headers for the web app (the API sets its own). Cloudflare uses public/_headers.
+app.use('*', async (c, next) => {
+  await next();
+  if (!c.req.path.startsWith('/api/')) {
+    for (const [k, v] of Object.entries(APP_SECURITY_HEADERS)) c.header(k, v);
+  }
+});
 
 // Static SPA (built by `vite build`). Unknown non-API paths fall back to index.html.
 app.use('/*', serveStatic({ root: config.webDir }));
