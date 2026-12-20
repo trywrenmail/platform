@@ -7,6 +7,7 @@ import { users } from '../db/schema';
 import { HttpError, parseJson } from '../http';
 import { clearSessionCookie, currentUser, requireUser, setSessionCookie } from '../middleware/auth';
 import { audit } from '../services/audit';
+import { getDemoState } from '../services/demo';
 import { toCurrentUser } from '../services/dto';
 import { loadMailboxSummaries } from '../services/mailboxes';
 import { hitRateLimit, resetRateLimit } from '../services/rate-limit';
@@ -29,8 +30,14 @@ export const authRoutes = new Hono<AppEnv>()
     const ip = platform.clientIp(c);
 
     // Both limits are counted before checking the password, so guesses cost the same either way.
+    // Demo accounts skip the per-account limit: their password is public, and a visitor
+    // could otherwise lock everyone out of the demo with ten wrong guesses.
+    const demo = await getDemoState(db);
+    const isDemoAccount = demo?.accounts.some((a) => a.email === email) ?? false;
     const [byAccount, byIp] = await Promise.all([
-      hitRateLimit(db, `login:acct:${email}`, PER_ACCOUNT, WINDOW_MS),
+      isDemoAccount
+        ? { allowed: true, retryAfterSec: 0 }
+        : hitRateLimit(db, `login:acct:${email}`, PER_ACCOUNT, WINDOW_MS),
       ip
         ? hitRateLimit(db, `login:ip:${ip}`, PER_IP, WINDOW_MS)
         : { allowed: true, retryAfterSec: 0 },

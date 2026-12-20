@@ -4,6 +4,8 @@ import type { Db } from '../platform';
 
 export type AuditAction =
   | 'setup.complete'
+  | 'demo.enable'
+  | 'demo.reset'
   | 'auth.login'
   | 'auth.login_failed'
   | 'auth.logout'

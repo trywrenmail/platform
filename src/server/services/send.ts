@@ -11,9 +11,10 @@ import {
   normalizeSubject,
   snippetOf,
 } from '../mail/headers';
-import { TransportError } from '../mail/types';
+import { type MailTransport, TransportError } from '../mail/types';
 import type { Platform } from '../platform';
 import { auditQuery } from './audit';
+import { deliverDemoCopies, getDemoState } from './demo';
 import { toMessageSummary } from './dto';
 import { type Actor, requireAccess } from './permissions';
 import { loadProviderTransport, resolveProviderId } from './providers';
@@ -86,9 +87,16 @@ export async function sendMessage(
     await requireAccess(db, actor, parent.mailboxId, 'read');
   }
 
-  const providerId = await resolveProviderId(platform, mailbox);
-  if (!providerId) throw new HttpError(409, 'no_provider');
-  const { transport } = await loadProviderTransport(platform, providerId);
+  // Demo visitors' mail never reaches a provider (see services/demo.ts).
+  const demo = await getDemoState(db);
+  const simulated = demo !== null && !demo.preserved.mailboxes.includes(mailbox.id);
+  let providerId: string | null = null;
+  let transport: MailTransport | null = null;
+  if (!simulated) {
+    providerId = await resolveProviderId(platform, mailbox);
+    if (!providerId) throw new HttpError(409, 'no_provider');
+    ({ transport } = await loadProviderTransport(platform, providerId));
+  }
 
   const [sent] = await db
     .select()
@@ -158,7 +166,7 @@ export async function sendMessage(
         cc: cc.map((a) => a.address),
         bccCount: bcc.length,
         subject: input.subject.slice(0, 200),
-        providerId,
+        providerId: providerId ?? 'demo',
       },
       ip,
     }),
@@ -167,24 +175,26 @@ export async function sendMessage(
   let status: 'sent' | 'failed' = 'sent';
   let error: string | null = null;
   let providerMessageId: string | null = null;
-  try {
-    const result = await transport.send({
-      from,
-      to,
-      cc,
-      bcc,
-      subject: input.subject,
-      text: input.text,
-      messageId,
-      inReplyTo: parent?.messageIdHdr,
-      references,
-      idempotencyKey: id,
-    });
-    providerMessageId = result.providerMessageId ?? null;
-  } catch (err) {
-    status = 'failed';
-    error = err instanceof TransportError ? err.message : 'Unexpected error while sending';
-    if (!(err instanceof TransportError)) console.error('[wren] send failed', err);
+  if (transport) {
+    try {
+      const result = await transport.send({
+        from,
+        to,
+        cc,
+        bcc,
+        subject: input.subject,
+        text: input.text,
+        messageId,
+        inReplyTo: parent?.messageIdHdr,
+        references,
+        idempotencyKey: id,
+      });
+      providerMessageId = result.providerMessageId ?? null;
+    } catch (err) {
+      status = 'failed';
+      error = err instanceof TransportError ? err.message : 'Unexpected error while sending';
+      if (!(err instanceof TransportError)) console.error('[wren] send failed', err);
+    }
   }
 
   const queries = [
@@ -209,5 +219,6 @@ export async function sendMessage(
 
   const [row] = await db.select().from(messages).where(eq(messages.id, id));
   if (!row) throw new Error('sent message vanished');
+  if (simulated && demo) await deliverDemoCopies(platform, demo, row);
   return toMessageSummary(row, sent, { id: actor.id, name: actor.name });
 }

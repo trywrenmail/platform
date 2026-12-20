@@ -9,12 +9,14 @@ import { accountRoutes, userDirectoryRoutes } from './routes/account';
 import { adminRoutes } from './routes/admin';
 import { auditRoutes } from './routes/audit';
 import { authRoutes } from './routes/auth';
+import { demoAdminRoutes, demoRoutes } from './routes/demo';
 import { directoryRoutes } from './routes/directory';
 import { mailboxRoutes } from './routes/mailboxes';
 import { memberRoutes } from './routes/members';
 import { sendRoutes } from './routes/send';
 import { setupRoutes } from './routes/setup';
 import { webhookRoutes } from './routes/webhooks';
+import { demoGuard } from './services/demo';
 
 export type AppEnv = {
   Variables: {
@@ -51,13 +53,16 @@ export function createApp(platform: Platform) {
   app.use('/api/*', async (c, next) => {
     if (c.req.path.startsWith('/api/webhooks/')) return next();
     return csrfMiddleware(c, async () => {
-      await sessionMiddleware(c, next);
+      await sessionMiddleware(c, async () => {
+        await demoGuard(c, next);
+      });
     });
   });
 
   const api = new Hono<AppEnv>()
     .get('/health', (c) => c.json({ ok: true, runtime: c.get('platform').runtime }))
     .route('/setup', setupRoutes)
+    .route('/demo', demoRoutes)
     .route('/auth', authRoutes)
     // these routers apply requireUser themselves
     .route('/mailboxes', mailboxRoutes)
@@ -67,7 +72,8 @@ export function createApp(platform: Platform) {
     .route('/users', userDirectoryRoutes)
     .route('/audit', auditRoutes)
     .route('/admin', adminRoutes)
-    .route('/admin', directoryRoutes);
+    .route('/admin', directoryRoutes)
+    .route('/admin', demoAdminRoutes);
 
   app.route('/api', api);
 

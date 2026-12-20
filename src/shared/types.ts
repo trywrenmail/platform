@@ -161,3 +161,32 @@ export interface AuditEntryDto {
   ip: string | null;
   createdAt: string;
 }
+
+export interface DemoAccountDto {
+  name: string;
+  email: string;
+  role: 'admin' | 'manager' | 'user';
+}
+
+/** Public, for the sign-in screen. */
+export type DemoInfo =
+  | { enabled: false }
+  | {
+      enabled: true;
+      /** shared by every demo account; public by design */
+      password: string;
+      accounts: (DemoAccountDto & { blurb: string })[];
+      nextResetAt: string;
+    };
+
+export type DemoAdminStatus =
+  | { enabled: false; canManage: boolean }
+  | {
+      enabled: true;
+      enabledAt: string;
+      lastResetAt: string;
+      nextResetAt: string;
+      accounts: DemoAccountDto[];
+      /** false for demo visitors: only the instance's own admins can reset */
+      canManage: boolean;
+    };
