@@ -242,9 +242,10 @@ export function Sidebar({
             })}
           </div>
         )}
+      </nav>
 
-        <Divider />
-
+      {/* Pinned below the scrolling nav, so Settings is never cut off on short screens. */}
+      <div className="border-t border-outline-variant px-3 pt-2">
         <NavLink
           to="/settings"
           onClick={onNavigate}
@@ -257,7 +258,7 @@ export function Sidebar({
             </>
           )}
         </NavLink>
-      </nav>
+      </div>
 
       <div className="flex items-center gap-3 px-4 py-3">
         <Avatar name={user.name} src={user.avatarUrl} size={36} />
