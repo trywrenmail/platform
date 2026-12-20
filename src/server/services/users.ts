@@ -1,4 +1,3 @@
-import { sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { PASSWORD_MAX, PASSWORD_MIN } from '../crypto/password';
 import { newId } from '../crypto/tokens';
@@ -36,27 +35,19 @@ export interface NewUser {
 /**
  * Builds the batchable statements that create a user together with their personal
  * mailbox, its system folders and the owner membership.
- *
- * With `onlyIfNoUsers`, the user row is inserted only when the users table is empty
- * (first-run setup). If another request won the race, that insert affects no rows and the
- * mailbox insert then fails its foreign key, which rolls the whole batch back.
  */
-export function createUserQueries(db: Db, input: NewUser, opts: { onlyIfNoUsers?: boolean } = {}) {
+export function createUserQueries(db: Db, input: NewUser) {
   const userId = newId('usr');
   const mailboxId = newId('mbx');
 
-  const insertUser = opts.onlyIfNoUsers
-    ? db.run(sql`INSERT INTO users (id, email, name, handle, password_hash, role)
-        SELECT ${userId}, ${input.email}, ${input.name}, ${input.handle}, ${input.passwordHash}, ${input.role}
-        WHERE NOT EXISTS (SELECT 1 FROM users)`)
-    : db.insert(users).values({
-        id: userId,
-        email: input.email,
-        name: input.name,
-        handle: input.handle,
-        passwordHash: input.passwordHash,
-        role: input.role,
-      });
+  const insertUser = db.insert(users).values({
+    id: userId,
+    email: input.email,
+    name: input.name,
+    handle: input.handle,
+    passwordHash: input.passwordHash,
+    role: input.role,
+  });
 
   const queries = [
     insertUser,

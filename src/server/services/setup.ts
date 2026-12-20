@@ -57,20 +57,20 @@ export async function completeSetup(
   }
 
   const { db } = platform;
-  const { userId, mailboxId, queries } = createUserQueries(
-    db,
-    {
-      name: input.name,
-      email: input.email,
-      handle: input.handle,
-      passwordHash: await hashPassword(input.password),
-      role: 'admin',
-    },
-    { onlyIfNoUsers: true },
-  );
+  const { userId, mailboxId, queries } = createUserQueries(db, {
+    name: input.name,
+    email: input.email,
+    handle: input.handle,
+    passwordHash: await hashPassword(input.password),
+    role: 'admin',
+  });
 
   try {
+    // The `setup_complete` row can only be inserted once (primary key). If two setups race,
+    // the second batch fails on it and the database rolls the whole batch back, so exactly
+    // one first admin is ever created. Works the same on D1 and libsql.
     await db.batch([
+      db.insert(settings).values({ key: 'setup_complete', value: new Date().toISOString() }),
       ...queries,
       auditQuery(db, {
         actorUserId: userId,
@@ -83,7 +83,7 @@ export async function completeSetup(
       db.delete(settings).where(eq(settings.key, TOKEN_KEY)),
     ]);
   } catch (err) {
-    // Lost a race with a concurrent setup: the guarded insert was skipped and the batch rolled back.
+    // Lost a race with a concurrent setup: the whole batch was rolled back.
     if (!(await needsSetup(platform))) throw new HttpError(409, 'already_set_up');
     throw err;
   }
