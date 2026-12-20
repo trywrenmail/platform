@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router';
+import { LoginScreen, SetupScreen } from './components/AuthScreens';
 import { Compose } from './components/Compose';
 import { MailboxHeader } from './components/MailboxHeader';
 import { MessageList } from './components/MessageList';
 import { MessageView } from './components/MessageView';
 import { Sidebar } from './components/Sidebar';
-import { inFolder, isSystemFolder, SYSTEM_FOLDERS } from './lib/folders';
+import { isSystemFolder, SYSTEM_FOLDERS } from './lib/folders';
 import { cn } from './lib/format';
-import { useMail } from './lib/store';
+import { useFolders, useMe, useMessage, useSetupStatus, useSignedIn } from './lib/queries';
+import { ComposeProvider } from './lib/store';
 
 function Shell({ children }: { children: (openSidebar: () => void) => React.ReactNode }) {
   const { mailboxId, folder } = useParams();
@@ -43,23 +45,35 @@ function Shell({ children }: { children: (openSidebar: () => void) => React.Reac
   );
 }
 
+function OpenMessage({
+  mailboxId,
+  id,
+  backHref,
+}: {
+  mailboxId: string;
+  id: string;
+  backHref: string;
+}) {
+  const { data, isError } = useMessage(mailboxId, id);
+  if (isError) return <Navigate to={backHref} replace />;
+  if (!data) return <div className="flex-1" aria-busy="true" />;
+  return <MessageView message={data} backHref={backHref} />;
+}
+
 function MailPage() {
   const { mailboxId = '', folder = 'inbox', messageId } = useParams();
-  const { mailboxes, folders, messages } = useMail();
+  const { mailboxes } = useSignedIn();
+  const mailbox = mailboxes.find((m) => m.id === mailboxId && m.permissions.read);
+  const folders = useFolders(mailbox?.id ?? '', Boolean(mailbox));
 
-  const mailbox = mailboxes.find((m) => m.id === mailboxId);
   if (!mailbox) return <Navigate to="/" replace />;
 
-  const custom = folders.find((f) => f.id === folder && f.mailboxId === mailbox.id);
-  if (!isSystemFolder(folder) && !custom) return <Navigate to={`/${mailbox.id}/inbox`} replace />;
+  const custom = folders.data?.find((f) => f.id === folder);
+  if (!isSystemFolder(folder) && folders.isSuccess && !custom) {
+    return <Navigate to={`/${mailbox.id}/inbox`} replace />;
+  }
 
-  const folderName = custom?.name ?? SYSTEM_FOLDERS.find((f) => f.key === folder)?.label ?? folder;
-  const list = messages
-    .filter((m) => m.mailboxId === mailbox.id && inFolder(m, folder))
-    .sort((a, b) => b.date.localeCompare(a.date));
-  const open = messageId
-    ? messages.find((m) => m.id === messageId && m.mailboxId === mailbox.id)
-    : undefined;
+  const folderName = custom?.name ?? SYSTEM_FOLDERS.find((f) => f.key === folder)?.label ?? '';
   const backHref = `/${mailbox.id}/${folder}`;
 
   return (
@@ -67,17 +81,15 @@ function MailPage() {
       {(openSidebar) => (
         <>
           <MailboxHeader mailbox={mailbox} onOpenSidebar={openSidebar} />
-          {messageId && !open ? (
-            <Navigate to={backHref} replace />
-          ) : open ? (
-            <MessageView message={open} backHref={backHref} />
+          {messageId ? (
+            <OpenMessage mailboxId={mailbox.id} id={messageId} backHref={backHref} />
           ) : (
             <MessageList
               key={`${mailbox.id}/${folder}`}
               mailboxId={mailbox.id}
               folderKey={folder}
               folderName={folderName}
-              messages={list}
+              canMove={mailbox.permissions.send || mailbox.permissions.manage}
             />
           )}
         </>
@@ -102,18 +114,39 @@ function SettingsPage() {
 }
 
 function Home() {
-  const { mailboxes } = useMail();
-  const first = mailboxes.find((m) => m.kind === 'personal') ?? mailboxes[0];
+  const { mailboxes } = useSignedIn();
+  const readable = mailboxes.filter((m) => m.permissions.read);
+  const first = readable.find((m) => m.kind === 'personal') ?? readable[0];
   return first ? <Navigate to={`/${first.id}/inbox`} replace /> : <SettingsPage />;
 }
 
+function Loading() {
+  return <div className="h-full" aria-busy="true" />;
+}
+
 export function App() {
+  const setup = useSetupStatus();
+  const me = useMe();
+
+  if (setup.isPending || me.isPending) return <Loading />;
+  if (setup.data?.needsSetup) return <SetupScreen />;
+  if (me.isError) {
+    return (
+      <div className="flex h-full items-center justify-center text-[13px] text-fg-muted">
+        Can't reach the Wren server. Refresh to try again.
+      </div>
+    );
+  }
+  if (!me.data) return <LoginScreen />;
+
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/settings" element={<SettingsPage />} />
-      <Route path="/:mailboxId/:folder/:messageId?" element={<MailPage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <ComposeProvider>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/:mailboxId/:folder/:messageId?" element={<MailPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </ComposeProvider>
   );
 }

@@ -4,10 +4,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { App } from './App';
-import { MailStoreProvider } from './lib/store';
 
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { staleTime: 30_000, refetchOnWindowFocus: true } },
+  defaultOptions: { queries: { staleTime: 15_000, refetchOnWindowFocus: true, retry: 1 } },
 });
 
 const root = document.getElementById('root');
@@ -17,9 +16,7 @@ createRoot(root).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <MailStoreProvider>
-          <App />
-        </MailStoreProvider>
+        <App />
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,
