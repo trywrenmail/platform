@@ -4,6 +4,7 @@ import { drizzle } from 'drizzle-orm/libsql';
 import * as schema from '../../server/db/schema';
 import type { AppConfig, Platform } from '../../server/platform';
 import { FsBlobStore } from './fs-store';
+import { nodeImapClient } from './imap';
 import { migrate } from './migrate';
 import { nodeSmtpTransport } from './smtp';
 
@@ -45,6 +46,7 @@ export async function createNodePlatform(
     },
     log: (message) => console.log(message),
     smtp: nodeSmtpTransport,
+    imap: nodeImapClient,
   };
   return { platform, client, migrated };
 }

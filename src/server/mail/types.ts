@@ -76,3 +76,42 @@ export type ProviderConfig =
 
 /** Runtime-specific SMTP client (nodemailer on Node, cloudflare:sockets on Workers). */
 export type SmtpTransportFactory = (config: SmtpConfig) => MailTransport;
+
+export const imapConfigSchema = z.object({
+  host: z
+    .string()
+    .trim()
+    .min(1)
+    .max(253)
+    .regex(/^[A-Za-z0-9.-]+$/, 'hostname'),
+  port: z.number().int().min(1).max(65535).default(993),
+  security: z.enum(['tls', 'starttls']).default('tls'),
+  username: z.string().min(1).max(320),
+  password: z.string().min(1).max(1024),
+  folder: z.string().trim().min(1).max(200).default('INBOX'),
+});
+export type ImapConfig = z.infer<typeof imapConfigSchema>;
+
+export interface ImapState {
+  uidValidity: number | null;
+  lastUid: number | null;
+}
+
+export interface ImapFetchResult {
+  uidValidity: number;
+  /** highest UID seen, even if no message was returned */
+  lastUid: number;
+  /** ascending by uid */
+  messages: { uid: number; raw: Uint8Array }[];
+}
+
+export interface ImapClient {
+  /**
+   * New messages since `state`. On first sync, or when UIDVALIDITY changed, returns the
+   * newest `limit` messages instead of the whole mailbox history.
+   */
+  fetchNew(state: ImapState, limit: number): Promise<ImapFetchResult>;
+  verify(): Promise<void>;
+}
+
+export type ImapClientFactory = (config: ImapConfig) => ImapClient;

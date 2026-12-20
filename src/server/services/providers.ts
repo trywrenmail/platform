@@ -129,6 +129,12 @@ export function setDefaultProviderQuery(platform: Platform, providerId: string |
     : db.delete(settings).where(eq(settings.key, DEFAULT_KEY));
 }
 
+export async function loadProviderConfig(platform: Platform, providerId: string) {
+  const [row] = await platform.db.select().from(providers).where(eq(providers.id, providerId));
+  if (!row) throw new HttpError(404, 'not_found');
+  return decrypt(platform, row);
+}
+
 export async function loadProviderTransport(platform: Platform, providerId: string) {
   const [row] = await platform.db.select().from(providers).where(eq(providers.id, providerId));
   if (!row) throw new HttpError(404, 'not_found');

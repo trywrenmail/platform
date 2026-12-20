@@ -10,6 +10,7 @@ import { authRoutes } from './routes/auth';
 import { mailboxRoutes } from './routes/mailboxes';
 import { sendRoutes } from './routes/send';
 import { setupRoutes } from './routes/setup';
+import { webhookRoutes } from './routes/webhooks';
 
 export type AppEnv = {
   Variables: {
@@ -40,9 +41,15 @@ export function createApp(platform: Platform) {
     },
   );
 
-  // Webhooks (signature-authenticated) will be mounted here, before CSRF and sessions.
+  // Signature-authenticated provider callbacks: no session, no CSRF header.
+  app.route('/api/webhooks', webhookRoutes);
 
-  app.use('/api/*', csrfMiddleware, sessionMiddleware);
+  app.use('/api/*', async (c, next) => {
+    if (c.req.path.startsWith('/api/webhooks/')) return next();
+    return csrfMiddleware(c, async () => {
+      await sessionMiddleware(c, next);
+    });
+  });
 
   const api = new Hono<AppEnv>()
     .get('/health', (c) => c.json({ ok: true, runtime: c.get('platform').runtime }))

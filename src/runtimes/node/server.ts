@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { createApp } from '../../server/app';
+import { runScheduled } from '../../server/jobs';
 import { ensureSetupToken } from '../../server/services/setup';
 import { loadNodeConfig } from './config';
 import { createNodePlatform } from './platform';
@@ -38,7 +39,22 @@ const server = serve({ fetch: app.fetch, port: config.port, hostname: config.hos
   console.log(`[wren] listening on http://${info.address}:${info.port}`);
 });
 
+// Docker has no cron: run scheduled jobs on an interval, never overlapping.
+let running = false;
+const tick = async () => {
+  if (running) return;
+  running = true;
+  try {
+    await runScheduled(platform);
+  } finally {
+    running = false;
+  }
+};
+const scheduler = setInterval(tick, config.schedulerIntervalMs);
+setTimeout(tick, 5_000);
+
 const shutdown = () => {
+  clearInterval(scheduler);
   server.close(() => {
     client.close();
     process.exit(0);

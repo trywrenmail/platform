@@ -20,6 +20,8 @@ export type AuditAction =
   | 'provider.create'
   | 'provider.delete'
   | 'settings.update'
+  | 'inbound.create'
+  | 'inbound.delete'
   | 'message.move';
 
 export interface AuditEntry {

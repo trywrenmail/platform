@@ -13,6 +13,7 @@ const env = z.object({
   WREN_SETUP_TOKEN: z.string().min(16).optional(),
   WEB_DIR: z.string().default('./dist/web'),
   MIGRATIONS_DIR: z.string().default('./migrations'),
+  SCHEDULER_INTERVAL_SECONDS: z.coerce.number().int().min(15).max(3600).default(60),
   TRUST_PROXY: z
     .enum(['true', 'false', '1', '0'])
     .default('false')
@@ -37,6 +38,7 @@ export async function loadNodeConfig(source: NodeJS.ProcessEnv = process.env) {
     appUrl: e.APP_URL,
     setupToken: e.WREN_SETUP_TOKEN,
     trustProxy: e.TRUST_PROXY,
+    schedulerIntervalMs: e.SCHEDULER_INTERVAL_SECONDS * 1000,
     secretKey: e.WREN_SECRET_KEY ?? (await loadOrCreateSecret(dataDir)),
   };
 }

@@ -62,6 +62,8 @@ export function browser(app: ReturnType<typeof createApp>) {
     get: (p: string) => call('GET', p),
     post: (p: string, b?: unknown, h?: Record<string, string>) => call('POST', p, b ?? {}, h),
     patch: (p: string, b: unknown) => call('PATCH', p, b),
+    put: (p: string, b: unknown) => call('PUT', p, b),
+    del: (p: string) => call('DELETE', p),
     login: (email: string, password = PASSWORD) =>
       call('POST', '/api/auth/login', { email, password }),
   };
