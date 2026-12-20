@@ -54,7 +54,8 @@ const firstId = (s?: string) => s?.match(MSGID)?.[0] ?? null;
 export function htmlToText(html: string): string {
   return html
     .replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<br\s*\/?>|<\/(p|div|tr|li|h\d)>/gi, '\n')
+    .replace(/<\/(p|h\d)>/gi, '\n\n')
+    .replace(/<br\s*\/?>|<\/(div|tr|li)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
@@ -63,6 +64,8 @@ export function htmlToText(html: string): string {
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/[ \t]+/g, ' ')
+    .replace(/ ([.,;:!?)])/g, '$1')
+    .replace(/^ +| +$/gm, '')
     .replace(/\n\s*\n+/g, '\n\n')
     .trim();
 }

@@ -97,3 +97,14 @@ describe('security headers', () => {
     expect(parsed).toEqual(APP_SECURITY_HEADERS);
   });
 });
+
+describe('html to text', () => {
+  it('keeps punctuation attached and trims tag spacing', async () => {
+    const { htmlToText } = await import('../src/server/mail/parse');
+    expect(
+      htmlToText(
+        '<p>Hi team, the numbers are in. <a href="#">View online</a>.</p><p>Thanks,<br>Morgan</p>',
+      ),
+    ).toBe('Hi team, the numbers are in. View online.\n\nThanks,\nMorgan');
+  });
+});
