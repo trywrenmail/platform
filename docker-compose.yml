@@ -1,0 +1,26 @@
+# Wren on any VPS:  cp .env.example .env  &&  docker compose up -d
+services:
+  wren:
+    image: ghcr.io/braidenhxyz/wren-mail:latest
+    # build: .            # uncomment to build from source instead of pulling
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8787:8787"
+    volumes:
+      - wren-data:/data # database, attachments and the generated secret key: back this up
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "/nodejs/bin/node",
+          "-e",
+          "fetch('http://127.0.0.1:8787/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+volumes:
+  wren-data:
