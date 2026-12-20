@@ -31,6 +31,8 @@ const ACTIONS = [
   'inbound.delete',
   'settings.update',
   'setup.complete',
+  'demo.enable',
+  'demo.reset',
 ];
 
 type Perms = { read?: boolean; send?: boolean; manage?: boolean } | null | undefined;
@@ -57,6 +59,10 @@ function describe(e: AuditEntryDto): string {
       return m.role
         ? `changed role: ${(m.role as { from: string }).from} → ${(m.role as { to: string }).to}`
         : 'updated a user';
+    case 'demo.enable':
+      return 'turned on demo mode';
+    case 'demo.reset':
+      return e.actor ? 'reset the demo data' : 'demo data reset (daily)';
     case 'mailbox.create':
     case 'mailbox.delete':
       return `${e.action === 'mailbox.create' ? 'created' : 'deleted'} ${m.address}`;

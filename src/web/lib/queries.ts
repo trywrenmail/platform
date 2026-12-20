@@ -4,6 +4,8 @@ import type {
   AdminUser,
   AuditEntryDto,
   CurrentUser,
+  DemoAdminStatus,
+  DemoInfo,
   DirectoryUser,
   DomainSummary,
   FolderSummary,
@@ -465,4 +467,34 @@ export function useAudit(filters: { mailboxId?: string; action?: string }) {
     },
     getNextPageParam: (last) => (last.length === 50 ? last.at(-1)?.createdAt : undefined),
   });
+}
+
+// --- demo mode ---------------------------------------------------------------------------
+
+/** Public: whether the sign-in screen should offer the demo accounts. */
+export function useDemoInfo() {
+  return useQuery({ queryKey: ['demo'], queryFn: () => api.get<DemoInfo>('/demo') });
+}
+
+export function useDemoStatus() {
+  return useQuery({
+    queryKey: ['admin', 'demo'],
+    queryFn: () => api.get<DemoAdminStatus>('/admin/demo'),
+  });
+}
+
+export function useDemoMutations() {
+  const qc = useQueryClient();
+  // seeding and resetting change users, mailboxes and mail: refetch everything
+  const refresh = () => qc.invalidateQueries();
+  return {
+    enable: useMutation({
+      mutationFn: () => api.post<{ ok: true }>('/admin/demo', { confirm: true }),
+      onSuccess: refresh,
+    }),
+    reset: useMutation({
+      mutationFn: () => api.post<{ ok: true }>('/admin/demo/reset'),
+      onSuccess: refresh,
+    }),
+  };
 }

@@ -55,13 +55,23 @@ const MESSAGES: Record<string, string> = {
   confirmation_mismatch: 'Type the mailbox address exactly to confirm.',
   imap_unavailable: 'IMAP polling is not available on this deployment (Docker only).',
   folder_exists: 'A folder with that name already exists.',
+  demo_already_on: 'Demo mode is already on.',
 };
 
 export function errorMessage(err: unknown): string {
   if (err instanceof ApiError) {
     if (MESSAGES[err.code]) return MESSAGES[err.code] as string;
     // these carry a human-readable reason from the server (validation, provider errors)
-    if (['invalid_input', 'invalid_header', 'send_failed'].includes(err.code) && err.message) {
+    if (
+      [
+        'invalid_input',
+        'invalid_header',
+        'send_failed',
+        'demo_locked',
+        'demo_domain_in_use',
+      ].includes(err.code) &&
+      err.message
+    ) {
       return err.code === 'send_failed' ? `Not sent. ${err.message}` : err.message;
     }
     return 'Something went wrong.';

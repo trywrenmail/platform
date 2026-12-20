@@ -9,6 +9,7 @@ import { ProvidersPanel } from '../ProvidersPanel';
 import { IconButton } from '../ui';
 import { AccountPanel } from './AccountPanel';
 import { AuditPanel } from './AuditPanel';
+import { DemoPanel } from './DemoPanel';
 import { DomainsPanel } from './DomainsPanel';
 import { MembersPanel } from './MembersPanel';
 import { SharedMailboxesPanel } from './SharedMailboxesPanel';
@@ -97,6 +98,13 @@ function sectionsFor(
         label: 'Inbound mail',
         group: 'Admin',
         render: () => <InboundPanel />,
+      },
+      {
+        key: 'demo',
+        icon: 'demo',
+        label: 'Demo mode',
+        group: 'Admin',
+        render: () => <DemoPanel />,
       },
     );
   }
