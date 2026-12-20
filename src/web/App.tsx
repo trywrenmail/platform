@@ -1,16 +1,12 @@
-import { Menu as MenuIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router';
 import { LoginScreen, SetupScreen } from './components/AuthScreens';
 import { Compose } from './components/Compose';
-import { InboundPanel } from './components/InboundPanel';
 import { MailboxHeader } from './components/MailboxHeader';
-import { MailboxSettingsPanel } from './components/MailboxSettingsPanel';
 import { MessageList } from './components/MessageList';
 import { MessageView } from './components/MessageView';
-import { ProvidersPanel } from './components/ProvidersPanel';
 import { Sidebar } from './components/Sidebar';
-import { IconButton } from './components/ui';
+import { SettingsView } from './components/settings/SettingsView';
 import { isSystemFolder, SYSTEM_FOLDERS } from './lib/folders';
 import { cn } from './lib/format';
 import { useFolders, useMe, useMessage, useSetupStatus, useSignedIn } from './lib/queries';
@@ -106,30 +102,7 @@ function MailPage() {
 }
 
 function SettingsPage() {
-  const { user } = useSignedIn();
-  return (
-    <Shell>
-      {(openSidebar) => (
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          <header className="flex h-[66px] items-center gap-3 border-b border-line px-4 md:px-8">
-            <IconButton label="Open menu" onClick={openSidebar} className="md:hidden">
-              <MenuIcon className="size-5" />
-            </IconButton>
-            <h1 className="text-[16px] font-semibold">Settings</h1>
-          </header>
-          <div className="space-y-10 p-4 md:p-8">
-            <MailboxSettingsPanel />
-            {user.role === 'admin' && (
-              <>
-                <ProvidersPanel />
-                <InboundPanel />
-              </>
-            )}
-          </div>
-        </div>
-      )}
-    </Shell>
-  );
+  return <Shell>{(openSidebar) => <SettingsView openSidebar={openSidebar} />}</Shell>;
 }
 
 function Home() {
@@ -163,7 +136,7 @@ export function App() {
       <ComposeProvider>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/settings/:section?" element={<SettingsPage />} />
           <Route path="/:mailboxId/:folder/:messageId?" element={<MailPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
