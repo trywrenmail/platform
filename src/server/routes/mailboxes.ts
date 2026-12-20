@@ -3,9 +3,10 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import type { AppEnv } from '../app';
 import { newId } from '../crypto/tokens';
-import { folders, messages } from '../db/schema';
+import { attachments, folders, messages } from '../db/schema';
 import { badRequest, HttpError, notFound, parseJson } from '../http';
 import { currentUser, requireUser } from '../middleware/auth';
+import type { Platform } from '../platform';
 import { audit, auditQuery } from '../services/audit';
 import { toFolderSummary, toMessageDetail, toMessageSummary } from '../services/dto';
 import { loadMailboxSummaries } from '../services/mailboxes';
@@ -39,6 +40,34 @@ const patchInput = z
   .refine((v) => v.isRead !== undefined || v.isStarred !== undefined || v.folder !== undefined, {
     message: 'nothing to change',
   });
+
+/** Raster images only: SVG can carry script, so it is always downloaded, never inlined. */
+const INLINE_SAFE = new Set(['image/png', 'image/jpeg', 'image/gif', 'image/webp']);
+
+const DOWNLOAD_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'content-security-policy': "default-src 'none'; sandbox",
+  'cache-control': 'private, max-age=3600',
+  'cross-origin-resource-policy': 'same-origin',
+};
+
+/** RFC 6266 filename with an ASCII fallback; quotes and control chars removed. */
+function contentDisposition(kind: 'inline' | 'attachment', filename: string): string {
+  const ascii = filename.replace(/[^\x20-\x7e]/g, '_').replace(/["\\]/g, '_');
+  return `${kind}; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(filename)}`;
+}
+
+async function loadMessage(platform: Platform, mailboxId: string, messageId: string) {
+  // Scoped by mailbox as well as id: a message id from another mailbox 404s.
+  const [row] = await platform.db
+    .select({ message: messages, folder: folders })
+    .from(messages)
+    .innerJoin(folders, eq(folders.id, messages.folderId))
+    .where(and(eq(messages.id, messageId), eq(messages.mailboxId, mailboxId)))
+    .limit(1);
+  if (!row) throw notFound();
+  return row;
+}
 
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, (ch) => `\\${ch}`);
 
@@ -123,6 +152,7 @@ export const mailboxRoutes = new Hono<AppEnv>()
         like(messages.snippet, pattern),
         like(messages.fromAddr, pattern),
         like(messages.fromName, pattern),
+        like(messages.textBody, pattern),
       );
       if (match) where.push(match);
     }
@@ -144,17 +174,68 @@ export const mailboxRoutes = new Hono<AppEnv>()
   })
 
   .get('/:id/messages/:messageId', async (c) => {
-    const { db } = c.get('platform');
+    const platform = c.get('platform');
+    const { db } = platform;
     const { mailbox } = await requireAccess(db, currentUser(c), c.req.param('id'), 'read');
-    // Scoped by mailbox id as well as message id: a message id from another mailbox 404s.
-    const [row] = await db
-      .select({ message: messages, folder: folders })
-      .from(messages)
-      .innerJoin(folders, eq(folders.id, messages.folderId))
-      .where(and(eq(messages.id, c.req.param('messageId')), eq(messages.mailboxId, mailbox.id)))
-      .limit(1);
-    if (!row) throw notFound();
-    return c.json(toMessageDetail(row.message, row.folder));
+    const row = await loadMessage(platform, mailbox.id, c.req.param('messageId'));
+    let html = row.message.htmlBody;
+    if (!html && row.message.htmlKey) {
+      const blob = await platform.storage.get(row.message.htmlKey);
+      html = blob ? await new Response(blob.body).text() : null;
+    }
+    const files = await db
+      .select()
+      .from(attachments)
+      .where(eq(attachments.messageId, row.message.id))
+      .orderBy(asc(attachments.filename));
+    return c.json(toMessageDetail(row.message, row.folder, { html, attachments: files }));
+  })
+
+  /**
+   * Attachment download. Served so that a hostile file can't run in Wren's origin:
+   * forced download (except whitelisted raster images used inline), no sniffing, and a
+   * sandboxing CSP in case a browser renders it anyway.
+   */
+  .get('/:id/messages/:messageId/attachments/:attachmentId', async (c) => {
+    const platform = c.get('platform');
+    const { mailbox } = await requireAccess(platform.db, currentUser(c), c.req.param('id'), 'read');
+    const row = await loadMessage(platform, mailbox.id, c.req.param('messageId'));
+    const [file] = await platform.db
+      .select()
+      .from(attachments)
+      .where(
+        and(
+          eq(attachments.id, c.req.param('attachmentId')),
+          eq(attachments.messageId, row.message.id),
+        ),
+      );
+    if (!file) throw notFound();
+    const blob = await platform.storage.get(file.storageKey);
+    if (!blob) throw notFound();
+    const inline = c.req.query('inline') === '1' && INLINE_SAFE.has(file.contentType);
+    return new Response(blob.body, {
+      headers: {
+        'content-type': inline ? file.contentType : 'application/octet-stream',
+        'content-length': String(blob.size),
+        'content-disposition': contentDisposition(inline ? 'inline' : 'attachment', file.filename),
+        ...DOWNLOAD_HEADERS,
+      },
+    });
+  })
+
+  .get('/:id/messages/:messageId/raw', async (c) => {
+    const platform = c.get('platform');
+    const { mailbox } = await requireAccess(platform.db, currentUser(c), c.req.param('id'), 'read');
+    const row = await loadMessage(platform, mailbox.id, c.req.param('messageId'));
+    const blob = row.message.rawKey ? await platform.storage.get(row.message.rawKey) : null;
+    if (!blob) throw notFound();
+    return new Response(blob.body, {
+      headers: {
+        'content-type': 'application/octet-stream',
+        'content-disposition': contentDisposition('attachment', `${row.message.id}.eml`),
+        ...DOWNLOAD_HEADERS,
+      },
+    });
   })
 
   /**

@@ -5,7 +5,7 @@ import type {
   MessageDetail,
   MessageSummary,
 } from '../../shared/types';
-import type { folders, mailboxes, messages, users } from '../db/schema';
+import type { attachments, folders, mailboxes, messages, users } from '../db/schema';
 import type { Access } from './permissions';
 
 type Folder = typeof folders.$inferSelect;
@@ -62,6 +62,25 @@ export function toMessageSummary(m: Message, folder: Folder): MessageSummary {
   };
 }
 
-export function toMessageDetail(m: Message, folder: Folder): MessageDetail {
-  return { ...toMessageSummary(m, folder), cc: m.cc, textBody: m.textBody };
+export function toMessageDetail(
+  m: Message,
+  folder: Folder,
+  extra: { html: string | null; attachments: (typeof attachments.$inferSelect)[] },
+): MessageDetail {
+  return {
+    ...toMessageSummary(m, folder),
+    cc: m.cc,
+    replyTo: m.replyTo,
+    textBody: m.textBody,
+    html: extra.html,
+    error: m.error,
+    attachments: extra.attachments.map((a) => ({
+      id: a.id,
+      filename: a.filename,
+      contentType: a.contentType,
+      size: a.size,
+      contentId: a.contentId,
+      inline: a.isInline,
+    })),
+  };
 }

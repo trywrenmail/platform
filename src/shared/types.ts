@@ -48,9 +48,23 @@ export interface MessageSummary {
   hasAttachments: boolean;
 }
 
+export interface AttachmentDto {
+  id: string;
+  filename: string;
+  contentType: string;
+  size: number;
+  contentId: string | null;
+  inline: boolean;
+}
+
 export interface MessageDetail extends MessageSummary {
   cc: AddressDto[];
+  replyTo: AddressDto[];
   textBody: string | null;
+  /** raw, UNSANITIZED html from the sender. Only ever render it through sanitizeEmailHtml. */
+  html: string | null;
+  attachments: AttachmentDto[];
+  error: string | null;
 }
 
 export interface CurrentUser {
@@ -70,4 +84,21 @@ export interface ProviderSummary {
   hint: string;
   isDefault: boolean;
   createdAt: string;
+}
+
+export interface InboundSourceSummary {
+  id: string;
+  mailboxId: string;
+  type: 'imap' | 'resend' | 'cf_email';
+  hint: string;
+  enabled: boolean;
+  lastRunAt: string | null;
+  lastError: string | null;
+}
+
+export interface AdminMailbox {
+  id: string;
+  kind: 'personal' | 'shared';
+  address: string;
+  displayName: string;
 }
