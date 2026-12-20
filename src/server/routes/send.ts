@@ -1,23 +1,26 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import type { AppEnv } from '../app';
-import { HttpError, parseJson } from '../http';
+import { parseJson } from '../http';
 import { currentUser, requireUser } from '../middleware/auth';
-import { requireAccess } from '../services/permissions';
+import { MAX_RECIPIENTS, sendMessage } from '../services/send';
+
+const recipients = z.array(z.email().max(254)).max(MAX_RECIPIENTS);
 
 const sendInput = z.object({
   fromMailboxId: z.string().min(1).max(64),
-  to: z.array(z.email()).min(1).max(100),
-  cc: z.array(z.email()).max(100).default([]),
+  to: recipients.min(1),
+  cc: recipients.default([]),
+  bcc: recipients.default([]),
   subject: z.string().max(998).default(''),
   text: z.string().max(1_000_000).default(''),
   inReplyTo: z.string().max(64).optional(),
 });
 
 export const sendRoutes = new Hono<AppEnv>().use('*', requireUser).post('/', async (c) => {
-  const { db } = c.get('platform');
+  const platform = c.get('platform');
   const input = await parseJson(c, sendInput);
-  // Send-as is enforced here, on the server, before anything else happens.
-  await requireAccess(db, currentUser(c), input.fromMailboxId, 'send');
-  throw new HttpError(501, 'sending_not_configured', 'Outbound providers arrive in the next step.');
+  // Send-as is checked inside sendMessage, on the server, before anything is stored.
+  const message = await sendMessage(platform, currentUser(c), input, platform.clientIp(c));
+  return c.json(message, 201);
 });

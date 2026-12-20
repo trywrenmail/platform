@@ -61,3 +61,13 @@ export interface CurrentUser {
   role: 'admin' | 'manager' | 'user';
   avatarUrl?: string | null;
 }
+
+export interface ProviderSummary {
+  id: string;
+  name: string;
+  type: 'resend' | 'smtp';
+  /** non-secret description, e.g. "re_…a1b2" or "user@smtp.example.com:587 (starttls)" */
+  hint: string;
+  isDefault: boolean;
+  createdAt: string;
+}

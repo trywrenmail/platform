@@ -5,6 +5,7 @@ import { HttpError } from './http';
 import { sessionMiddleware } from './middleware/auth';
 import { csrfMiddleware } from './middleware/csrf';
 import type { Platform } from './platform';
+import { adminRoutes } from './routes/admin';
 import { authRoutes } from './routes/auth';
 import { mailboxRoutes } from './routes/mailboxes';
 import { sendRoutes } from './routes/send';
@@ -49,7 +50,8 @@ export function createApp(platform: Platform) {
     .route('/auth', authRoutes)
     // these routers apply requireUser themselves
     .route('/mailboxes', mailboxRoutes)
-    .route('/send', sendRoutes);
+    .route('/send', sendRoutes)
+    .route('/admin', adminRoutes);
 
   app.route('/api', api);
 

@@ -16,6 +16,10 @@ export type AuditAction =
   | 'folder.create'
   | 'folder.delete'
   | 'message.send'
+  | 'message.send_failed'
+  | 'provider.create'
+  | 'provider.delete'
+  | 'settings.update'
   | 'message.move';
 
 export interface AuditEntry {

@@ -86,12 +86,12 @@ describe('mailbox permissions (server-side)', () => {
       name: 'Escalations',
     });
     expect(dup.status).toBe(409);
-    // send-as passes the permission check (sending itself arrives with outbound providers)
+    // send-as passes the permission check; with no provider configured the send stops there
     const send = await manager.post('/api/send', {
       fromMailboxId: team.support,
       to: ['x@example.com'],
     });
-    expect(send.status).toBe(501);
+    expect(send.status).toBe(409);
   });
 
   it('lets admins manage shared mailboxes without reading them', async () => {
