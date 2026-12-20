@@ -118,7 +118,7 @@ export function RoleBadge({ role }: { role: 'admin' | 'manager' | 'user' }) {
         role === 'admin'
           ? 'bg-primary-container text-on-primary-container'
           : role === 'manager'
-            ? 'bg-tertiary-container text-on-tertiary-container'
+            ? 'bg-secondary-container text-on-secondary-container'
             : 'bg-surface-container-high text-on-surface-variant',
       )}
     >
