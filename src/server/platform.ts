@@ -2,6 +2,7 @@ import type { BatchItem, BatchResponse } from 'drizzle-orm/batch';
 import type { BaseSQLiteDatabase } from 'drizzle-orm/sqlite-core';
 import type { Context } from 'hono';
 import type * as schema from './db/schema';
+import type { SmtpTransportFactory } from './mail/types';
 
 /**
  * Everything the app needs from its host. App code depends only on this interface;
@@ -18,6 +19,8 @@ export interface Platform {
   clientIp(c: Context): string | undefined;
   /** Where operator-facing messages (like the setup token) go: console on both runtimes. */
   log(message: string): void;
+  /** SMTP client for this runtime; undefined where outbound SMTP is not available. */
+  smtp?: SmtpTransportFactory;
 }
 
 /**
