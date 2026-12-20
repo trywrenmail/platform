@@ -1,8 +1,60 @@
 import { useState } from 'react';
+import { cn } from '../../lib/format';
 import { useAccountMutations, useSignedIn } from '../../lib/queries';
+import { getThemePref, setThemePref, type ThemePref } from '../../lib/theme';
 import { useToast } from '../../lib/toast';
+import { Icon, type IconName } from '../icons';
 import { Avatar } from '../ui';
 import { Card, ErrorText, Field, inputCls, primaryCls, RoleBadge, Section } from './kit';
+
+const THEMES: { value: ThemePref; label: string; icon: IconName }[] = [
+  { value: 'system', label: 'System', icon: 'contrast' },
+  { value: 'light', label: 'Light', icon: 'lightMode' },
+  { value: 'dark', label: 'Dark', icon: 'darkMode' },
+];
+
+/** M3 segmented button for the light/dark preference (saved on this device). */
+function Appearance() {
+  const [pref, setPref] = useState(getThemePref);
+  return (
+    <Card className="p-5">
+      <h3 className="text-title font-medium text-on-surface">Appearance</h3>
+      <p className="mt-1 text-body text-on-surface-variant">
+        System matches your device's light or dark setting. Saved on this device.
+      </p>
+      <fieldset className="mt-4 inline-flex overflow-hidden rounded-full border border-outline">
+        <legend className="sr-only">Theme</legend>
+        {THEMES.map((t, i) => {
+          const on = pref === t.value;
+          return (
+            <label
+              key={t.value}
+              className={cn(
+                'state-layer inline-flex h-10 cursor-pointer items-center gap-2 px-4 text-title-sm font-medium has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-primary',
+                i > 0 && 'border-l border-outline',
+                on ? 'bg-secondary-container text-on-secondary-container' : 'text-on-surface',
+              )}
+            >
+              <input
+                type="radio"
+                name="theme"
+                value={t.value}
+                checked={on}
+                onChange={() => {
+                  setThemePref(t.value);
+                  setPref(t.value);
+                }}
+                className="sr-only"
+              />
+              <Icon name={on ? 'check' : t.icon} size={18} />
+              {t.label}
+            </label>
+          );
+        })}
+      </fieldset>
+    </Card>
+  );
+}
 
 export function AccountPanel() {
   const { user } = useSignedIn();
@@ -18,10 +70,10 @@ export function AccountPanel() {
         <div className="flex items-center gap-3">
           <Avatar name={user.name} size={40} />
           <div className="leading-tight">
-            <div className="flex items-center gap-2 text-[14px]">
+            <div className="flex items-center gap-2 text-body">
               {user.name} <RoleBadge role={user.role} />
             </div>
-            <div className="text-[12px] text-fg-subtle">
+            <div className="text-label text-on-surface-variant">
               {user.email} · @{user.handle}
             </div>
           </div>
@@ -56,9 +108,11 @@ export function AccountPanel() {
         <ErrorText error={m.rename.error} />
       </Card>
 
+      <Appearance />
+
       <Card className="p-5">
-        <h3 className="text-[14px] font-medium">Change password</h3>
-        <p className="mt-1 text-[12px] text-fg-subtle">
+        <h3 className="text-title font-medium text-on-surface">Change password</h3>
+        <p className="mt-1 text-body text-on-surface-variant">
           You stay signed in here; every other session is signed out.
         </p>
         <form

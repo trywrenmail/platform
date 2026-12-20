@@ -68,26 +68,26 @@ function describe(e: AuditEntryDto): string {
 function Row({ e }: { e: AuditEntryDto }) {
   const [open, setOpen] = useState(false);
   return (
-    <li className="border-b border-line px-4 py-2.5 last:border-b-0">
+    <li className="border-b border-outline-variant px-4 py-2.5 last:border-b-0">
       <button type="button" className="w-full text-left" onClick={() => setOpen((o) => !o)}>
-        <div className="flex items-baseline gap-3 text-[13px]">
+        <div className="flex items-baseline gap-3 text-body-sm">
           <time
-            className="w-40 shrink-0 text-[12px] text-fg-subtle tabular-nums"
+            className="w-40 shrink-0 text-label text-on-surface-variant tabular-nums"
             dateTime={e.createdAt}
           >
             {fullDate(e.createdAt)}
           </time>
           <span className="shrink-0 font-medium">{e.actor?.name ?? 'system'}</span>
-          <span className="min-w-0 flex-1 truncate text-fg-muted">{describe(e)}</span>
+          <span className="min-w-0 flex-1 truncate text-on-surface-variant">{describe(e)}</span>
           {e.mailbox && (
-            <span className="hidden shrink-0 text-[12px] text-fg-subtle md:inline">
+            <span className="hidden shrink-0 text-label text-on-surface-variant md:inline">
               {e.mailbox.address}
             </span>
           )}
         </div>
       </button>
       {open && (
-        <pre className="mt-2 overflow-x-auto rounded-lg bg-bg p-3 text-[11px] text-fg-muted">
+        <pre className="mt-2 overflow-x-auto rounded-lg bg-surface-container-lowest p-3 text-label-sm text-on-surface-variant">
           {JSON.stringify(
             { action: e.action, target: `${e.targetType}:${e.targetId}`, ip: e.ip, ...e.metadata },
             null,

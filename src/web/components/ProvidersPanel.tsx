@@ -1,6 +1,5 @@
 import type { ProviderSummary } from '@shared/types';
-import { AlertTriangle, Check, X } from 'lucide-react';
-import { type ReactNode, useId, useState } from 'react';
+import { useState } from 'react';
 import { errorMessage } from '../lib/api';
 import { cn } from '../lib/format';
 import {
@@ -9,33 +8,21 @@ import {
   useProviderMutations,
   useProviders,
 } from '../lib/queries';
+import { Icon } from './icons';
+import { buttonCls, Field, inputCls, primaryCls } from './settings/kit';
 
-const input =
-  'h-9 w-full rounded-lg border border-line-strong bg-bg px-3 text-[13px] text-fg placeholder:text-fg-subtle focus:border-accent-line focus:outline-none';
-const button =
-  'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line px-3 text-[12px] text-fg-muted transition-colors hover:bg-raised hover:text-fg disabled:opacity-40';
-
-function Field({ label, children }: { label: string; children: (id: string) => ReactNode }) {
-  const id = useId();
-  return (
-    <div className="space-y-1">
-      <label htmlFor={id} className="block text-[12px] text-fg-muted">
-        {label}
-      </label>
-      {children(id)}
-    </div>
-  );
-}
+const input = inputCls;
+const button = buttonCls;
 
 function TestBadge({ result }: { result?: TestResult | null }) {
   if (!result) return null;
   return result.ok ? (
-    <span className="inline-flex items-center gap-1 text-[12px] text-accent">
-      <Check className="size-3.5" /> Connected
+    <span className="inline-flex items-center gap-1 text-label text-primary">
+      <Icon name="checkCircle" filled size={18} /> Connected
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 text-[12px] text-red-400">
-      <X className="size-3.5" /> {result.error}
+    <span className="inline-flex items-center gap-1 text-label text-error">
+      <Icon name="error" size={18} /> {result.error}
     </span>
   );
 }
@@ -44,20 +31,20 @@ function ProviderRow({ p }: { p: ProviderSummary }) {
   const m = useProviderMutations();
   const [confirming, setConfirming] = useState(false);
   return (
-    <li className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3 last:border-b-0">
+    <li className="flex flex-wrap items-center gap-3 border-b border-outline-variant px-4 py-3 last:border-b-0">
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2 text-[14px]">
+        <div className="flex items-center gap-2 text-body">
           {p.name}
-          <span className="rounded bg-raised px-1.5 py-0.5 text-[11px] uppercase tracking-wide text-fg-muted">
+          <span className="rounded bg-surface-container-high px-1.5 py-0.5 text-label-sm uppercase tracking-wide text-on-surface-variant">
             {p.type}
           </span>
           {p.isDefault && (
-            <span className="rounded bg-accent-soft px-1.5 py-0.5 text-[11px] text-accent">
+            <span className="rounded bg-primary-container px-1.5 py-0.5 text-label-sm text-primary">
               Default
             </span>
           )}
         </div>
-        <div className="mt-0.5 truncate font-mono text-[12px] text-fg-subtle">{p.hint}</div>
+        <div className="mt-0.5 truncate font-mono text-label text-on-surface-variant">{p.hint}</div>
         <div className="mt-1">
           <TestBadge result={m.testSaved.data} />
         </div>
@@ -79,7 +66,7 @@ function ProviderRow({ p }: { p: ProviderSummary }) {
         <span className="flex items-center gap-1">
           <button
             type="button"
-            className={cn(button, 'text-red-400')}
+            className={cn(button, 'text-error')}
             onClick={() => m.remove.mutate(p.id)}
           >
             Delete
@@ -130,27 +117,29 @@ function AddProvider({ onDone }: { onDone: () => void }) {
 
   return (
     <form
-      className="space-y-4 rounded-xl border border-line bg-panel p-5"
+      className="space-y-4 rounded-2xl bg-card p-5"
       onSubmit={(e) => {
         e.preventDefault();
         m.create.mutate({ name, ...payload() }, { onSuccess: onDone });
       }}
     >
-      <div className="inline-flex rounded-lg border border-line p-0.5">
+      <div className="inline-flex overflow-hidden rounded-full border border-outline">
         {(['resend', 'smtp'] as const).map((t) => (
           <button
             key={t}
             type="button"
+            aria-pressed={type === t}
             onClick={() => {
               setType(t);
               setName(t === 'resend' ? 'Resend' : 'SMTP');
               m.testUnsaved.reset();
             }}
             className={cn(
-              'h-7 rounded-md px-3 text-[12px]',
-              type === t ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg',
+              'state-layer inline-flex h-10 items-center gap-2 px-4 text-title-sm font-medium [&+&]:border-l [&+&]:border-outline',
+              type === t ? 'bg-secondary-container text-on-secondary-container' : 'text-on-surface',
             )}
           >
+            {type === t && <Icon name="check" size={18} />}
             {t === 'resend' ? 'Resend' : 'SMTP'}
           </button>
         ))}
@@ -229,8 +218,8 @@ function AddProvider({ onDone }: { onDone: () => void }) {
             )}
           </Field>
           {smtp.security === 'none' && (
-            <p className="flex items-center gap-2 text-[12px] text-amber-300">
-              <AlertTriangle className="size-3.5 shrink-0" />
+            <p className="flex items-center gap-2 text-label text-warning">
+              <Icon name="warning" size={18} className="shrink-0" />
               Mail is sent unencrypted. Use only for a relay on the same machine or private network.
             </p>
           )}
@@ -262,14 +251,10 @@ function AddProvider({ onDone }: { onDone: () => void }) {
         </>
       )}
 
-      {error && <p className="text-[12px] text-red-400">{errorMessage(error)}</p>}
+      {error && <p className="text-label text-error">{errorMessage(error)}</p>}
 
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="submit"
-          disabled={m.create.isPending}
-          className="h-8 rounded-lg bg-accent px-4 text-[12px] font-semibold text-black hover:bg-accent-strong disabled:opacity-50"
-        >
+        <button type="submit" disabled={m.create.isPending} className={primaryCls}>
           Save provider
         </button>
         <button
@@ -285,7 +270,7 @@ function AddProvider({ onDone }: { onDone: () => void }) {
         </button>
         <TestBadge result={m.testUnsaved.data} />
       </div>
-      <p className="text-[12px] text-fg-subtle">
+      <p className="text-label text-on-surface-variant">
         Credentials are encrypted before they are stored and are never shown again.
       </p>
     </form>
@@ -299,8 +284,8 @@ export function ProvidersPanel() {
     <section className="max-w-2xl">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h2 className="text-[16px] font-semibold">Mail providers</h2>
-          <p className="mt-1 text-[13px] text-fg-muted">
+          <h2 className="text-headline-sm text-on-surface">Mail providers</h2>
+          <p className="mt-2 max-w-[65ch] text-body-lg text-on-surface-variant">
             How Wren sends mail. The default provider is used by every mailbox unless a mailbox or
             domain chooses another.
           </p>
@@ -314,12 +299,12 @@ export function ProvidersPanel() {
       <div className="mt-4 space-y-4">
         {adding && <AddProvider onDone={() => setAdding(false)} />}
         {!isPending && data?.length === 0 && !adding && (
-          <p className="rounded-xl border border-dashed border-line px-4 py-6 text-center text-[13px] text-fg-subtle">
+          <p className="rounded-xl border border-dashed border-outline-variant px-4 py-6 text-center text-body-sm text-on-surface-variant">
             No providers yet. Add Resend or an SMTP server to start sending.
           </p>
         )}
         {data && data.length > 0 && (
-          <ul className="rounded-xl border border-line bg-panel">
+          <ul className="rounded-2xl bg-card">
             {data.map((p) => (
               <ProviderRow key={p.id} p={p} />
             ))}

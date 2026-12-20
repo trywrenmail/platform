@@ -1,9 +1,9 @@
 import type { AdminSharedMailbox } from '@shared/types';
-import { Users } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useProviders, useSharedMailboxes, useSharedMailboxMutations } from '../../lib/queries';
 import { useToast } from '../../lib/toast';
+import { Avatar } from '../ui';
 import {
   buttonCls,
   Card,
@@ -53,14 +53,12 @@ function MailboxRow({ mb }: { mb: AdminSharedMailbox }) {
   const [confirm, setConfirm] = useState('');
 
   return (
-    <li className="border-b border-line px-4 py-3 last:border-b-0">
+    <li className="border-b border-outline-variant px-4 py-3 last:border-b-0">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="inline-flex size-8 items-center justify-center rounded-full bg-raised">
-          <Users className="size-4 text-fg-muted" />
-        </span>
+        <Avatar name={mb.address} icon="group" size={40} />
         <div className="min-w-0 flex-1 leading-tight">
-          <div className="text-[14px]">{mb.displayName}</div>
-          <div className="truncate text-[12px] text-fg-subtle">
+          <div className="text-body">{mb.displayName}</div>
+          <div className="truncate text-label text-on-surface-variant">
             {mb.address} · {mb.memberCount} member{mb.memberCount === 1 ? '' : 's'}
           </div>
         </div>
@@ -109,7 +107,7 @@ function MailboxRow({ mb }: { mb: AdminSharedMailbox }) {
 
       {deleting && (
         <form
-          className="mt-3 space-y-2 rounded-lg border border-red-500/30 bg-red-500/5 p-3"
+          className="mt-3 space-y-2 rounded-lg border border-error/40 bg-error-container/60 p-3"
           onSubmit={(e) => {
             e.preventDefault();
             m.remove.mutate(
@@ -118,7 +116,7 @@ function MailboxRow({ mb }: { mb: AdminSharedMailbox }) {
             );
           }}
         >
-          <p className="text-[12px] text-red-300">
+          <p className="text-label text-error">
             This permanently deletes the mailbox, all of its mail and attachments, and its member
             list. The audit log keeps a record. This cannot be undone.
           </p>
@@ -202,7 +200,7 @@ function CreateMailbox({ onDone }: { onDone: () => void }) {
             {(id) => <ProviderSelect id={id} value={providerId} onChange={setProviderId} />}
           </Field>
         </div>
-        <p className="text-[12px] text-fg-subtle">
+        <p className="text-label text-on-surface-variant">
           Mail for this address is delivered here once your inbound source (Resend, Email Routing or
           IMAP) receives it. Add members next.
         </p>

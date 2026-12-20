@@ -75,16 +75,18 @@ function UserRow({ u, isSelf }: { u: AdminUser; isSelf: boolean }) {
   const m = useUserMutations();
   const [resetting, setResetting] = useState(false);
   return (
-    <li className="border-b border-line last:border-b-0">
+    <li className="border-b border-outline-variant last:border-b-0">
       <div className="flex flex-wrap items-center gap-3 px-4 py-3">
         <Avatar name={u.name} size={32} className={u.disabled ? 'opacity-40' : ''} />
         <div className="min-w-0 flex-1 leading-tight">
-          <div className="flex items-center gap-2 text-[14px]">
-            <span className={u.disabled ? 'text-fg-subtle line-through' : ''}>{u.name}</span>
-            {isSelf && <span className="text-[11px] text-fg-subtle">(you)</span>}
-            {u.disabled && <span className="text-[11px] text-red-400">disabled</span>}
+          <div className="flex items-center gap-2 text-body">
+            <span className={u.disabled ? 'text-on-surface-variant line-through' : ''}>
+              {u.name}
+            </span>
+            {isSelf && <span className="text-label-sm text-on-surface-variant">(you)</span>}
+            {u.disabled && <span className="text-label-sm text-error">disabled</span>}
           </div>
-          <div className="truncate text-[12px] text-fg-subtle">
+          <div className="truncate text-label text-on-surface-variant">
             {u.email} · @{u.handle} ·{' '}
             {u.lastLoginAt ? `last seen ${timeAgo(u.lastLoginAt)}` : 'never signed in'}
           </div>
@@ -242,7 +244,7 @@ export function UsersPanel() {
           ))}
         </ul>
       </Card>
-      <div className="flex flex-wrap gap-4 text-[12px] text-fg-subtle">
+      <div className="flex flex-wrap gap-4 text-label text-on-surface-variant">
         {(['user', 'manager', 'admin'] as const).map((r) => (
           <span key={r} className="flex items-center gap-1.5">
             <RoleBadge role={r} /> {ROLE_HELP[r]}

@@ -1,6 +1,5 @@
 import type { InboundSourceSummary } from '@shared/types';
-import { Check, Copy, X } from 'lucide-react';
-import { type ReactNode, useId, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { errorMessage } from '../lib/api';
 import { cn, timeAgo } from '../lib/format';
 import {
@@ -11,30 +10,17 @@ import {
   useProviders,
   useResendInbound,
 } from '../lib/queries';
+import { Icon } from './icons';
+import { buttonCls, Field, inputCls, primaryCls } from './settings/kit';
 
-const input =
-  'h-9 w-full rounded-lg border border-line-strong bg-bg px-3 text-[13px] text-fg placeholder:text-fg-subtle focus:border-accent-line focus:outline-none';
-const button =
-  'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line px-3 text-[12px] text-fg-muted transition-colors hover:bg-raised hover:text-fg disabled:opacity-40';
-const primary =
-  'h-8 shrink-0 rounded-lg bg-accent px-4 text-[12px] font-semibold text-black hover:bg-accent-strong disabled:opacity-50';
-
-function Field({ label, children }: { label: string; children: (id: string) => ReactNode }) {
-  const id = useId();
-  return (
-    <div className="space-y-1">
-      <label htmlFor={id} className="block text-[12px] text-fg-muted">
-        {label}
-      </label>
-      {children(id)}
-    </div>
-  );
-}
+const input = inputCls;
+const button = buttonCls;
+const primary = primaryCls;
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="rounded-xl border border-line bg-panel p-5">
-      <h3 className="text-[14px] font-medium">{title}</h3>
+    <div className="rounded-2xl bg-card p-5">
+      <h3 className="text-body font-medium">{title}</h3>
       <div className="mt-3 space-y-4">{children}</div>
     </div>
   );
@@ -53,13 +39,13 @@ function ResendInbound() {
 
   return (
     <Card title="Resend inbound">
-      <p className="text-[13px] text-fg-muted">
+      <p className="text-body-sm text-on-surface-variant">
         In Resend, enable receiving on your domain and add a webhook for the{' '}
-        <code className="text-fg">email.received</code> event pointing at this URL. Works on both
-        Docker and Cloudflare.
+        <code className="text-on-surface">email.received</code> event pointing at this URL. Works on
+        both Docker and Cloudflare.
       </p>
       <div className="flex items-center gap-2">
-        <code className="min-w-0 flex-1 truncate rounded-lg border border-line bg-bg px-3 py-2 text-[12px]">
+        <code className="min-w-0 flex-1 truncate rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-label">
           {url}
         </code>
         <button
@@ -71,12 +57,12 @@ function ResendInbound() {
             setTimeout(() => setCopied(false), 1500);
           }}
         >
-          {copied ? <Check className="size-3.5 text-accent" /> : <Copy className="size-3.5" />}
+          <Icon name={copied ? 'check' : 'copy'} size={18} />
           {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
       {resendProviders.length === 0 ? (
-        <p className="text-[12px] text-amber-300">
+        <p className="text-label text-warning">
           Add a Resend provider above first: Wren uses its API key to download received mail.
         </p>
       ) : (
@@ -129,12 +115,12 @@ function ResendInbound() {
               </button>
             )}
             {data?.configured && (
-              <span className="inline-flex items-center gap-1 text-[12px] text-accent">
-                <Check className="size-3.5" /> Receiving
+              <span className="inline-flex items-center gap-1 text-label text-primary">
+                <Icon name="checkCircle" filled size={18} /> Receiving
               </span>
             )}
             {m.saveResend.error && (
-              <span className="text-[12px] text-red-400">{errorMessage(m.saveResend.error)}</span>
+              <span className="text-label text-error">{errorMessage(m.saveResend.error)}</span>
             )}
           </div>
         </form>
@@ -146,20 +132,20 @@ function ResendInbound() {
 function ImapRow({ s, mailbox }: { s: InboundSourceSummary; mailbox?: string }) {
   const m = useInboundMutations();
   return (
-    <li className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3 last:border-b-0">
+    <li className="flex flex-wrap items-center gap-3 border-b border-outline-variant px-4 py-3 last:border-b-0">
       <div className="min-w-0 flex-1">
-        <div className="text-[14px]">{mailbox ?? s.mailboxId}</div>
-        <div className="truncate font-mono text-[12px] text-fg-subtle">{s.hint}</div>
-        <div className="mt-1 text-[12px]">
+        <div className="text-body">{mailbox ?? s.mailboxId}</div>
+        <div className="truncate font-mono text-label text-on-surface-variant">{s.hint}</div>
+        <div className="mt-1 text-label">
           {s.lastError ? (
-            <span className="text-red-400">{s.lastError}</span>
+            <span className="text-error">{s.lastError}</span>
           ) : s.lastRunAt ? (
-            <span className="text-fg-subtle">Checked {timeAgo(s.lastRunAt)}</span>
+            <span className="text-on-surface-variant">Checked {timeAgo(s.lastRunAt)}</span>
           ) : (
-            <span className="text-fg-subtle">Not checked yet</span>
+            <span className="text-on-surface-variant">Not checked yet</span>
           )}
           {m.sync.data && !m.sync.data.error && (
-            <span className="ml-2 text-accent">{m.sync.data.imported} new</span>
+            <span className="ml-2 text-primary">{m.sync.data.imported} new</span>
           )}
         </div>
       </div>
@@ -197,7 +183,7 @@ function AddImap({ onDone }: { onDone: () => void }) {
 
   return (
     <form
-      className="space-y-3 rounded-lg border border-line p-4"
+      className="space-y-3 rounded-lg border border-outline-variant p-4"
       onSubmit={(e) => {
         e.preventDefault();
         m.addImap.mutate({ mailboxId: target, config: cfg }, { onSuccess: onDone });
@@ -297,7 +283,7 @@ function AddImap({ onDone }: { onDone: () => void }) {
           )}
         </Field>
       </div>
-      {error && <p className="text-[12px] text-red-400">{errorMessage(error)}</p>}
+      {error && <p className="text-label text-error">{errorMessage(error)}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <button type="submit" className={primary} disabled={m.addImap.isPending || !target}>
           Save
@@ -316,16 +302,16 @@ function AddImap({ onDone }: { onDone: () => void }) {
         {test && (
           <span
             className={cn(
-              'inline-flex items-center gap-1 text-[12px]',
-              test.ok ? 'text-accent' : 'text-red-400',
+              'inline-flex items-center gap-1 text-label',
+              test.ok ? 'text-primary' : 'text-error',
             )}
           >
-            {test.ok ? <Check className="size-3.5" /> : <X className="size-3.5" />}
+            <Icon name={test.ok ? 'checkCircle' : 'error'} filled={test.ok} size={18} />
             {test.ok ? 'Connected' : test.error}
           </span>
         )}
       </div>
-      <p className="text-[12px] text-fg-subtle">
+      <p className="text-label text-on-surface-variant">
         Read-only: Wren copies new mail every minute and never deletes or changes anything on the
         server. The first check imports the 50 newest messages.
       </p>
@@ -340,12 +326,12 @@ function ImapSources() {
   const name = (id: string) => mailboxes.find((m) => m.id === id)?.address;
   return (
     <Card title="IMAP accounts">
-      <p className="text-[13px] text-fg-muted">
+      <p className="text-body-sm text-on-surface-variant">
         Pull mail from any IMAP server into a Wren mailbox. Docker only: Cloudflare Workers can't
         keep IMAP connections open.
       </p>
       {sources.length > 0 && (
-        <ul className="rounded-lg border border-line">
+        <ul className="rounded-lg border border-outline-variant">
           {sources.map((s) => (
             <ImapRow key={s.id} s={s} mailbox={name(s.mailboxId)} />
           ))}
@@ -365,8 +351,8 @@ function ImapSources() {
 export function InboundPanel() {
   return (
     <section className="max-w-2xl">
-      <h2 className="text-[16px] font-semibold">Inbound mail</h2>
-      <p className="mt-1 text-[13px] text-fg-muted">
+      <h2 className="text-headline-sm text-on-surface">Inbound mail</h2>
+      <p className="mt-2 max-w-[65ch] text-body-lg text-on-surface-variant">
         How mail reaches Wren. Mail is delivered to the mailbox whose address matches a recipient.
         On Cloudflare deployments, Email Routing can also deliver directly to the Worker.
       </p>

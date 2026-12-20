@@ -1,6 +1,6 @@
-import { Globe } from 'lucide-react';
 import { useState } from 'react';
 import { useDomainMutations, useDomains } from '../../lib/queries';
+import { Icon } from '../icons';
 import { buttonCls, Card, Empty, ErrorText, Field, inputCls, primaryCls, Section } from './kit';
 import { ProviderSelect } from './SharedMailboxesPanel';
 
@@ -54,12 +54,12 @@ export function DomainsPanel() {
             {data.map((d) => (
               <li
                 key={d.id}
-                className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3 last:border-b-0"
+                className="flex flex-wrap items-center gap-3 border-b border-outline-variant px-4 py-3 last:border-b-0"
               >
-                <Globe className="size-4 text-fg-muted" />
+                <Icon name="domain" size={22} className="text-on-surface-variant" />
                 <div className="min-w-0 flex-1 leading-tight">
-                  <div className="text-[14px]">{d.name}</div>
-                  <div className="text-[12px] text-fg-subtle">
+                  <div className="text-body">{d.name}</div>
+                  <div className="text-label text-on-surface-variant">
                     {d.mailboxCount} mailbox{d.mailboxCount === 1 ? '' : 'es'}
                   </div>
                 </div>

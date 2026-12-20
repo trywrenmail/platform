@@ -1,7 +1,29 @@
-import { type FormEvent, type ReactNode, useId, useState } from 'react';
+import { type FormEvent, type ReactNode, useState } from 'react';
 import { errorMessage } from '../lib/api';
 import { useAuthMutations } from '../lib/queries';
-import { Logo } from './ui';
+import { Lockup } from './brand';
+import { Icon } from './icons';
+import { inputCls, Field as KitField } from './settings/kit';
+
+/** The soft shapes from the Wren banner, as quiet background geometry. */
+function BannerShapes() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <span
+        className="absolute -top-40 -right-32 size-[30rem] rounded-full opacity-80"
+        style={{ background: 'var(--md-banner-pink)' }}
+      />
+      <span
+        className="absolute top-1/2 -right-20 size-56 rotate-[20deg] rounded-[38%] opacity-80"
+        style={{ background: 'var(--md-banner-butter)' }}
+      />
+      <span
+        className="absolute -bottom-56 left-[8%] size-[26rem] rounded-full opacity-70"
+        style={{ background: 'var(--md-banner-lavender)' }}
+      />
+    </div>
+  );
+}
 
 function Card({
   title,
@@ -13,40 +35,28 @@ function Card({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-full items-center justify-center px-4 py-12">
-      <div className="w-full max-w-[400px]">
-        <div className="mb-8 flex justify-center">
-          <Logo />
-        </div>
-        <div className="rounded-2xl border border-line bg-panel p-7">
-          <h1 className="text-[18px] font-semibold">{title}</h1>
-          <p className="mt-1 text-[13px] text-fg-muted">{subtitle}</p>
-          <div className="mt-6">{children}</div>
-        </div>
+    <div className="relative flex min-h-full items-center justify-center bg-app px-4 py-12">
+      <BannerShapes />
+      <div className="relative w-full max-w-[440px] rounded-[28px] bg-sheet px-6 py-8 shadow-e1 sm:px-10 sm:py-10">
+        <Lockup size={40} />
+        <h1 className="mt-8 text-headline-sm text-on-surface">{title}</h1>
+        <p className="mt-2 text-body-lg text-on-surface-variant">{subtitle}</p>
+        <div className="mt-8">{children}</div>
       </div>
     </div>
   );
 }
 
+/** Sign-in fields: the shared outlined field from settings, always required. */
 function Field({
   label,
   hint,
   ...input
 }: { label: string; hint?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
-  const id = useId();
   return (
-    <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-[13px] text-fg-muted">
-        {label}
-      </label>
-      <input
-        id={id}
-        required
-        className="h-10 w-full rounded-lg border border-line-strong bg-bg px-3 text-[14px] text-fg placeholder:text-fg-subtle focus:border-accent-line focus:outline-none"
-        {...input}
-      />
-      {hint && <p className="text-[12px] text-fg-subtle">{hint}</p>}
-    </div>
+    <KitField label={label} hint={hint}>
+      {(id) => <input id={id} required className={inputCls} {...input} />}
+    </KitField>
   );
 }
 
@@ -55,7 +65,7 @@ function Submit({ pending, children }: { pending: boolean; children: ReactNode }
     <button
       type="submit"
       disabled={pending}
-      className="h-10 w-full rounded-lg bg-accent text-[14px] font-semibold text-black transition-colors hover:bg-accent-strong disabled:opacity-50"
+      className="state-layer h-12 w-full rounded-full bg-primary text-title-sm font-medium text-on-primary transition-shadow hover:shadow-e1 disabled:bg-on-surface/12 disabled:text-on-surface/38"
     >
       {pending ? 'Please wait…' : children}
     </button>
@@ -67,8 +77,9 @@ function ErrorText({ error }: { error: unknown }) {
   return (
     <p
       role="alert"
-      className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-[13px] text-red-300"
+      className="flex items-start gap-2 rounded-xl bg-error-container px-4 py-3 text-body text-on-error-container"
     >
+      <Icon name="error" size={20} className="mt-px shrink-0" />
       {errorMessage(error)}
     </p>
   );
@@ -86,7 +97,7 @@ export function LoginScreen() {
 
   return (
     <Card title="Sign in" subtitle="Use your Wren account.">
-      <form onSubmit={submit} className="space-y-4">
+      <form onSubmit={submit} className="space-y-6">
         <Field
           label="Email"
           type="email"
@@ -124,7 +135,7 @@ export function SetupScreen() {
           e.preventDefault();
           setup.mutate(form);
         }}
-        className="space-y-4"
+        className="space-y-6"
       >
         <Field
           label="Setup token"

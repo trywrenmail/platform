@@ -47,14 +47,14 @@ function MemberRow({
     member.editable && (key !== 'manage' || (isAdmin && member.role === 'manager'));
 
   return (
-    <li className="flex flex-wrap items-center gap-4 border-b border-line px-4 py-3 last:border-b-0">
+    <li className="flex flex-wrap items-center gap-4 border-b border-outline-variant px-4 py-3 last:border-b-0">
       <Avatar name={member.name} size={32} />
       <div className="min-w-0 flex-1 leading-tight">
-        <div className="flex items-center gap-2 text-[14px]">
+        <div className="flex items-center gap-2 text-body">
           <span className="truncate">{member.name}</span>
           {member.role !== 'user' && <RoleBadge role={member.role} />}
         </div>
-        <div className="truncate text-[12px] text-fg-subtle">{member.email}</div>
+        <div className="truncate text-label text-on-surface-variant">{member.email}</div>
         <ErrorText error={m.set.error ?? m.remove.error} />
       </div>
       <div className="flex items-center gap-4">
@@ -66,7 +66,7 @@ function MemberRow({
                 ? 'Admins manage every shared mailbox'
                 : p.hint
             }
-            className={`flex items-center gap-1.5 text-[12px] ${canToggle(p.key) ? 'text-fg-muted' : 'text-fg-subtle opacity-60'}`}
+            className={`flex items-center gap-1.5 text-label ${canToggle(p.key) ? 'text-on-surface-variant' : 'text-on-surface-variant opacity-60'}`}
           >
             <Checkbox
               checked={member.permissions[p.key]}
@@ -105,7 +105,9 @@ function AddMember({ mailboxId, existing }: { mailboxId: string; existing: Set<s
   const [send, setSend] = useState(true);
   const chosen = userId || candidates[0]?.id || '';
   if (!candidates.length) {
-    return <p className="px-4 py-3 text-[12px] text-fg-subtle">Everyone is already a member.</p>;
+    return (
+      <p className="px-4 py-3 text-label text-on-surface-variant">Everyone is already a member.</p>
+    );
   }
   return (
     <form
@@ -134,7 +136,7 @@ function AddMember({ mailboxId, existing }: { mailboxId: string; existing: Set<s
           </select>
         )}
       </Field>
-      <div className="flex h-9 items-center gap-2 text-[12px] text-fg-muted">
+      <div className="flex h-9 items-center gap-2 text-label text-on-surface-variant">
         <Checkbox checked={send} onChange={setSend} label="Allow sending as this mailbox" />
         Can send as
       </div>
@@ -189,19 +191,19 @@ export function MembersPanel() {
           )}
           <Card>
             {!isPending && members?.length === 0 && (
-              <p className="px-4 py-5 text-[13px] text-fg-subtle">No members yet.</p>
+              <p className="px-4 py-5 text-body-sm text-on-surface-variant">No members yet.</p>
             )}
             <ul>
               {members?.map((mem) => (
                 <MemberRow key={mem.id} member={mem} mailboxId={mailboxId} isAdmin={isAdmin} />
               ))}
             </ul>
-            <div className="border-t border-line">
+            <div className="border-t border-outline-variant">
               <AddMember mailboxId={mailboxId} existing={new Set(members?.map((x) => x.id))} />
             </div>
           </Card>
           {!isAdmin && (
-            <p className="text-[12px] text-fg-subtle">
+            <p className="text-label text-on-surface-variant">
               Managers can add and change members but can't grant Manage or change other managers.
             </p>
           )}
