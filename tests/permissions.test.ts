@@ -158,15 +158,41 @@ describe('permission rules', () => {
   it('stops managers from escalating', () => {
     const mgr = { id: 'm', role: 'manager' as const };
     const access = { read: true, send: true, manage: true };
-    expect(canEditMembership(mgr, access, { targetUserId: 'u', grantsManage: false })).toBe(true);
-    expect(canEditMembership(mgr, access, { targetUserId: 'u', grantsManage: true })).toBe(false);
-    expect(canEditMembership(mgr, access, { targetUserId: 'm', grantsManage: false })).toBe(false);
+    expect(
+      canEditMembership(mgr, access, {
+        targetUserId: 'u',
+        grantsManage: false,
+        targetManages: false,
+      }),
+    ).toBe(true);
+    expect(
+      canEditMembership(mgr, access, {
+        targetUserId: 'u',
+        grantsManage: true,
+        targetManages: false,
+      }),
+    ).toBe(false);
+    expect(
+      canEditMembership(mgr, access, {
+        targetUserId: 'm',
+        grantsManage: false,
+        targetManages: false,
+      }),
+    ).toBe(false);
     expect(
       canEditMembership(
         mgr,
         { ...access, manage: false },
-        { targetUserId: 'u', grantsManage: false },
+        { targetUserId: 'u', grantsManage: false, targetManages: false },
       ),
+    ).toBe(false);
+    // can't demote or remove a fellow manager
+    expect(
+      canEditMembership(mgr, access, {
+        targetUserId: 'p',
+        grantsManage: false,
+        targetManages: true,
+      }),
     ).toBe(false);
   });
 });

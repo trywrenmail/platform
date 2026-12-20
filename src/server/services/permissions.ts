@@ -106,16 +106,19 @@ export async function listAccessibleMailboxes(db: Db, actor: Actor) {
 }
 
 /**
- * Who may change a membership. Admins: anything. Managers: members of mailboxes they
- * manage, but never the `manage` flag and never their own membership (no self-escalation).
+ * Who may change a membership. Admins: anything. Managers, only on mailboxes they manage:
+ * - never their own membership (no self-escalation or accidental lock-out)
+ * - never grant `manage` (only admins create managers)
+ * - never touch a member who currently manages the mailbox (no removing or demoting peers)
  */
 export function canEditMembership(
   actor: Actor,
   actorAccess: Access,
-  change: { targetUserId: string; grantsManage: boolean },
+  change: { targetUserId: string; grantsManage: boolean; targetManages: boolean },
 ): boolean {
   if (actor.role === 'admin') return true;
   if (!actorAccess.manage) return false;
   if (change.targetUserId === actor.id) return false;
+  if (change.targetManages) return false;
   return !change.grantsManage;
 }
