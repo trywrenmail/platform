@@ -1,10 +1,22 @@
 import type { MessageDetail } from '@shared/types';
-import { ArrowLeft, Forward, MailOpen, Reply, Star, Trash2 } from 'lucide-react';
-import { useEffect } from 'react';
+import {
+  ArrowLeft,
+  Download,
+  Forward,
+  ImageOff,
+  MailOpen,
+  Paperclip,
+  Reply,
+  Star,
+  Trash2,
+} from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { cn, formatAddress, fullDate } from '../lib/format';
 import { useSignedIn, useUpdateMessages } from '../lib/queries';
+import { buildEmailDocument, sanitizeEmailHtml } from '../lib/sanitize';
 import { useCompose } from '../lib/store';
+import { HtmlFrame } from './HtmlFrame';
 import { Avatar, IconButton } from './ui';
 
 const quote = (m: MessageDetail) =>
@@ -114,11 +126,9 @@ export function MessageView({ message, backHref }: { message: MessageDetail; bac
           </time>
         </div>
 
-        {/* Plain text only for now. HTML bodies will render sanitized in a sandboxed iframe
-            with remote images blocked by default. */}
-        <div className="mt-8 max-w-3xl whitespace-pre-wrap text-[14px] leading-relaxed text-fg/90">
-          {message.textBody || <span className="text-fg-subtle">(empty message)</span>}
-        </div>
+        <Body message={message} />
+
+        <Attachments message={message} />
 
         {canSend && (
           <div className="mt-10 flex gap-2">
@@ -139,6 +149,93 @@ export function MessageView({ message, backHref }: { message: MessageDetail; bac
           </div>
         )}
       </article>
+    </div>
+  );
+}
+
+const fileUrl = (m: MessageDetail, attachmentId: string, inline = false) =>
+  `/api/mailboxes/${m.mailboxId}/messages/${m.id}/attachments/${attachmentId}${inline ? '?inline=1' : ''}`;
+
+function Body({ message }: { message: MessageDetail }) {
+  const [allowRemote, setAllowRemote] = useState(false);
+  const html = message.html;
+
+  const prepared = useMemo(() => {
+    if (!html) return null;
+    const cidUrls: Record<string, string> = {};
+    for (const a of message.attachments) {
+      if (a.contentId) cidUrls[a.contentId] = fileUrl(message, a.id, true);
+    }
+    const { html: clean, remoteImages } = sanitizeEmailHtml(html, {
+      allowRemoteImages: allowRemote,
+      cidUrls,
+    });
+    return {
+      doc: buildEmailDocument(clean, { allowRemoteImages: allowRemote }),
+      remoteImages,
+    };
+  }, [html, allowRemote, message]);
+
+  if (!prepared) {
+    return (
+      <div className="mt-8 max-w-3xl whitespace-pre-wrap text-[14px] leading-relaxed text-fg/90">
+        {message.textBody || <span className="text-fg-subtle">(empty message)</span>}
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-6 max-w-4xl space-y-3">
+      {prepared.remoteImages > 0 && !allowRemote && (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-raised px-3 py-2 text-[12px] text-fg-muted">
+          <ImageOff className="size-4 shrink-0" />
+          <span className="flex-1">
+            Remote images are hidden. Loading them can tell the sender you opened this message.
+          </span>
+          <button
+            type="button"
+            onClick={() => setAllowRemote(true)}
+            className="rounded-md border border-line-strong px-2.5 py-1 text-fg hover:bg-hover"
+          >
+            Load images
+          </button>
+        </div>
+      )}
+      <HtmlFrame doc={prepared.doc} title={`Message: ${message.subject}`} />
+    </div>
+  );
+}
+
+const formatSize = (n: number) =>
+  n < 1024
+    ? `${n} B`
+    : n < 1024 ** 2
+      ? `${(n / 1024).toFixed(0)} KB`
+      : `${(n / 1024 ** 2).toFixed(1)} MB`;
+
+function Attachments({ message }: { message: MessageDetail }) {
+  const files = message.attachments.filter((a) => !a.inline);
+  if (!files.length) return null;
+  return (
+    <div className="mt-6 max-w-4xl">
+      <div className="mb-2 flex items-center gap-1.5 text-[12px] text-fg-subtle">
+        <Paperclip className="size-3.5" /> {files.length} attachment{files.length === 1 ? '' : 's'}
+      </div>
+      <ul className="flex flex-wrap gap-2">
+        {files.map((a) => (
+          <li key={a.id}>
+            <a
+              href={fileUrl(message, a.id)}
+              download={a.filename}
+              className="flex max-w-72 items-center gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-[13px] hover:bg-raised"
+            >
+              <Download className="size-4 shrink-0 text-fg-muted" />
+              <span className="truncate">{a.filename}</span>
+              <span className="shrink-0 text-[11px] text-fg-subtle">{formatSize(a.size)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
