@@ -16,3 +16,6 @@ coverage/
 ._*
 # local design reference (contains personal info)
 docs/ref-ui.png
+
+# Cloudflare dry-run output
+dist/worker/

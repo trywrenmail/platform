@@ -21,5 +21,6 @@
       "@web/*": ["./src/web/*"]
     }
   },
-  "include": ["src", "tests", "*.config.ts"]
+  "include": ["src", "tests", "*.config.ts"],
+  "exclude": ["src/runtimes/cloudflare"]
 }

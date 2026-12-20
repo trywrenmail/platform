@@ -1,0 +1,6 @@
+# Secrets for Cloudflare deployments. The Deploy to Cloudflare button asks for these.
+# Locally, copy to .dev.vars for `wrangler dev`.
+
+# Root key that encrypts mail provider credentials at rest. 32+ random characters.
+# Generate with: openssl rand -base64 32   (keep a copy: losing it loses saved credentials)
+WREN_SECRET_KEY=replace-with-32-plus-random-characters

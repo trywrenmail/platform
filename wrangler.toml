@@ -1,0 +1,36 @@
+# Cloudflare Workers deployment for Wren.
+# One-click: the "Deploy to Cloudflare" button in the README provisions D1 and R2 for you.
+# Manual:    see "Deploy to Cloudflare" in the README.
+name = "wren-mail"
+main = "src/runtimes/cloudflare/worker.ts"
+compatibility_date = "2026-12-01"
+# worker-mailer (SMTP over TCP sockets) needs Node.js compatibility APIs
+compatibility_flags = ["nodejs_compat"]
+upload_source_maps = true
+
+[assets]
+directory = "./dist/web"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+# the API always reaches the Worker; everything else is the static web app
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wren"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "wren-mail"
+
+# IMAP polling is not available on Workers; cron runs session cleanup and future jobs.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[observability]
+enabled = true
+
+[vars]
+# Public URL, e.g. https://mail.example.com (optional; inferred from requests when empty)
+APP_URL = ""
