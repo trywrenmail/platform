@@ -18,11 +18,14 @@ export function HtmlFrame({ doc, title }: { doc: string; title: string }) {
     let observer: ResizeObserver | undefined;
     const measure = () => {
       const d = frame.contentDocument;
-      if (!d?.documentElement) return;
-      setHeight(Math.max(120, d.documentElement.scrollHeight));
+      if (!d?.body) return;
+      const resize = () =>
+        setHeight(Math.max(120, Math.ceil(d.body.getBoundingClientRect().height)));
+      resize();
+      // <html> is as tall as the frame; <body> grows with content (e.g. images loading late)
       observer?.disconnect();
-      observer = new ResizeObserver(() => setHeight(Math.max(120, d.documentElement.scrollHeight)));
-      observer.observe(d.documentElement);
+      observer = new ResizeObserver(resize);
+      observer.observe(d.body);
     };
     frame.addEventListener('load', measure);
     return () => {

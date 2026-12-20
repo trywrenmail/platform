@@ -152,7 +152,7 @@ export function buildEmailDocument(body: string, opts: { allowRemoteImages: bool
 <meta name="referrer" content="no-referrer">
 <base target="_blank">
 <style>
-  html { color-scheme: light; }
+  html { color-scheme: light; overflow-y: hidden; }
   body { margin: 0; padding: 24px; background: #fff; color: #1a1a1a;
          font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
          overflow-wrap: anywhere; }
