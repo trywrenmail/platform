@@ -3,6 +3,7 @@ import { ChevronDown, LogOut, Plus, Settings, Users } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { NavLink } from 'react-router';
 import { errorMessage } from '../lib/api';
+import { defaultFromMailbox } from '../lib/compose';
 import { SYSTEM_FOLDERS } from '../lib/folders';
 import { cn } from '../lib/format';
 import { useAuthMutations, useCreateFolder, useFolders, useSignedIn } from '../lib/queries';
@@ -56,7 +57,6 @@ export function Sidebar({
   const activeId = active?.id ?? '';
   const { data: mailboxFolders = [] } = useFolders(activeId);
   const createFolder = useCreateFolder(activeId);
-  const sendable = all.filter((m) => m.permissions.send);
 
   const addFolder = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -91,9 +91,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={() => {
-            openCompose({
-              fromMailboxId: active?.permissions.send ? active.id : (sendable[0]?.id ?? ''),
-            });
+            openCompose({ fromMailboxId: defaultFromMailbox(all, active?.id)?.id ?? '' });
             onNavigate?.();
           }}
           className="h-12 w-full rounded-xl border border-accent-line bg-accent-soft text-[15px] font-medium text-accent transition-colors hover:bg-accent/15"

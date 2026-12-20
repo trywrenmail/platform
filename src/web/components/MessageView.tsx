@@ -7,23 +7,19 @@ import {
   MailOpen,
   Paperclip,
   Reply,
+  ReplyAll,
   Star,
   Trash2,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { cn, formatAddress, fullDate } from '../lib/format';
+import { buildReply } from '../lib/compose';
+import { cn, fullDate } from '../lib/format';
 import { useSignedIn, useUpdateMessages } from '../lib/queries';
 import { buildEmailDocument, sanitizeEmailHtml } from '../lib/sanitize';
 import { useCompose } from '../lib/store';
 import { HtmlFrame } from './HtmlFrame';
 import { Avatar, IconButton } from './ui';
-
-const quote = (m: MessageDetail) =>
-  `\n\nOn ${fullDate(m.date)}, ${formatAddress(m.from)} wrote:\n${(m.textBody ?? '')
-    .split('\n')
-    .map((l) => `> ${l}`)
-    .join('\n')}`;
 
 export function MessageView({ message, backHref }: { message: MessageDetail; backHref: string }) {
   const { mailboxes } = useSignedIn();
@@ -31,8 +27,10 @@ export function MessageView({ message, backHref }: { message: MessageDetail; bac
   const update = useUpdateMessages(message.mailboxId);
   const navigate = useNavigate();
   const mailbox = mailboxes.find((mb) => mb.id === message.mailboxId);
-  const canSend = mailbox?.permissions.send ?? false;
-  const canMove = canSend || (mailbox?.permissions.manage ?? false);
+  const canMove = (mailbox?.permissions.send || mailbox?.permissions.manage) ?? false;
+  // Reply is offered if the user can send from any mailbox, not just this one: a read-only
+  // member of Support can still answer from their personal mailbox.
+  const canReply = mailboxes.some((mb) => mb.permissions.send);
   const setRead = (ids: string[], isRead: boolean) => update.mutate({ ids, isRead });
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: mark read once per opened message
@@ -40,24 +38,11 @@ export function MessageView({ message, backHref }: { message: MessageDetail; bac
     if (!message.isRead) setRead([message.id], true);
   }, [message.id]);
 
-  const reply = () =>
-    openCompose({
-      fromMailboxId: message.mailboxId,
-      to:
-        message.status === 'received'
-          ? message.from.address
-          : message.to.map((a) => a.address).join(', '),
-      subject: message.subject.startsWith('Re:') ? message.subject : `Re: ${message.subject}`,
-      body: quote(message),
-      inReplyTo: message.id,
-    });
-
-  const forward = () =>
-    openCompose({
-      fromMailboxId: message.mailboxId,
-      subject: `Fwd: ${message.subject}`,
-      body: quote(message),
-    });
+  const respond = (mode: 'reply' | 'all' | 'forward') => {
+    const draft = buildReply(message, mode, mailboxes);
+    if (draft) openCompose(draft);
+  };
+  const hasOthers = message.to.length + message.cc.length > 1;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -120,6 +105,9 @@ export function MessageView({ message, backHref }: { message: MessageDetail; bac
               to {message.to.map((a) => a.name || a.address).join(', ') || '—'}
               {message.cc.length > 0 && <>, cc {message.cc.map((a) => a.address).join(', ')}</>}
             </div>
+            {message.sentBy && mailbox?.kind === 'shared' && (
+              <div className="text-fg-subtle">Sent by {message.sentBy.name}</div>
+            )}
           </div>
           <time className="shrink-0 text-[12px] text-fg-subtle" dateTime={message.date}>
             {fullDate(message.date)}
@@ -130,18 +118,27 @@ export function MessageView({ message, backHref }: { message: MessageDetail; bac
 
         <Attachments message={message} />
 
-        {canSend && (
+        {canReply && (
           <div className="mt-10 flex gap-2">
             <button
               type="button"
-              onClick={reply}
+              onClick={() => respond('reply')}
               className="inline-flex h-9 items-center gap-2 rounded-lg border border-line px-3.5 text-[13px] hover:bg-raised"
             >
               <Reply className="size-4" /> Reply
             </button>
+            {hasOthers && (
+              <button
+                type="button"
+                onClick={() => respond('all')}
+                className="inline-flex h-9 items-center gap-2 rounded-lg border border-line px-3.5 text-[13px] hover:bg-raised"
+              >
+                <ReplyAll className="size-4" /> Reply all
+              </button>
+            )}
             <button
               type="button"
-              onClick={forward}
+              onClick={() => respond('forward')}
               className="inline-flex h-9 items-center gap-2 rounded-lg border border-line px-3.5 text-[13px] hover:bg-raised"
             >
               <Forward className="size-4" /> Forward

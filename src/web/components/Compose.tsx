@@ -1,6 +1,7 @@
 import { ChevronDown, Minus, X } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 import { errorMessage } from '../lib/api';
+import { applySignature } from '../lib/compose';
 import { cn } from '../lib/format';
 import { useSend, useSignedIn } from '../lib/queries';
 import { type ComposeDraft, useCompose } from '../lib/store';
@@ -27,7 +28,14 @@ export function Compose() {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: reset only when a new draft opens
   useEffect(() => {
-    setDraft(compose);
+    // New draft: add the From mailbox's signature (above any quoted text).
+    const sig = (id?: string) => mailboxes.find((m) => m.id === id)?.signature;
+    setDraft(
+      compose && {
+        ...compose,
+        body: applySignature(compose.body, null, sig(compose.fromMailboxId)),
+      },
+    );
     setMinimized(false);
     send.reset();
   }, [compose]);
@@ -101,7 +109,14 @@ export function Compose() {
               <select
                 id={ids.from}
                 value={draft.fromMailboxId}
-                onChange={(e) => set({ fromMailboxId: e.target.value })}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  const sig = (id: string) => mailboxes.find((m) => m.id === id)?.signature;
+                  set({
+                    fromMailboxId: next,
+                    body: applySignature(draft.body, sig(draft.fromMailboxId), sig(next)),
+                  });
+                }}
                 className={cn(field, 'cursor-pointer appearance-none pr-6')}
               >
                 {sendable.map((mb) => (
