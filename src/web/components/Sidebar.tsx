@@ -1,36 +1,57 @@
 import type { MailboxSummary } from '@shared/types';
-import { ChevronDown, LogOut, Plus, Settings, Users } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, type ReactNode, useState } from 'react';
 import { NavLink } from 'react-router';
 import { errorMessage } from '../lib/api';
 import { defaultFromMailbox } from '../lib/compose';
+import { folderTint } from '../lib/folderColor';
 import { SYSTEM_FOLDERS } from '../lib/folders';
 import { cn } from '../lib/format';
 import { useAuthMutations, useCreateFolder, useFolders, useSignedIn } from '../lib/queries';
 import { useCompose } from '../lib/store';
-import { Avatar, CountBadge, IconButton, Logo } from './ui';
+import { Lockup } from './brand';
+import { SCALLOP_PATH } from './brand-geometry';
+import { Icon } from './icons';
+import { Avatar, CountBadge, IconButton } from './ui';
 
-const navItem =
-  'flex h-10 items-center gap-3 rounded-lg px-2.5 text-[14px] text-fg/90 transition-colors hover:bg-hover';
-const navActive = 'bg-raised text-fg font-medium';
+// Material 3 navigation drawer item: a full pill, secondary-container when active.
+const item =
+  'state-layer flex h-10 items-center gap-3 rounded-full pr-4 pl-4 text-title-sm text-on-surface-variant';
+const itemActive = 'bg-secondary-container font-semibold text-on-secondary-container';
+// The current mailbox is a different choice from the current folder, so it gets an outline
+// rather than a second filled pill.
+const mailboxActive = 'font-semibold text-on-surface ring-1 ring-inset ring-outline';
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <div className="px-3 pt-4 pb-1.5 text-[12px] text-fg-subtle">{children}</div>;
-}
-
-function IconChip({ children }: { children: React.ReactNode }) {
+function SectionHeader({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
-    <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-raised">
+    <div className="flex h-10 items-center justify-between pr-1 pl-4 text-title-sm font-medium text-on-surface-variant">
       {children}
-    </span>
+      {action}
+    </div>
   );
 }
 
-function SharedMailboxIcon() {
+const Divider = () => <hr className="mx-4 my-2 border-outline-variant" />;
+
+/** Compose: an extended FAB whose icon sits on the Wren scallop. */
+export function ComposeButton({ onClick }: { onClick: () => void }) {
   return (
-    <IconChip>
-      <Users className="size-3.5 text-fg-muted" />
-    </IconChip>
+    <button
+      type="button"
+      onClick={onClick}
+      className="state-layer group inline-flex h-14 items-center gap-3 rounded-2xl bg-primary-container pr-5 pl-3 text-title-sm font-medium text-on-primary-container shadow-e1 transition-shadow hover:shadow-e2"
+    >
+      <span className="relative inline-flex size-8 items-center justify-center">
+        <svg
+          viewBox="0 0 100 100"
+          className="absolute inset-0 size-full transition-transform duration-500 ease-[var(--ease-emphasized)] group-hover:rotate-[40deg]"
+          aria-hidden="true"
+        >
+          <path d={SCALLOP_PATH} fill="var(--md-on-primary-container)" />
+        </svg>
+        <Icon name="edit" filled size={18} className="relative text-primary-container" />
+      </span>
+      Compose
+    </button>
   );
 }
 
@@ -65,105 +86,117 @@ export function Sidebar({
     createFolder.mutate({ name }, { onSuccess: () => setAdding(false) });
   };
 
-  const mailboxLink = (mb: MailboxSummary) => (
-    <NavLink
-      key={mb.id}
-      to={`/${mb.id}/inbox`}
-      onClick={onNavigate}
-      className={cn(navItem, mb.id === activeId && navActive)}
-    >
-      {mb.kind === 'personal' ? (
-        <Avatar name={mb.displayName} src={mb.avatarUrl} size={28} />
-      ) : (
-        <SharedMailboxIcon />
-      )}
-      <span className="truncate">{mb.kind === 'personal' ? 'My mailbox' : mb.displayName}</span>
-    </NavLink>
-  );
+  const mailboxLink = (mb: MailboxSummary) => {
+    const isActive = Boolean(mailboxId) && mb.id === activeId;
+    return (
+      <NavLink
+        key={mb.id}
+        to={`/${mb.id}/inbox`}
+        onClick={onNavigate}
+        className={cn(item, 'pl-2', isActive && mailboxActive)}
+        aria-current={isActive ? 'true' : undefined}
+      >
+        <Avatar
+          name={mb.kind === 'personal' ? mb.displayName : mb.address}
+          src={mb.avatarUrl}
+          icon={mb.kind === 'shared' ? 'group' : undefined}
+          size={28}
+        />
+        <span className="truncate text-on-surface">
+          {mb.kind === 'personal' ? 'My mailbox' : mb.displayName}
+        </span>
+        <CountBadge count={mb.counts.inbox ?? 0} />
+      </NavLink>
+    );
+  };
 
   return (
-    <aside className="flex h-full w-[270px] shrink-0 flex-col border-r border-line bg-panel">
-      <div className="px-6 pt-7 pb-5">
-        <Logo />
+    <aside className="flex h-full w-[280px] shrink-0 flex-col">
+      <div className="flex h-16 items-center px-5">
+        <Lockup size={32} />
       </div>
 
-      <div className="px-5 pb-3">
-        <button
-          type="button"
+      <div className="px-3 pt-1 pb-4">
+        <ComposeButton
           onClick={() => {
             openCompose({ fromMailboxId: defaultFromMailbox(all, active?.id)?.id ?? '' });
             onNavigate?.();
           }}
-          className="h-12 w-full rounded-xl border border-accent-line bg-accent-soft text-[15px] font-medium text-accent transition-colors hover:bg-accent/15"
-        >
-          New message
-        </button>
+        />
       </div>
 
       <nav aria-label="Mailboxes and folders" className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
-        {personal && mailboxLink(personal)}
+        <div className="space-y-0.5">{personal && mailboxLink(personal)}</div>
 
         {shared.length > 0 && (
           <>
-            <SectionLabel>Team mailboxes</SectionLabel>
+            <SectionHeader>Team mailboxes</SectionHeader>
             <div className="space-y-0.5">{shared.map(mailboxLink)}</div>
           </>
         )}
 
-        <div className="my-3 border-t border-line" />
+        <Divider />
 
         <div className="space-y-0.5">
           {SYSTEM_FOLDERS.map((f) => {
-            const Icon = f.icon;
+            const isActive = folderKey === f.key;
+            const count =
+              f.key === 'inbox'
+                ? (active?.counts.inbox ?? 0)
+                : f.key === 'drafts'
+                  ? (active?.counts.drafts ?? 0)
+                  : 0;
             return (
               <NavLink
                 key={f.key}
                 to={`/${activeId}/${f.key}`}
                 onClick={onNavigate}
-                className={cn(navItem, folderKey === f.key && navActive)}
+                className={cn(item, isActive && itemActive)}
+                aria-current={isActive ? 'page' : undefined}
               >
-                <IconChip>
-                  <Icon className={cn('size-4', f.tint)} />
-                </IconChip>
-                <span>{f.label}</span>
-                {f.key === 'inbox' && <CountBadge count={active?.counts.inbox ?? 0} />}
-                {f.badge && <CountBadge count={active?.counts.drafts ?? 0} />}
+                <Icon name={f.icon} filled={isActive} size={22} />
+                <span className="text-on-surface">{f.label}</span>
+                <CountBadge count={count} />
               </NavLink>
             );
           })}
         </div>
 
-        <div className="mx-2 my-3 border-t border-line" />
+        <Divider />
 
-        <div className="flex items-center justify-between pr-1 pl-3">
+        <SectionHeader
+          action={
+            active?.permissions.manage && (
+              <IconButton
+                label="New folder"
+                onClick={() => {
+                  setFoldersOpen(true);
+                  setAdding(true);
+                }}
+              >
+                <Icon name="add" size={22} />
+              </IconButton>
+            )
+          }
+        >
           <button
             type="button"
             onClick={() => setFoldersOpen((o) => !o)}
             aria-expanded={foldersOpen}
-            className="flex items-center gap-1 py-1.5 text-[12px] text-fg-subtle hover:text-fg-muted"
+            className="-ml-2 inline-flex h-8 items-center gap-1 rounded-full px-2 hover:text-on-surface"
           >
             Folders
-            <ChevronDown
-              className={cn('size-3.5 transition-transform', !foldersOpen && '-rotate-90')}
+            <Icon
+              name="expand"
+              size={20}
+              className={cn('transition-transform duration-200', !foldersOpen && '-rotate-90')}
             />
           </button>
-          {active?.permissions.manage && (
-            <IconButton
-              label="New folder"
-              className="size-7"
-              onClick={() => {
-                setFoldersOpen(true);
-                setAdding(true);
-              }}
-            >
-              <Plus className="size-4" />
-            </IconButton>
-          )}
-        </div>
+        </SectionHeader>
         {foldersOpen && (
-          <div className="mt-1 space-y-0.5">
+          <div className="space-y-0.5">
             {adding && (
-              <form onSubmit={addFolder} className="px-1">
+              <form onSubmit={addFolder} className="px-1 pb-1">
                 <input
                   name="name"
                   aria-label="Folder name"
@@ -173,58 +206,67 @@ export function Sidebar({
                   autoFocus
                   onBlur={(e) => !e.currentTarget.value && setAdding(false)}
                   onKeyDown={(e) => e.key === 'Escape' && setAdding(false)}
-                  className="h-9 w-full rounded-lg border border-line-strong bg-bg px-3 text-[13px] focus:border-accent-line focus:outline-none"
+                  className="h-10 w-full rounded-full border border-outline bg-transparent px-4 text-body text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
                 />
                 {createFolder.error && (
-                  <p className="px-1 pt-1 text-[12px] text-red-400">
+                  <p className="px-4 pt-1 text-label text-error">
                     {errorMessage(createFolder.error)}
                   </p>
                 )}
               </form>
             )}
             {mailboxFolders.length === 0 && !adding && (
-              <p className="px-3 py-1 text-[12px] text-fg-subtle">No folders yet</p>
+              <p className="px-4 py-2 text-body-sm text-on-surface-variant">No folders yet</p>
             )}
-            {mailboxFolders.map((f) => (
-              <NavLink
-                key={f.id}
-                to={`/${activeId}/${f.id}`}
-                onClick={onNavigate}
-                className={cn(
-                  'flex h-10 items-center gap-3 rounded-lg px-3 text-[14px] text-fg/90 hover:bg-hover',
-                  folderKey === f.id && navActive,
-                )}
-              >
-                <span className="size-2 rounded-full" style={{ backgroundColor: f.color }} />
-                <span className="truncate">{f.name}</span>
-                <CountBadge count={f.count} />
-              </NavLink>
-            ))}
+            {mailboxFolders.map((f) => {
+              const isActive = folderKey === f.id;
+              return (
+                <NavLink
+                  key={f.id}
+                  to={`/${activeId}/${f.id}`}
+                  onClick={onNavigate}
+                  className={cn(item, isActive && itemActive)}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  <Icon
+                    name="label"
+                    filled
+                    size={22}
+                    className={f.color ? 'folder-tint' : 'text-on-surface-variant'}
+                    style={folderTint(f.color)}
+                  />
+                  <span className="truncate text-on-surface">{f.name}</span>
+                  <CountBadge count={f.count} />
+                </NavLink>
+              );
+            })}
           </div>
         )}
 
-        <div className="mx-2 my-3 border-t border-line" />
+        <Divider />
 
         <NavLink
           to="/settings"
           onClick={onNavigate}
-          className={({ isActive }) => cn(navItem, isActive && navActive)}
+          className={({ isActive }) => cn(item, isActive && itemActive)}
         >
-          <IconChip>
-            <Settings className="size-4 text-fg-muted" />
-          </IconChip>
-          Settings
+          {({ isActive }) => (
+            <>
+              <Icon name="settings" filled={isActive} size={22} />
+              <span className="text-on-surface">Settings</span>
+            </>
+          )}
         </NavLink>
       </nav>
 
-      <div className="flex items-center gap-3 border-t border-line px-4 py-3">
-        <Avatar name={user.name} src={user.avatarUrl} size={32} />
+      <div className="flex items-center gap-3 px-4 py-3">
+        <Avatar name={user.name} src={user.avatarUrl} size={36} />
         <div className="min-w-0 flex-1 leading-tight">
-          <div className="truncate text-[13px]">{user.name}</div>
-          <div className="truncate text-[12px] text-fg-subtle">@{user.handle}</div>
+          <div className="truncate text-title-sm font-medium">{user.name}</div>
+          <div className="truncate text-body-sm text-on-surface-variant">@{user.handle}</div>
         </div>
         <IconButton label="Sign out" onClick={() => logout.mutate()} disabled={logout.isPending}>
-          <LogOut className="size-4" />
+          <Icon name="logout" size={22} />
         </IconButton>
       </div>
     </aside>

@@ -1,4 +1,3 @@
-import { ChevronDown, Minus, X } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 import { errorMessage } from '../lib/api';
 import { applySignature } from '../lib/compose';
@@ -6,10 +5,14 @@ import { cn } from '../lib/format';
 import { useSend, useSignedIn } from '../lib/queries';
 import { type ComposeDraft, useCompose } from '../lib/store';
 import { useToast } from '../lib/toast';
+import { Icon } from './icons';
 import { IconButton } from './ui';
 
 const field =
-  'h-10 w-full bg-transparent text-[14px] text-fg placeholder:text-fg-subtle focus:outline-none';
+  'h-11 w-full bg-transparent text-body-lg text-on-surface placeholder:text-on-surface-variant focus:outline-none';
+const row =
+  'flex items-center gap-3 border-b border-outline-variant px-4 focus-within:border-primary';
+const rowLabel = 'w-16 shrink-0 text-body text-on-surface-variant';
 
 const splitAddresses = (s: string) =>
   s
@@ -58,28 +61,34 @@ export function Compose() {
     <section
       aria-label="New message"
       className={cn(
-        'fixed right-0 bottom-0 z-40 flex w-full flex-col border border-line-strong bg-panel shadow-2xl shadow-black/60 sm:right-6 sm:w-[560px] sm:rounded-t-xl',
-        minimized ? 'h-12' : 'h-[min(620px,100dvh)]',
+        'fixed right-0 bottom-0 z-40 flex w-full flex-col overflow-hidden bg-surface-container-high shadow-e3 sm:right-6 sm:bottom-4 sm:w-[560px] sm:rounded-2xl',
+        minimized ? 'h-14 sm:w-80' : 'h-[100dvh] sm:h-[min(640px,calc(100dvh-2rem))]',
       )}
     >
-      <div className="flex h-12 shrink-0 items-center border-b border-line pr-2 pl-4">
-        <h2 className="text-[13px] font-medium">{draft.subject || 'New message'}</h2>
+      <div className="flex h-14 shrink-0 items-center pr-2 pl-5">
+        <h2 className="min-w-0 truncate text-title font-medium text-on-surface">
+          {draft.subject || 'New message'}
+        </h2>
         <div className="ml-auto flex">
           <IconButton
             label={minimized ? 'Expand' : 'Minimize'}
             onClick={() => setMinimized((m) => !m)}
           >
-            <Minus className="size-4" />
+            <Icon
+              name={minimized ? 'expand' : 'remove'}
+              size={22}
+              className={minimized ? 'rotate-180' : ''}
+            />
           </IconButton>
-          <IconButton label="Discard" onClick={closeCompose}>
-            <X className="size-4" />
+          <IconButton label="Discard draft" onClick={closeCompose}>
+            <Icon name="close" size={22} />
           </IconButton>
         </div>
       </div>
 
       {!minimized && (
         <form
-          className="flex min-h-0 flex-1 flex-col"
+          className="mx-2 mb-2 flex min-h-0 flex-1 flex-col rounded-xl bg-sheet"
           onSubmit={(e) => {
             e.preventDefault();
             if (!canSend) return;
@@ -101,8 +110,8 @@ export function Compose() {
             );
           }}
         >
-          <div className="flex items-center gap-3 border-b border-line px-4">
-            <label htmlFor={ids.from} className="w-14 shrink-0 text-[13px] text-fg-subtle">
+          <div className={row}>
+            <label htmlFor={ids.from} className={rowLabel}>
               From
             </label>
             <div className="relative flex-1">
@@ -120,16 +129,20 @@ export function Compose() {
                 className={cn(field, 'cursor-pointer appearance-none pr-6')}
               >
                 {sendable.map((mb) => (
-                  <option key={mb.id} value={mb.id} className="bg-panel">
+                  <option key={mb.id} value={mb.id}>
                     {mb.displayName} &lt;{mb.address}&gt;
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute top-3 right-0 size-4 text-fg-subtle" />
+              <Icon
+                name="expand"
+                size={22}
+                className="pointer-events-none absolute top-2.5 right-0 text-on-surface-variant"
+              />
             </div>
           </div>
-          <div className="flex items-center gap-3 border-b border-line px-4">
-            <label htmlFor={ids.to} className="w-14 shrink-0 text-[13px] text-fg-subtle">
+          <div className={row}>
+            <label htmlFor={ids.to} className={rowLabel}>
               To
             </label>
             <input
@@ -142,8 +155,8 @@ export function Compose() {
               autoFocus={!draft.to}
             />
           </div>
-          <div className="flex items-center gap-3 border-b border-line px-4">
-            <label htmlFor={ids.cc} className="w-14 shrink-0 text-[13px] text-fg-subtle">
+          <div className={row}>
+            <label htmlFor={ids.cc} className={rowLabel}>
               Cc
             </label>
             <input
@@ -154,8 +167,8 @@ export function Compose() {
               autoComplete="off"
             />
           </div>
-          <div className="flex items-center gap-3 border-b border-line px-4">
-            <label htmlFor={ids.subject} className="w-14 shrink-0 text-[13px] text-fg-subtle">
+          <div className={row}>
+            <label htmlFor={ids.subject} className={rowLabel}>
               Subject
             </label>
             <input
@@ -172,23 +185,26 @@ export function Compose() {
             id={ids.body}
             value={draft.body}
             onChange={(e) => set({ body: e.target.value })}
-            className="min-h-0 flex-1 resize-none bg-transparent px-4 py-3 text-[14px] leading-relaxed text-fg focus:outline-none"
+            className="min-h-0 flex-1 resize-none bg-transparent px-4 py-3 text-body-lg text-on-surface focus:outline-none"
           />
-          <div className="flex items-center gap-3 border-t border-line px-4 py-3">
+          <div className="flex items-center gap-3 px-3 py-3">
             <button
               type="submit"
               disabled={!canSend || send.isPending}
-              className="h-9 rounded-lg bg-accent px-5 text-[13px] font-semibold text-black transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40"
+              className="state-layer inline-flex h-10 items-center gap-2 rounded-full bg-primary pr-6 pl-4 text-title-sm font-medium text-on-primary transition-shadow hover:shadow-e1 disabled:cursor-not-allowed disabled:bg-on-surface/12 disabled:text-on-surface/38 disabled:shadow-none"
             >
-              Send
+              <Icon name="send" filled size={18} />
+              {send.isPending ? 'Sending…' : 'Send'}
             </button>
             {send.error && (
-              <span role="alert" className="text-[12px] text-red-400">
+              <span role="alert" className="min-w-0 text-body-sm text-error">
                 {errorMessage(send.error)}
               </span>
             )}
             {sendable.length === 0 && (
-              <span className="text-[12px] text-fg-subtle">You can’t send from any mailbox.</span>
+              <span className="text-body-sm text-on-surface-variant">
+                You can’t send from any mailbox.
+              </span>
             )}
           </div>
         </form>

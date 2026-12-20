@@ -1,6 +1,6 @@
 import type { MailboxSummary } from '@shared/types';
-import { Check, Copy, Menu as MenuIcon, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Icon } from './icons';
 import { Avatar, IconButton } from './ui';
 
 export function MailboxHeader({
@@ -19,20 +19,19 @@ export function MailboxHeader({
   }, [copied]);
 
   return (
-    <header className="flex h-[66px] shrink-0 items-center gap-3 border-b border-line px-4 md:px-6">
+    <header className="flex h-16 shrink-0 items-center gap-3 px-3 md:px-5">
       <IconButton label="Open menu" onClick={onOpenSidebar} className="md:hidden">
-        <MenuIcon className="size-5" />
+        <Icon name="menu" size={24} />
       </IconButton>
-      {mailbox.kind === 'personal' ? (
-        <Avatar name={mailbox.displayName} src={mailbox.avatarUrl} size={32} />
-      ) : (
-        <span className="inline-flex size-8 items-center justify-center rounded-full bg-raised">
-          <Users className="size-4 text-fg-muted" />
-        </span>
-      )}
+      <Avatar
+        name={mailbox.kind === 'personal' ? mailbox.displayName : mailbox.address}
+        src={mailbox.avatarUrl}
+        icon={mailbox.kind === 'shared' ? 'group' : undefined}
+        size={40}
+      />
       <div className="min-w-0 leading-tight">
-        <div className="truncate text-[13px] font-medium">{mailbox.displayName}</div>
-        <div className="truncate text-[12px] text-fg-muted">{mailbox.address}</div>
+        <h1 className="truncate text-title font-medium text-on-surface">{mailbox.displayName}</h1>
+        <div className="truncate text-body-sm text-on-surface-variant">{mailbox.address}</div>
       </div>
       <button
         type="button"
@@ -40,9 +39,9 @@ export function MailboxHeader({
           await navigator.clipboard.writeText(mailbox.address);
           setCopied(true);
         }}
-        className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-md border border-line px-2.5 text-[12px] text-fg-muted transition-colors hover:bg-raised hover:text-fg"
+        className="state-layer ml-auto inline-flex h-8 shrink-0 items-center gap-2 rounded-lg border border-outline-variant pr-3 pl-2 text-title-sm font-medium text-on-surface-variant"
       >
-        {copied ? <Check className="size-3.5 text-accent" /> : <Copy className="size-3.5" />}
+        <Icon name={copied ? 'check' : 'copy'} size={18} className={copied ? 'text-primary' : ''} />
         {copied ? 'Copied' : 'Copy'}
       </button>
     </header>

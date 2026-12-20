@@ -41,7 +41,7 @@ export function HtmlFrame({ doc, title }: { doc: string; title: string }) {
       srcDoc={doc}
       sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
       referrerPolicy="no-referrer"
-      className="w-full rounded-lg border border-line bg-white"
+      className="w-full rounded-2xl border border-outline-variant bg-white"
       style={{ height }}
     />
   );
