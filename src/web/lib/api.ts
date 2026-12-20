@@ -44,6 +44,7 @@ const MESSAGES: Record<string, string> = {
   no_provider: 'No mail provider is set up yet. An admin can add one in Settings.',
   too_many_recipients: 'Too many recipients (100 at most).',
   smtp_unavailable: 'SMTP is not available on this server.',
+  imap_unavailable: 'IMAP polling is not available on this deployment (Docker only).',
   folder_exists: 'A folder with that name already exists.',
 };
 

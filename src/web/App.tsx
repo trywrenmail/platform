@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router';
 import { LoginScreen, SetupScreen } from './components/AuthScreens';
 import { Compose } from './components/Compose';
+import { InboundPanel } from './components/InboundPanel';
 import { MailboxHeader } from './components/MailboxHeader';
 import { MessageList } from './components/MessageList';
 import { MessageView } from './components/MessageView';
@@ -116,7 +117,10 @@ function SettingsPage() {
           </header>
           <div className="space-y-10 p-4 md:p-8">
             {user.role === 'admin' ? (
-              <ProvidersPanel />
+              <>
+                <ProvidersPanel />
+                <InboundPanel />
+              </>
             ) : (
               <p className="text-[13px] text-fg-muted">
                 Account and mailbox settings arrive with the manager panels. Ask an admin to change

@@ -1,6 +1,8 @@
 import type {
+  AdminMailbox,
   CurrentUser,
   FolderSummary,
+  InboundSourceSummary,
   MailboxSummary,
   MessageDetail,
   MessageSummary,
@@ -196,6 +198,73 @@ export function useProviderMutations() {
     }),
     setDefault: useMutation({
       mutationFn: (providerId: string | null) => api.put('/admin/default-provider', { providerId }),
+      onSuccess: refresh,
+    }),
+  };
+}
+
+// --- admin: inbound ----------------------------------------------------------------------
+
+export interface ImapInput {
+  host: string;
+  port: number;
+  security: 'tls' | 'starttls';
+  username: string;
+  password: string;
+  folder: string;
+}
+
+const inboundKey = ['admin', 'inbound'] as const;
+
+export function useAdminMailboxes() {
+  return useQuery({
+    queryKey: ['admin', 'mailboxes'],
+    queryFn: () => api.get<AdminMailbox[]>('/admin/mailboxes'),
+  });
+}
+
+export function useImapSources() {
+  return useQuery({
+    queryKey: [...inboundKey, 'imap'],
+    queryFn: () => api.get<InboundSourceSummary[]>('/admin/inbound/imap'),
+  });
+}
+
+export function useResendInbound() {
+  return useQuery({
+    queryKey: [...inboundKey, 'resend'],
+    queryFn: () =>
+      api.get<{ configured: boolean; providerId: string | null; webhookPath: string }>(
+        '/admin/inbound/resend',
+      ),
+  });
+}
+
+export function useInboundMutations() {
+  const qc = useQueryClient();
+  const refresh = () => qc.invalidateQueries({ queryKey: inboundKey });
+  return {
+    testImap: useMutation({
+      mutationFn: (config: ImapInput) =>
+        api.post<TestResult>('/admin/inbound/imap/test', { config }),
+    }),
+    addImap: useMutation({
+      mutationFn: (input: { mailboxId: string; config: ImapInput }) =>
+        api.post<{ id: string }>('/admin/inbound/imap', input),
+      onSuccess: refresh,
+    }),
+    sync: useMutation({
+      mutationFn: (id: string) =>
+        api.post<{ imported: number; error: string | null }>(`/admin/inbound/${id}/sync`),
+      onSettled: () => Promise.all([refresh(), qc.invalidateQueries({ queryKey: ['messages'] })]),
+    }),
+    remove: useMutation({
+      mutationFn: (id: string) => api.del(`/admin/inbound/${id}`),
+      onSuccess: refresh,
+    }),
+    saveResend: useMutation({
+      mutationFn: (input: { secret: string; providerId: string } | null) =>
+        api.put('/admin/inbound/resend', input),
       onSuccess: refresh,
     }),
   };
