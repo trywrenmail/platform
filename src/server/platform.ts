@@ -1,4 +1,6 @@
+import type { BatchItem, BatchResponse } from 'drizzle-orm/batch';
 import type { BaseSQLiteDatabase } from 'drizzle-orm/sqlite-core';
+import type { Context } from 'hono';
 import type * as schema from './db/schema';
 
 /**
@@ -12,13 +14,21 @@ export interface Platform {
   config: AppConfig;
   /** Keep work alive after the response is sent (ctx.waitUntil on Workers). */
   waitUntil(promise: Promise<unknown>): void;
+  /** Best-effort client IP, used for rate limiting and the audit log. */
+  clientIp(c: Context): string | undefined;
+  /** Where operator-facing messages (like the setup token) go: console on both runtimes. */
+  log(message: string): void;
 }
 
 /**
- * D1 and libsql are both async drivers. Never use interactive transactions
- * (D1 does not support them): use db.batch([...]) for atomic multi-statement writes.
+ * D1 and libsql are both async drivers with the same batch() API. Never use interactive
+ * transactions (D1 does not support them): use db.batch([...]) for atomic writes.
  */
-export type Db = BaseSQLiteDatabase<'async', unknown, typeof schema>;
+export type Db = BaseSQLiteDatabase<'async', unknown, typeof schema> & {
+  batch<U extends BatchItem<'sqlite'>, T extends Readonly<[U, ...U[]]>>(
+    batch: T,
+  ): Promise<BatchResponse<T>>;
+};
 
 export interface BlobObject {
   body: ReadableStream<Uint8Array>;
@@ -41,6 +51,6 @@ export interface AppConfig {
   appUrl?: string;
   /** Root secret for encryption-at-rest and token derivation. */
   secretKey: string;
-  /** Public sign-up is never allowed; this only controls the first-run setup screen. */
+  /** Fixed first-run setup token. When unset, one is generated and logged. */
   setupToken?: string;
 }

@@ -176,7 +176,6 @@ export const threads = sqliteTable(
     subjectNorm: text('subject_norm').notNull(),
     lastMessageAt: integer('last_message_at', { mode: 'timestamp_ms' }).notNull(),
     messageCount: integer('message_count').notNull().default(0),
-    unreadCount: integer('unread_count').notNull().default(0),
     snippet: text('snippet'),
     createdAt: createdAt(),
   },

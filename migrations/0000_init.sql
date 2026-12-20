@@ -190,7 +190,6 @@ CREATE TABLE `threads` (
 	`subject_norm` text NOT NULL,
 	`last_message_at` integer NOT NULL,
 	`message_count` integer DEFAULT 0 NOT NULL,
-	`unread_count` integer DEFAULT 0 NOT NULL,
 	`snippet` text,
 	`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,
 	FOREIGN KEY (`mailbox_id`) REFERENCES `mailboxes`(`id`) ON UPDATE no action ON DELETE cascade

@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "c348a253-f56c-4df9-9afd-28d542b4350a",
+  "id": "7252244a-2124-406c-8c19-dda9d98b53a1",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "attachments": {
@@ -1368,14 +1368,6 @@
         },
         "message_count": {
           "name": "message_count",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": 0
-        },
-        "unread_count": {
-          "name": "unread_count",
           "type": "integer",
           "primaryKey": false,
           "notNull": true,

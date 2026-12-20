@@ -13,6 +13,10 @@ const env = z.object({
   WREN_SETUP_TOKEN: z.string().min(16).optional(),
   WEB_DIR: z.string().default('./dist/web'),
   MIGRATIONS_DIR: z.string().default('./migrations'),
+  TRUST_PROXY: z
+    .enum(['true', 'false', '1', '0'])
+    .default('false')
+    .transform((v) => v === 'true' || v === '1'),
 });
 
 export type NodeConfig = Awaited<ReturnType<typeof loadNodeConfig>>;
@@ -32,6 +36,7 @@ export async function loadNodeConfig(source: NodeJS.ProcessEnv = process.env) {
     migrationsDir: resolve(e.MIGRATIONS_DIR),
     appUrl: e.APP_URL,
     setupToken: e.WREN_SETUP_TOKEN,
+    trustProxy: e.TRUST_PROXY,
     secretKey: e.WREN_SECRET_KEY ?? (await loadOrCreateSecret(dataDir)),
   };
 }

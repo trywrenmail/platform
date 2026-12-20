@@ -1,8 +1,22 @@
 import { Hono } from 'hono';
 import { secureHeaders } from 'hono/secure-headers';
+import type { users } from './db/schema';
+import { HttpError } from './http';
+import { sessionMiddleware } from './middleware/auth';
+import { csrfMiddleware } from './middleware/csrf';
 import type { Platform } from './platform';
+import { authRoutes } from './routes/auth';
+import { mailboxRoutes } from './routes/mailboxes';
+import { sendRoutes } from './routes/send';
+import { setupRoutes } from './routes/setup';
 
-export type AppEnv = { Variables: { platform: Platform } };
+export type AppEnv = {
+  Variables: {
+    platform: Platform;
+    user: typeof users.$inferSelect | null;
+    sessionId: string | null;
+  };
+};
 
 /** Builds the runtime-agnostic API. Each runtime mounts it under its own entry point. */
 export function createApp(platform: Platform) {
@@ -19,17 +33,36 @@ export function createApp(platform: Platform) {
       contentSecurityPolicy: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
       referrerPolicy: 'no-referrer',
     }),
+    async (c, next) => {
+      await next();
+      c.header('Cache-Control', 'no-store');
+    },
   );
 
-  const api = new Hono<AppEnv>().get('/health', (c) =>
-    c.json({ ok: true, runtime: c.get('platform').runtime }),
-  );
+  // Webhooks (signature-authenticated) will be mounted here, before CSRF and sessions.
+
+  app.use('/api/*', csrfMiddleware, sessionMiddleware);
+
+  const api = new Hono<AppEnv>()
+    .get('/health', (c) => c.json({ ok: true, runtime: c.get('platform').runtime }))
+    .route('/setup', setupRoutes)
+    .route('/auth', authRoutes)
+    // these routers apply requireUser themselves
+    .route('/mailboxes', mailboxRoutes)
+    .route('/send', sendRoutes);
 
   app.route('/api', api);
+
   app.notFound((c) =>
     c.req.path.startsWith('/api/') ? c.json({ error: 'not_found' }, 404) : c.text('Not found', 404),
   );
   app.onError((err, c) => {
+    if (err instanceof HttpError) {
+      return c.json(
+        { error: err.code, ...(err.message !== err.code && { message: err.message }) },
+        err.status,
+      );
+    }
     console.error(err);
     return c.json({ error: 'internal_error' }, 500);
   });
