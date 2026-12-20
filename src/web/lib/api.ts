@@ -31,6 +31,8 @@ export const api = {
   get: <T>(path: string) => request<T>('GET', path),
   post: <T>(path: string, body: unknown = {}) => request<T>('POST', path, body),
   patch: <T>(path: string, body: unknown) => request<T>('PATCH', path, body),
+  put: <T>(path: string, body: unknown) => request<T>('PUT', path, body),
+  del: <T>(path: string) => request<T>('DELETE', path),
 };
 
 const MESSAGES: Record<string, string> = {
@@ -39,16 +41,20 @@ const MESSAGES: Record<string, string> = {
   invalid_setup_token: 'That setup token is not right. Check the server logs.',
   already_set_up: 'Wren is already set up. Sign in instead.',
   missing_send_permission: "You don't have permission to send from that mailbox.",
-  sending_not_configured: 'Sending is not set up yet: no mail provider is configured.',
+  no_provider: 'No mail provider is set up yet. An admin can add one in Settings.',
+  too_many_recipients: 'Too many recipients (100 at most).',
+  smtp_unavailable: 'SMTP is not available on this server.',
   folder_exists: 'A folder with that name already exists.',
 };
 
 export function errorMessage(err: unknown): string {
   if (err instanceof ApiError) {
-    return (
-      MESSAGES[err.code] ??
-      (err.code === 'invalid_input' && err.message ? err.message : 'Something went wrong.')
-    );
+    if (MESSAGES[err.code]) return MESSAGES[err.code] as string;
+    // these carry a human-readable reason from the server (validation, provider errors)
+    if (['invalid_input', 'invalid_header', 'send_failed'].includes(err.code) && err.message) {
+      return err.code === 'send_failed' ? `Not sent. ${err.message}` : err.message;
+    }
+    return 'Something went wrong.';
   }
   return 'Network error. Check your connection.';
 }

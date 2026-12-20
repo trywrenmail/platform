@@ -4,6 +4,7 @@ import type {
   MailboxSummary,
   MessageDetail,
   MessageSummary,
+  ProviderSummary,
 } from '@shared/types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, api } from './api';
@@ -143,4 +144,59 @@ export function useSend() {
     }) => api.post('/send', input),
     onSuccess: (_, input) => qc.invalidateQueries({ queryKey: keys.messages(input.fromMailboxId) }),
   });
+}
+
+// --- admin: mail providers ---------------------------------------------------------------
+
+export type ProviderInput =
+  | { type: 'resend'; config: { apiKey: string } }
+  | {
+      type: 'smtp';
+      config: {
+        host: string;
+        port: number;
+        security: 'tls' | 'starttls' | 'none';
+        username?: string;
+        password?: string;
+      };
+    };
+
+export interface TestResult {
+  ok: boolean;
+  error?: string;
+}
+
+const providerKey = ['admin', 'providers'] as const;
+
+export function useProviders() {
+  return useQuery({
+    queryKey: providerKey,
+    queryFn: () => api.get<ProviderSummary[]>('/admin/providers'),
+  });
+}
+
+export function useProviderMutations() {
+  const qc = useQueryClient();
+  const refresh = () => qc.invalidateQueries({ queryKey: providerKey });
+  return {
+    create: useMutation({
+      mutationFn: (input: ProviderInput & { name: string }) =>
+        api.post<{ id: string }>('/admin/providers', input),
+      onSuccess: refresh,
+    }),
+    testUnsaved: useMutation({
+      mutationFn: (input: ProviderInput) => api.post<TestResult>('/admin/providers/test', input),
+    }),
+    testSaved: useMutation({
+      mutationFn: (id: string) => api.post<TestResult>(`/admin/providers/${id}/test`),
+    }),
+    remove: useMutation({
+      mutationFn: (id: string) => api.del(`/admin/providers/${id}`),
+      onSuccess: refresh,
+    }),
+    setDefault: useMutation({
+      mutationFn: (providerId: string | null) => api.put('/admin/default-provider', { providerId }),
+      onSuccess: refresh,
+    }),
+  };
 }
