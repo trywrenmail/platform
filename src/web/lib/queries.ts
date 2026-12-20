@@ -1,14 +1,21 @@
 import type {
   AdminMailbox,
+  AdminSharedMailbox,
+  AdminUser,
+  AuditEntryDto,
   CurrentUser,
+  DirectoryUser,
+  DomainSummary,
   FolderSummary,
   InboundSourceSummary,
+  MailboxPermissions,
   MailboxSummary,
+  MemberSummary,
   MessageDetail,
   MessageSummary,
   ProviderSummary,
 } from '@shared/types';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, api } from './api';
 
 export interface Me {
@@ -268,4 +275,194 @@ export function useInboundMutations() {
       onSuccess: refresh,
     }),
   };
+}
+
+// --- account ----------------------------------------------------------------------------
+
+export function useAccountMutations() {
+  const qc = useQueryClient();
+  return {
+    rename: useMutation({
+      mutationFn: (name: string) => api.patch('/account', { name }),
+      onSuccess: () => qc.invalidateQueries({ queryKey: keys.me }),
+    }),
+    changePassword: useMutation({
+      mutationFn: (input: { current: string; next: string }) =>
+        api.post('/account/password', input),
+    }),
+  };
+}
+
+// --- admin: users, shared mailboxes, domains --------------------------------------------
+
+const adminKey = (k: string) => ['admin', k] as const;
+
+export function useUsers() {
+  return useQuery({
+    queryKey: adminKey('users'),
+    queryFn: () => api.get<AdminUser[]>('/admin/users'),
+  });
+}
+
+export function useUserMutations() {
+  const qc = useQueryClient();
+  const refresh = () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: adminKey('users') }),
+      qc.invalidateQueries({ queryKey: ['directory'] }),
+      qc.invalidateQueries({ queryKey: keys.me }),
+    ]);
+  return {
+    create: useMutation({
+      mutationFn: (input: {
+        name: string;
+        email: string;
+        handle: string;
+        password: string;
+        role: AdminUser['role'];
+      }) => api.post<{ id: string }>('/admin/users', input),
+      onSuccess: refresh,
+    }),
+    update: useMutation({
+      mutationFn: ({
+        id,
+        ...patch
+      }: {
+        id: string;
+        role?: AdminUser['role'];
+        disabled?: boolean;
+        name?: string;
+      }) => api.patch(`/admin/users/${id}`, patch),
+      onSettled: refresh,
+    }),
+    resetPassword: useMutation({
+      mutationFn: ({ id, password }: { id: string; password: string }) =>
+        api.post(`/admin/users/${id}/password`, { password }),
+    }),
+  };
+}
+
+export function useSharedMailboxes(enabled = true) {
+  return useQuery({
+    queryKey: adminKey('shared-mailboxes'),
+    queryFn: () => api.get<AdminSharedMailbox[]>('/admin/shared-mailboxes'),
+    enabled,
+  });
+}
+
+export function useSharedMailboxMutations() {
+  const qc = useQueryClient();
+  const refresh = () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: adminKey('shared-mailboxes') }),
+      qc.invalidateQueries({ queryKey: adminKey('mailboxes') }),
+      qc.invalidateQueries({ queryKey: keys.me }),
+    ]);
+  return {
+    create: useMutation({
+      mutationFn: (input: { address: string; displayName: string; providerId?: string | null }) =>
+        api.post<{ id: string }>('/admin/shared-mailboxes', input),
+      onSuccess: refresh,
+    }),
+    update: useMutation({
+      mutationFn: ({
+        id,
+        ...patch
+      }: {
+        id: string;
+        displayName?: string;
+        providerId?: string | null;
+      }) => api.patch(`/admin/shared-mailboxes/${id}`, patch),
+      onSuccess: refresh,
+    }),
+    remove: useMutation({
+      mutationFn: ({ id, confirm }: { id: string; confirm: string }) =>
+        api.del(`/admin/shared-mailboxes/${id}`, { confirm }),
+      onSuccess: refresh,
+    }),
+  };
+}
+
+export function useDomains() {
+  return useQuery({
+    queryKey: adminKey('domains'),
+    queryFn: () => api.get<DomainSummary[]>('/admin/domains'),
+  });
+}
+
+export function useDomainMutations() {
+  const qc = useQueryClient();
+  const refresh = () => qc.invalidateQueries({ queryKey: adminKey('domains') });
+  return {
+    create: useMutation({
+      mutationFn: (input: { name: string; providerId: string | null }) =>
+        api.post('/admin/domains', input),
+      onSuccess: refresh,
+    }),
+    update: useMutation({
+      mutationFn: ({ id, providerId }: { id: string; providerId: string | null }) =>
+        api.patch(`/admin/domains/${id}`, { providerId }),
+      onSuccess: refresh,
+    }),
+    remove: useMutation({
+      mutationFn: (id: string) => api.del(`/admin/domains/${id}`),
+      onSuccess: refresh,
+    }),
+  };
+}
+
+// --- members ------------------------------------------------------------------------------
+
+export function useDirectory(enabled = true) {
+  return useQuery({
+    queryKey: ['directory'],
+    queryFn: () => api.get<DirectoryUser[]>('/users'),
+    enabled,
+  });
+}
+
+export function useMembers(mailboxId: string) {
+  return useQuery({
+    queryKey: ['members', mailboxId],
+    queryFn: () => api.get<MemberSummary[]>(`/mailboxes/${mailboxId}/members`),
+    enabled: Boolean(mailboxId),
+  });
+}
+
+export function useMemberMutations(mailboxId: string) {
+  const qc = useQueryClient();
+  const refresh = () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: ['members', mailboxId] }),
+      qc.invalidateQueries({ queryKey: adminKey('shared-mailboxes') }),
+      qc.invalidateQueries({ queryKey: keys.me }),
+    ]);
+  return {
+    set: useMutation({
+      mutationFn: ({ userId, ...perms }: { userId: string } & MailboxPermissions) =>
+        api.put(`/mailboxes/${mailboxId}/members/${userId}`, perms),
+      onSettled: refresh,
+    }),
+    remove: useMutation({
+      mutationFn: (userId: string) => api.del(`/mailboxes/${mailboxId}/members/${userId}`),
+      onSettled: refresh,
+    }),
+  };
+}
+
+// --- audit ---------------------------------------------------------------------------------
+
+export function useAudit(filters: { mailboxId?: string; action?: string }) {
+  return useInfiniteQuery({
+    queryKey: ['audit', filters],
+    initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam }) => {
+      const p = new URLSearchParams({ limit: '50' });
+      if (filters.mailboxId) p.set('mailboxId', filters.mailboxId);
+      if (filters.action) p.set('action', filters.action);
+      if (pageParam) p.set('before', pageParam);
+      return api.get<AuditEntryDto[]>(`/audit?${p}`);
+    },
+    getNextPageParam: (last) => (last.length === 50 ? last.at(-1)?.createdAt : undefined),
+  });
 }

@@ -2,7 +2,7 @@ import type { InboundSourceSummary } from '@shared/types';
 import { Check, Copy, X } from 'lucide-react';
 import { type ReactNode, useId, useState } from 'react';
 import { errorMessage } from '../lib/api';
-import { cn, relativeTime } from '../lib/format';
+import { cn, timeAgo } from '../lib/format';
 import {
   type ImapInput,
   useAdminMailboxes,
@@ -154,7 +154,7 @@ function ImapRow({ s, mailbox }: { s: InboundSourceSummary; mailbox?: string }) 
           {s.lastError ? (
             <span className="text-red-400">{s.lastError}</span>
           ) : s.lastRunAt ? (
-            <span className="text-fg-subtle">Checked {relativeTime(s.lastRunAt)} ago</span>
+            <span className="text-fg-subtle">Checked {timeAgo(s.lastRunAt)}</span>
           ) : (
             <span className="text-fg-subtle">Not checked yet</span>
           )}

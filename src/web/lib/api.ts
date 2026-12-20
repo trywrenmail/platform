@@ -32,7 +32,7 @@ export const api = {
   post: <T>(path: string, body: unknown = {}) => request<T>('POST', path, body),
   patch: <T>(path: string, body: unknown) => request<T>('PATCH', path, body),
   put: <T>(path: string, body: unknown) => request<T>('PUT', path, body),
-  del: <T>(path: string) => request<T>('DELETE', path),
+  del: <T>(path: string, body?: unknown) => request<T>('DELETE', path, body),
 };
 
 const MESSAGES: Record<string, string> = {
@@ -44,6 +44,15 @@ const MESSAGES: Record<string, string> = {
   no_provider: 'No mail provider is set up yet. An admin can add one in Settings.',
   too_many_recipients: 'Too many recipients (100 at most).',
   smtp_unavailable: 'SMTP is not available on this server.',
+  user_exists: 'A user with that email or handle already exists.',
+  address_taken: 'That address is already used by another mailbox.',
+  domain_exists: 'That domain is already added.',
+  last_admin: 'Wren needs at least one active admin.',
+  cannot_change_self: 'You cannot demote or disable yourself.',
+  not_a_manager: 'Only managers and admins can manage mailboxes. Change their role first.',
+  membership_change_not_allowed: "You can't change this member. Ask an admin.",
+  wrong_password: 'Your current password is not right.',
+  confirmation_mismatch: 'Type the mailbox address exactly to confirm.',
   imap_unavailable: 'IMAP polling is not available on this deployment (Docker only).',
   folder_exists: 'A folder with that name already exists.',
 };

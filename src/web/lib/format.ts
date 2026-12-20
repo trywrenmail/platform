@@ -19,6 +19,13 @@ export function relativeTime(iso: string, now = Date.now()): string {
   });
 }
 
+/** "just now", "5 mins ago", "Dec 3" (older dates read fine without "ago"). */
+export function timeAgo(iso: string, now = Date.now()): string {
+  const rel = relativeTime(iso, now);
+  if (rel === 'now') return 'just now';
+  return /\d+ (min|hr|day)/.test(rel) ? `${rel} ago` : `on ${rel}`;
+}
+
 export function fullDate(iso: string): string {
   return new Date(iso).toLocaleString(undefined, {
     weekday: 'short',
