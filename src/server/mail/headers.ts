@@ -49,7 +49,9 @@ export function buildReferences(parentRefs: string | null, parentMessageId: stri
 }
 
 export function snippetOf(text: string, max = 200): string {
-  return text
+  // Preview what the person wrote: stop at the signature ("-- " line) and skip quoted lines.
+  const sig = text.search(/(^|\n)-- ?\n/);
+  return (sig === -1 ? text : text.slice(0, sig))
     .split('\n')
     .filter((l) => !l.startsWith('>'))
     .join(' ')

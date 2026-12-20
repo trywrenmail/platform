@@ -5,6 +5,7 @@ import {
   buildReferences,
   formatMailbox,
   normalizeSubject,
+  snippetOf,
 } from '../src/server/mail/headers';
 
 const KEY = 'k'.repeat(43);
@@ -36,6 +37,13 @@ describe('mail headers', () => {
   it('quotes display names with specials', () => {
     expect(formatMailbox({ name: 'Support', address: 's@x.io' })).toBe('Support <s@x.io>');
     expect(formatMailbox({ name: 'Acme, Inc.', address: 's@x.io' })).toBe('"Acme, Inc." <s@x.io>');
+  });
+
+  it('builds previews without signatures or quoted text', () => {
+    expect(
+      snippetOf('Hi Pat,\nhere you go.\n\n-- \nThe Support team\n\nOn Mon wrote:\n> old'),
+    ).toBe('Hi Pat, here you go.');
+    expect(snippetOf('-- \nonly a signature')).toBe('');
   });
 
   it('normalizes reply prefixes', () => {
