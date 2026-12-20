@@ -3,7 +3,8 @@ import { ArrowLeft, Forward, MailOpen, Reply, Star, Trash2 } from 'lucide-react'
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { cn, formatAddress, fullDate } from '../lib/format';
-import { useMail } from '../lib/store';
+import { useSignedIn, useUpdateMessages } from '../lib/queries';
+import { useCompose } from '../lib/store';
 import { Avatar, IconButton } from './ui';
 
 const quote = (m: MessageDetail) =>
@@ -13,10 +14,14 @@ const quote = (m: MessageDetail) =>
     .join('\n')}`;
 
 export function MessageView({ message, backHref }: { message: MessageDetail; backHref: string }) {
-  const { toggleStar, setRead, moveToTrash, openCompose, mailboxes } = useMail();
+  const { mailboxes } = useSignedIn();
+  const { openCompose } = useCompose();
+  const update = useUpdateMessages(message.mailboxId);
   const navigate = useNavigate();
   const mailbox = mailboxes.find((mb) => mb.id === message.mailboxId);
   const canSend = mailbox?.permissions.send ?? false;
+  const canMove = canSend || (mailbox?.permissions.manage ?? false);
+  const setRead = (ids: string[], isRead: boolean) => update.mutate({ ids, isRead });
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: mark read once per opened message
   useEffect(() => {
@@ -55,7 +60,7 @@ export function MessageView({ message, backHref }: { message: MessageDetail; bac
         <div className="ml-auto flex items-center gap-1">
           <IconButton
             label={message.isStarred ? 'Unstar' : 'Star'}
-            onClick={() => toggleStar(message.id)}
+            onClick={() => update.mutate({ ids: [message.id], isStarred: !message.isStarred })}
           >
             <Star
               className={cn('size-[18px]', message.isStarred && 'text-amber-400')}
@@ -71,11 +76,11 @@ export function MessageView({ message, backHref }: { message: MessageDetail; bac
           >
             <MailOpen className="size-[18px]" />
           </IconButton>
-          {message.folder !== 'trash' && (
+          {canMove && message.folder !== 'trash' && (
             <IconButton
               label="Delete"
               onClick={() => {
-                moveToTrash([message.id]);
+                update.mutate({ ids: [message.id], folder: 'trash' });
                 navigate(backHref);
               }}
             >

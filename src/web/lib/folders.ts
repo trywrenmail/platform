@@ -1,4 +1,4 @@
-import type { MessageSummary, SystemFolderKey } from '@shared/types';
+import type { SystemFolderKey } from '@shared/types';
 import { Inbox, type LucideIcon, Pencil, Send, ShieldAlert, Star, Trash2 } from 'lucide-react';
 
 export interface SystemFolderDef {
@@ -22,10 +22,3 @@ export const SYSTEM_FOLDERS: SystemFolderDef[] = [
 
 export const isSystemFolder = (key: string): key is SystemFolderKey =>
   SYSTEM_FOLDERS.some((f) => f.key === key);
-
-/** Does a message belong in the folder addressed by a URL segment? */
-export function inFolder(m: MessageSummary, folderKey: string): boolean {
-  if (folderKey === 'starred') return m.isStarred && m.folder !== 'trash';
-  if (isSystemFolder(folderKey)) return m.folder === folderKey;
-  return m.folder === `f:${folderKey}`;
-}

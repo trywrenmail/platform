@@ -1,10 +1,12 @@
 import type { MailboxSummary } from '@shared/types';
 import { ChevronDown, LogOut, Plus, Settings, Users } from 'lucide-react';
-import { useState } from 'react';
+import { type FormEvent, useState } from 'react';
 import { NavLink } from 'react-router';
+import { errorMessage } from '../lib/api';
 import { SYSTEM_FOLDERS } from '../lib/folders';
 import { cn } from '../lib/format';
-import { useMail } from '../lib/store';
+import { useAuthMutations, useCreateFolder, useFolders, useSignedIn } from '../lib/queries';
+import { useCompose } from '../lib/store';
 import { Avatar, CountBadge, IconButton, Logo } from './ui';
 
 const navItem =
@@ -40,17 +42,28 @@ export function Sidebar({
   folderKey?: string;
   onNavigate?: () => void;
 }) {
-  const { user, mailboxes, folders, messages, openCompose } = useMail();
+  const { user, mailboxes: all } = useSignedIn();
+  const { openCompose } = useCompose();
+  const { logout } = useAuthMutations();
   const [foldersOpen, setFoldersOpen] = useState(true);
+  const [adding, setAdding] = useState(false);
 
+  // Send-only memberships appear in the From list, not here.
+  const mailboxes = all.filter((m) => m.permissions.read);
   const personal = mailboxes.find((m) => m.kind === 'personal');
   const shared = mailboxes.filter((m) => m.kind === 'shared');
   const active: MailboxSummary | undefined = mailboxes.find((m) => m.id === mailboxId) ?? personal;
   const activeId = active?.id ?? '';
-  const mailboxFolders = folders.filter((f) => f.mailboxId === activeId);
-  const draftCount = messages.filter(
-    (m) => m.mailboxId === activeId && m.folder === 'drafts',
-  ).length;
+  const { data: mailboxFolders = [] } = useFolders(activeId);
+  const createFolder = useCreateFolder(activeId);
+  const sendable = all.filter((m) => m.permissions.send);
+
+  const addFolder = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const name = String(new FormData(e.currentTarget).get('name') ?? '').trim();
+    if (!name) return setAdding(false);
+    createFolder.mutate({ name }, { onSuccess: () => setAdding(false) });
+  };
 
   const mailboxLink = (mb: MailboxSummary) => (
     <NavLink
@@ -78,7 +91,9 @@ export function Sidebar({
         <button
           type="button"
           onClick={() => {
-            openCompose(active?.permissions.send ? { fromMailboxId: active.id } : undefined);
+            openCompose({
+              fromMailboxId: active?.permissions.send ? active.id : (sendable[0]?.id ?? ''),
+            });
             onNavigate?.();
           }}
           className="h-12 w-full rounded-xl border border-accent-line bg-accent-soft text-[15px] font-medium text-accent transition-colors hover:bg-accent/15"
@@ -113,7 +128,8 @@ export function Sidebar({
                   <Icon className={cn('size-4', f.tint)} />
                 </IconChip>
                 <span>{f.label}</span>
-                {f.badge && <CountBadge count={draftCount} />}
+                {f.key === 'inbox' && <CountBadge count={active?.counts.inbox ?? 0} />}
+                {f.badge && <CountBadge count={active?.counts.drafts ?? 0} />}
               </NavLink>
             );
           })}
@@ -134,14 +150,41 @@ export function Sidebar({
             />
           </button>
           {active?.permissions.manage && (
-            <IconButton label="New folder" className="size-7">
+            <IconButton
+              label="New folder"
+              className="size-7"
+              onClick={() => {
+                setFoldersOpen(true);
+                setAdding(true);
+              }}
+            >
               <Plus className="size-4" />
             </IconButton>
           )}
         </div>
         {foldersOpen && (
           <div className="mt-1 space-y-0.5">
-            {mailboxFolders.length === 0 && (
+            {adding && (
+              <form onSubmit={addFolder} className="px-1">
+                <input
+                  name="name"
+                  aria-label="Folder name"
+                  placeholder="Folder name"
+                  maxLength={40}
+                  // biome-ignore lint/a11y/noAutofocus: the input appears in response to the + click
+                  autoFocus
+                  onBlur={(e) => !e.currentTarget.value && setAdding(false)}
+                  onKeyDown={(e) => e.key === 'Escape' && setAdding(false)}
+                  className="h-9 w-full rounded-lg border border-line-strong bg-bg px-3 text-[13px] focus:border-accent-line focus:outline-none"
+                />
+                {createFolder.error && (
+                  <p className="px-1 pt-1 text-[12px] text-red-400">
+                    {errorMessage(createFolder.error)}
+                  </p>
+                )}
+              </form>
+            )}
+            {mailboxFolders.length === 0 && !adding && (
               <p className="px-3 py-1 text-[12px] text-fg-subtle">No folders yet</p>
             )}
             {mailboxFolders.map((f) => (
@@ -156,7 +199,7 @@ export function Sidebar({
               >
                 <span className="size-2 rounded-full" style={{ backgroundColor: f.color }} />
                 <span className="truncate">{f.name}</span>
-                <CountBadge count={messages.filter((m) => m.folder === `f:${f.id}`).length} />
+                <CountBadge count={f.count} />
               </NavLink>
             ))}
           </div>
@@ -182,7 +225,7 @@ export function Sidebar({
           <div className="truncate text-[13px]">{user.name}</div>
           <div className="truncate text-[12px] text-fg-subtle">@{user.handle}</div>
         </div>
-        <IconButton label="Sign out">
+        <IconButton label="Sign out" onClick={() => logout.mutate()} disabled={logout.isPending}>
           <LogOut className="size-4" />
         </IconButton>
       </div>

@@ -9,10 +9,10 @@ import {
   Search,
   Star,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { cn, relativeTime } from '../lib/format';
-import { useMail } from '../lib/store';
+import { useMessages, useUpdateMessages } from '../lib/queries';
 import { Checkbox, IconButton, Menu } from './ui';
 
 function DeliveryIcon({ status }: { status: MessageSummary['status'] }) {
@@ -30,13 +30,14 @@ function MessageRow({
   href,
   selected,
   onSelect,
+  onToggleStar,
 }: {
   message: MessageSummary;
   href: string;
   selected: boolean;
   onSelect: (v: boolean) => void;
+  onToggleStar: () => void;
 }) {
-  const { toggleStar } = useMail();
   const outgoing = message.status !== 'received';
   const who = outgoing
     ? message.to.map((a) => a.name || a.address).join(', ') || '(no recipients)'
@@ -89,7 +90,7 @@ function MessageRow({
             type="button"
             aria-label={message.isStarred ? 'Unstar' : 'Star'}
             aria-pressed={message.isStarred}
-            onClick={() => toggleStar(message.id)}
+            onClick={onToggleStar}
             className={cn(
               'relative z-10 -m-1 rounded p-1 transition-colors',
               message.isStarred
@@ -109,27 +110,29 @@ export function MessageList({
   mailboxId,
   folderKey,
   folderName,
-  messages,
+  canMove,
 }: {
   mailboxId: string;
   folderKey: string;
   folderName: string;
-  messages: MessageSummary[];
+  /** server also enforces this: moving needs send or manage */
+  canMove: boolean;
 }) {
-  const { setRead, moveToTrash } = useMail();
   const [query, setQuery] = useState('');
+  const [q, setQ] = useState('');
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [spinning, setSpinning] = useState(false);
+  const list = useMessages(mailboxId, folderKey, q);
+  const update = useUpdateMessages(mailboxId);
+  const visible = list.data ?? [];
 
-  const q = query.trim().toLowerCase();
-  const visible = q
-    ? messages.filter((m) =>
-        [m.subject, m.snippet, m.from.name, m.from.address, ...m.to.map((t) => t.address)]
-          .join(' ')
-          .toLowerCase()
-          .includes(q),
-      )
-    : messages;
+  // debounce server-side search
+  useEffect(() => {
+    const t = setTimeout(() => setQ(query.trim()), 250);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  const setRead = (ids: string[], isRead: boolean) => update.mutate({ ids, isRead });
+  const moveToTrash = (ids: string[]) => update.mutate({ ids, folder: 'trash' });
 
   const selectedIds = visible.filter((m) => selected.has(m.id)).map((m) => m.id);
   const all = visible.length > 0 && selectedIds.length === visible.length;
@@ -155,14 +158,8 @@ export function MessageList({
           aria-label={`Search ${folderName}`}
           className="h-10 min-w-0 flex-1 bg-transparent text-[16px] text-fg placeholder:text-fg-subtle focus:outline-none"
         />
-        <IconButton
-          label="Refresh"
-          onClick={() => {
-            setSpinning(true);
-            setTimeout(() => setSpinning(false), 600);
-          }}
-        >
-          <RefreshCw className={cn('size-[18px]', spinning && 'animate-spin')} />
+        <IconButton label="Refresh" onClick={() => list.refetch()}>
+          <RefreshCw className={cn('size-[18px]', list.isFetching && 'animate-spin')} />
         </IconButton>
         <Menu
           trigger={(toggleMenu) => (
@@ -211,7 +208,7 @@ export function MessageList({
             >
               Mark unread
             </button>
-            {folderKey !== 'trash' && (
+            {canMove && folderKey !== 'trash' && (
               <button
                 type="button"
                 className="rounded px-2 py-1 text-red-400 hover:bg-raised"
@@ -229,9 +226,15 @@ export function MessageList({
         )}
       </div>
 
-      {visible.length === 0 ? (
+      {list.isError ? (
+        <div className="flex flex-1 items-center justify-center text-[13px] text-red-400">
+          Couldn't load messages.
+        </div>
+      ) : list.isPending ? (
+        <div className="flex-1" aria-busy="true" />
+      ) : visible.length === 0 ? (
         <div className="flex flex-1 items-center justify-center text-[13px] text-fg-subtle">
-          {q ? `No messages match “${query}”` : `Nothing in ${folderName.toLowerCase()}`}
+          {q ? `No messages match “${q}”` : `Nothing in ${folderName.toLowerCase()}`}
         </div>
       ) : (
         <ul className="min-h-0 flex-1 overflow-y-auto px-0 md:px-2">
@@ -242,6 +245,7 @@ export function MessageList({
               href={`/${mailboxId}/${folderKey}/${m.id}`}
               selected={selected.has(m.id)}
               onSelect={(on) => toggle(m.id, on)}
+              onToggleStar={() => update.mutate({ ids: [m.id], isStarred: !m.isStarred })}
             />
           ))}
         </ul>

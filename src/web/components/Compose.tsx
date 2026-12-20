@@ -1,21 +1,33 @@
 import { ChevronDown, Minus, X } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
+import { errorMessage } from '../lib/api';
 import { cn } from '../lib/format';
-import { type ComposeDraft, useMail } from '../lib/store';
+import { useSend, useSignedIn } from '../lib/queries';
+import { type ComposeDraft, useCompose } from '../lib/store';
 import { IconButton } from './ui';
 
 const field =
   'h-10 w-full bg-transparent text-[14px] text-fg placeholder:text-fg-subtle focus:outline-none';
 
+const splitAddresses = (s: string) =>
+  s
+    .split(/[,;]/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+
 export function Compose() {
-  const { compose, closeCompose, send, mailboxes } = useMail();
+  const { compose, closeCompose } = useCompose();
+  const { mailboxes } = useSignedIn();
+  const send = useSend();
   const [draft, setDraft] = useState<ComposeDraft | null>(compose);
   const [minimized, setMinimized] = useState(false);
   const ids = { from: useId(), to: useId(), cc: useId(), subject: useId(), body: useId() };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset only when a new draft opens
   useEffect(() => {
     setDraft(compose);
     setMinimized(false);
+    send.reset();
   }, [compose]);
 
   useEffect(() => {
@@ -60,7 +72,18 @@ export function Compose() {
           className="flex min-h-0 flex-1 flex-col"
           onSubmit={(e) => {
             e.preventDefault();
-            if (canSend) send(draft);
+            if (!canSend) return;
+            send.mutate(
+              {
+                fromMailboxId: draft.fromMailboxId,
+                to: splitAddresses(draft.to),
+                cc: splitAddresses(draft.cc),
+                subject: draft.subject,
+                text: draft.body,
+                inReplyTo: draft.inReplyTo,
+              },
+              { onSuccess: closeCompose },
+            );
           }}
         >
           <div className="flex items-center gap-3 border-b border-line px-4">
@@ -132,11 +155,16 @@ export function Compose() {
           <div className="flex items-center gap-3 border-t border-line px-4 py-3">
             <button
               type="submit"
-              disabled={!canSend}
+              disabled={!canSend || send.isPending}
               className="h-9 rounded-lg bg-accent px-5 text-[13px] font-semibold text-black transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40"
             >
               Send
             </button>
+            {send.error && (
+              <span role="alert" className="text-[12px] text-red-400">
+                {errorMessage(send.error)}
+              </span>
+            )}
             {sendable.length === 0 && (
               <span className="text-[12px] text-fg-subtle">You can’t send from any mailbox.</span>
             )}
