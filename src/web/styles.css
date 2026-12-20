@@ -1,24 +1,98 @@
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/google-sans-flex";
 @import "tailwindcss";
+@import "./theme.css";
 
-@theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+/* Material 3 colour roles from theme.css, exposed as Tailwind colours (bg-primary-container,
+   text-on-surface-variant, …). `inline` so utilities follow the live light/dark variables. */
+@theme inline {
+  --font-sans: "Google Sans Flex Variable", "Google Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-bg: #0e0e0e;
-  --color-panel: #111111;
-  --color-raised: #1a1a1a;
-  --color-hover: #161616;
-  --color-line: #222222;
-  --color-line-strong: #2c2c2c;
+  --color-primary: var(--md-primary);
+  --color-on-primary: var(--md-on-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+  --color-inverse-primary: var(--md-inverse-primary);
+  --color-secondary: var(--md-secondary);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+  --color-tertiary: var(--md-tertiary);
+  --color-tertiary-container: var(--md-tertiary-container);
+  --color-on-tertiary-container: var(--md-on-tertiary-container);
+  --color-error: var(--md-error);
+  --color-on-error: var(--md-on-error);
+  --color-error-container: var(--md-error-container);
+  --color-on-error-container: var(--md-on-error-container);
+  --color-warning: var(--md-warning);
+  --color-warning-container: var(--md-warning-container);
+  --color-on-warning-container: var(--md-on-warning-container);
+  --color-star: var(--md-star);
+  --color-surface: var(--md-surface);
+  --color-surface-container-lowest: var(--md-surface-container-lowest);
+  --color-surface-container-low: var(--md-surface-container-low);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-container-high: var(--md-surface-container-high);
+  --color-surface-container-highest: var(--md-surface-container-highest);
+  --color-on-surface: var(--md-on-surface);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+  --color-inverse-surface: var(--md-inverse-surface);
+  --color-inverse-on-surface: var(--md-inverse-on-surface);
+  --color-scrim: var(--md-scrim);
 
-  --color-fg: #ededed;
-  --color-fg-muted: #a1a1a1;
-  --color-fg-subtle: #6e6e6e;
+  /* The Pixel shell: a tinted ground, with mail on a raised sheet. */
+  --color-app: var(--app-ground);
+  --color-sheet: var(--app-sheet);
+  --color-card: var(--app-card);
 
-  --color-accent: #3ecf6e;
-  --color-accent-strong: #2fb45c;
-  --color-accent-soft: rgb(62 207 110 / 0.08);
-  --color-accent-line: rgb(62 207 110 / 0.35);
+  /* M3 type scale (size/line-height) used across the app. */
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-title-sm: 0.875rem;
+  --text-title-sm--line-height: 1.25rem;
+  --text-title: 1rem;
+  --text-title--line-height: 1.5rem;
+  --text-title-lg: 1.375rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-headline-sm: 1.5rem;
+  --text-headline-sm--line-height: 2rem;
+  --text-headline: 2rem;
+  --text-headline--line-height: 2.5rem;
+
+  /* M3 elevation levels (offset + soft blur, from the scheme's shadow colour) */
+  --shadow-e1: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --shadow-e2: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --shadow-e3: 0 4px 8px 3px rgb(0 0 0 / 0.15), 0 1px 3px 0 rgb(0 0 0 / 0.3);
+
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+:root,
+[data-theme="light"] {
+  --app-ground: var(--md-surface-container-low);
+  --app-sheet: var(--md-surface-container-lowest);
+  --app-card: var(--md-surface-container-low);
+}
+[data-theme="dark"] {
+  --app-ground: var(--md-surface);
+  --app-sheet: var(--md-surface-container);
+  --app-card: var(--md-surface-container-high);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --app-ground: var(--md-surface);
+    --app-sheet: var(--md-surface-container);
+    --app-card: var(--md-surface-container-high);
+  }
 }
 
 @layer base {
@@ -28,21 +102,95 @@
     height: 100%;
   }
   body {
-    @apply bg-bg font-sans text-fg antialiased;
-    font-size: 14px;
-    color-scheme: dark;
+    @apply bg-app font-sans text-on-surface antialiased;
+    font-size: 0.875rem;
+    font-optical-sizing: auto;
   }
   ::selection {
-    background: rgb(62 207 110 / 0.3);
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--md-primary);
     outline-offset: 2px;
+  }
+  input,
+  textarea {
+    caret-color: var(--md-primary);
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--md-outline-variant) transparent;
   }
 }
 
-/* thin, dark scrollbars */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #2a2a2a transparent;
+@layer components {
+  /* The badge shape from the Wren logo, used for avatars and brand accents. */
+  .scallop {
+    -webkit-mask: url("/brand/scallop.svg") center / contain no-repeat;
+    mask: url("/brand/scallop.svg") center / contain no-repeat;
+  }
+
+  /* Outlined-field label notches take the colour of the surface they sit on. */
+  .bg-sheet {
+    --field-ground: var(--app-sheet);
+  }
+  .bg-card {
+    --field-ground: var(--app-card);
+  }
+  .bg-surface-container-high {
+    --field-ground: var(--md-surface-container-high);
+  }
+
+  /* Folder colours are stored as user hex; components tone-map them per theme
+     (see lib/folderColor.ts) and pass both tones in. */
+  .folder-tint {
+    color: var(--folder-light);
+  }
+  [data-theme="dark"] .folder-tint {
+    color: var(--folder-dark);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .folder-tint {
+      color: var(--folder-dark);
+    }
+  }
+
+  /* M3 state layer: hover 8%, pressed 10% of the content colour. */
+  .state-layer {
+    position: relative;
+    isolation: isolate;
+  }
+  .state-layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 150ms linear;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .state-layer:hover::before {
+    opacity: 0.08;
+  }
+  .state-layer:active::before {
+    opacity: 0.1;
+  }
+  .state-layer:disabled::before {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
